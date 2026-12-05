@@ -1,0 +1,55 @@
+zero-M5-g2 install-proof harness
+host: srv1215542
+date: 2026-12-05T13:22:00Z
+uname: Linux 6.8.0-151-generic x86_64
+skills-src: /root/dirgha-test/zero-M5-g2-harness/extract/dirgha-skills
+harness sha256: 029ad74394b8021092f0b3e556d573a185ad004a1fd88527c7b607a6cc2eb63e
+canonical: /root/dirgha-test/zero-M5-g2-harness/extract/dirgha-skills/skills/multi-agent-coordinator/SKILL.md
+canonical sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+binary: /root/dirgha-test/zero-M5-g2-harness/extract/multi-agent/target/release/multi-agent
+binary sha256: 53c208d60ddd85bf9c6e33ada26ca47ef5331971d76cc5531edc64aee0e76cee
+dirgha cli: /root/dirgha-test/zero-M5-g2-harness/extract/dirgha/bin/dirgha.mjs
+dirgha node: v22.23.5
+temp root: /tmp/zero-M5-g2-install-proof.AjpTNc (cleanup-on-exit)
+
+PASS canonical skill sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+PASS multi-agent binary present: /root/dirgha-test/zero-M5-g2-harness/extract/multi-agent/target/release/multi-agent
+
+installed multi-agent-coordinator 0.1.0 -> /tmp/zero-M5-g2-install-proof.AjpTNc/home-opencode/.config/opencode/skills/multi-agent-coordinator/SKILL.md
+PASS opencode install command exit 0
+PASS opencode placement: /tmp/zero-M5-g2-install-proof.AjpTNc/home-opencode/.config/opencode/skills/multi-agent-coordinator/SKILL.md
+PASS opencode sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+installed multi-agent-coordinator 0.1.0 -> /tmp/zero-M5-g2-install-proof.AjpTNc/home-claude-code/.claude/skills/multi-agent-coordinator/SKILL.md
+PASS claude-code install command exit 0
+PASS claude-code placement: /tmp/zero-M5-g2-install-proof.AjpTNc/home-claude-code/.claude/skills/multi-agent-coordinator/SKILL.md
+PASS claude-code sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+installed multi-agent-coordinator 0.1.0 -> /tmp/zero-M5-g2-install-proof.AjpTNc/home-codex/.agents/skills/multi-agent-coordinator/SKILL.md
+PASS codex --target install command exit 0
+PASS codex placement: /tmp/zero-M5-g2-install-proof.AjpTNc/home-codex/.agents/skills/multi-agent-coordinator/SKILL.md
+PASS codex sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+PASS dirgha placement: /tmp/zero-M5-g2-install-proof.AjpTNc/home-dirgha/.dirgha/skills/multi-agent-coordinator/SKILL.md
+PASS dirgha sha256: a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+dirgha skills list (verbatim, exit 0):
+[1;34m
+Dirgha skills
+
+[0m  deepseek-worker-briefing  [2mbuiltin [0m  [2m[worker brief,delegate task,atomic brief,fleet,orchestra,subagent][0m
+                            [2mWrite atomic task briefs that let fast open-weight worker models complete one bounded change with verifiable evidence[0m
+  multi-agent-coordinator   [2muser    [0m  [2m[ambient][0m
+                            [2mCoordinate one architect with parallel worker agents using exclusive ownership, small verified milestones, and human-gated publishing[0m
+  strict-diff-reviewer      [2mbuiltin [0m  [2m[diff review,pre-merge,code review,regression check,approve merge][0m
+                            [2mHostile pre-merge review protocol that reads the full diff, checks for constraint regressions, and rejects unverified claims[0m
+  ui-ux-polish-audit        [2mbuiltin [0m  [2m[ui polish,ux audit,first-run,onboarding,visual qa,responsive][0m
+                            [2mFirst-run and visual QA checklist covering time-to-first-value, empty states, contrast, responsive viewports, and dead controls[0m
+
+[2m  4 skills loaded
+[0m
+PASS dirgha discovery: skills list reports multi-agent-coordinator [user]
+dirgha skills audit (verbatim, exit 0):
+[32mallow [0m multi-agent-coordinator  [2mallow · score=0 · 0 findings (top: none)[0m
+
+[1;34mtotals:[0m 1 allow · 0 warn · 0 block
+PASS dirgha scanner: verdict allow (not a refusal)
+
+RESULT: PASS (15 checks, 0 failures)
+temp root removed: /tmp/zero-M5-g2-install-proof.AjpTNc
