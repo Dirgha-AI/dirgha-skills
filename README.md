@@ -2,16 +2,32 @@
   <img src="assets/banner.svg" alt="Dirgha Skills — open agent skills for secure, verifiable autonomous work" width="100%">
 </p>
 
-# Dirgha Skills
+<p align="center">
+  <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills Spec"></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/verifier-259%20checks-brightgreen.svg" alt="Verifier: 259 checks passing"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-19-22c55e.svg" alt="19 skills"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
+  <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Website"></a>
+</p>
+
+<h1 align="center">Dirgha Skills</h1>
+
+<p align="center">
+  <strong>Executable, gated agent skills for secure, verifiable autonomous work.</strong><br>
+  CI-gated for OpenCode, Claude Code, Codex, and Dirgha — install one file, your agent loads it when the task matches.
+</p>
 
 Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.
 
 Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 2026-12-05).
 
-**Nineteen plain-file skills — no runtime, no account, no lock-in.**
-Coordinate parallel coding agents without collisions, run proven startup
-playbooks, and diligence investors with a scored, evidence-first funnel.
-Every skill is one `SKILL.md` file your host already knows how to load.
+**What are skills?** Folders of instructions, scripts, and resources that your
+agent host loads dynamically to improve performance on specialized tasks —
+the [Agent Skills](https://agentskills.io/specification.md) format: one
+`SKILL.md` per skill, frontmatter carrying `name` and `description`, then the
+procedure your agent follows. This repo ships nineteen of them, from
+multi-agent coordination to investor diligence — plain files, no runtime,
+no account, no lock-in.
 
 ## Quickstart (60 seconds)
 
@@ -33,6 +49,18 @@ writes the skill into the host you name, with a lockfile and content hashes.
 Rust binary that supports exactly two hosts, `opencode` and `claude-code`. It
 writes a single `SKILL.md` and keeps no lockfile. There is no public release today — the installer source is not yet published as a standalone repository,
 so use the skills CLI path above until the first release (Apache-2.0).
+
+## How it works
+
+<p align="center">
+  <img src="assets/how-it-works.svg" alt="How Dirgha Skills work: pick a skill, install one file, your host loads it, your agent follows the procedure" width="100%">
+</p>
+
+## Skills map
+
+<p align="center">
+  <img src="assets/skills-map.svg" alt="Map of the 19 Dirgha skills grouped by orchestration, engineering, startup and strategy, and fundraising" width="100%">
+</p>
 
 Verified skill discovery paths (checked 2026-12). Only the first two are
 supported by the binary; the rest state what a host needs:

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="How Dirgha Skills work: pick a skill, install one file, your host loads it, your agent follows the procedure">
+  <rect width="1200" height="360" fill="#ffffff"/>
+  <text x="60" y="56" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How it works</text>
+  <text x="60" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#64748b">One plain file per skill. Your host loads it when the task matches — no server, no account, no daemon.</text>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="60" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
+    <circle cx="100" cy="170" r="20" fill="#1840ed"/><text x="100" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="88" y="232" font-size="23" font-weight="700" fill="#0f172a">Pick a skill</text>
+    <text x="88" y="262" font-size="16" fill="#475569">Browse the index below.</text>
+    <text x="88" y="284" font-size="16" fill="#475569">One folder, one SKILL.md.</text>
+  </g>
+  <text x="315" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#1840ed">→</text>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="350" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
+    <circle cx="390" cy="170" r="20" fill="#1840ed"/><text x="390" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="378" y="232" font-size="23" font-weight="700" fill="#0f172a">Install one file</text>
+    <text x="378" y="262" font-family="Consolas, monospace" font-size="14" fill="#475569">npx skills add …</text>
+    <text x="378" y="284" font-size="16" fill="#475569">Lockfile + content hashes.</text>
+  </g>
+  <text x="605" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#1840ed">→</text>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="640" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
+    <circle cx="680" cy="170" r="20" fill="#1840ed"/><text x="680" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="668" y="232" font-size="23" font-weight="700" fill="#0f172a">Host loads it</text>
+    <text x="668" y="262" font-size="16" fill="#475569">OpenCode · Claude · Codex</text>
+    <text x="668" y="284" font-size="16" fill="#475569">Discovery paths verified.</text>
+  </g>
+  <text x="895" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#22c55e">→</text>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="930" y="130" width="240" height="170" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="970" cy="170" r="20" fill="#22c55e"/><text x="970" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="958" y="232" font-size="23" font-weight="700" fill="#0f172a">Agent acts</text>
+    <text x="958" y="262" font-size="16" fill="#475569">Follows the procedure.</text>
+    <text x="958" y="284" font-size="16" fill="#475569">Evidence you can check.</text>
+  </g>
+</svg>

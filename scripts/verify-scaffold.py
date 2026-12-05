@@ -239,6 +239,14 @@ def main():
           "presentation: install command lands in the first screen (line <= 60)")
     check(not any(tok in readme_text for tok in ("TODO", "TBD", "Lorem ipsum")),
           "presentation: README carries no placeholder markers")
+    check((root / "assets" / "how-it-works.svg").is_file(),
+          "presentation: workflow diagram asset exists")
+    check("assets/how-it-works.svg" in readme_text,
+          "presentation: README embeds the workflow diagram")
+    check((root / "assets" / "skills-map.svg").is_file(),
+          "presentation: skills map diagram asset exists")
+    check("assets/skills-map.svg" in readme_text,
+          "presentation: README embeds the skills map diagram")
 
     # INSTALL-FOR-AGENTS surface + fenced-command allowlist
     install = root / "INSTALL-FOR-AGENTS.md"
