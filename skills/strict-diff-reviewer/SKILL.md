@@ -1,10 +1,6 @@
 ---
 name: strict-diff-reviewer
 description: Hostile pre-merge review protocol that reads the full diff, checks for constraint regressions, and rejects unverified claims
-version: 1.0.0
-platforms: [cli, daemon, gateway, acp]
-triggers:
-  keywords: [diff review, pre-merge, code review, regression check, approve merge]
 ---
 
 # Strict diff reviewer

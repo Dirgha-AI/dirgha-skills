@@ -1,10 +1,6 @@
 ---
 name: ui-ux-polish-audit
 description: First-run and visual QA checklist covering time-to-first-value, empty states, contrast, responsive viewports, and dead controls
-version: 1.0.0
-platforms: [cli, daemon, gateway, acp]
-triggers:
-  keywords: [ui polish, ux audit, first-run, onboarding, visual qa, responsive]
 ---
 
 # UI/UX polish audit

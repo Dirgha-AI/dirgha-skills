@@ -1,10 +1,6 @@
 ---
 name: deepseek-worker-briefing
 description: Write atomic task briefs that let fast open-weight worker models complete one bounded change with verifiable evidence
-version: 1.0.0
-platforms: [cli, daemon, gateway, acp]
-triggers:
-  keywords: [worker brief, delegate task, atomic brief, fleet, orchestra, subagent]
 ---
 
 # DeepSeek worker briefing
