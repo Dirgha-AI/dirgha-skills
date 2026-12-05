@@ -19,9 +19,9 @@ One `SKILL.md` source tree (`skills/<name>/SKILL.md`), four thin references:
 - **OpenCode** — add the repo URL to the `skills` array in `opencode.json(c)`.
 - **Claude Code** — add the marketplace that vendors the skills.
 - **Codex** — reference the same `SKILL.md` tree.
-- **OpenHands** — `/add-skill <skills-repo-url>`.
+- **OpenHands** — `/add-skill https://github.com/Dirgha-AI/dirgha-skills`.
 
-`<skills-repo-url>` is a placeholder until the public repository exists (publication pending
+`https://github.com/Dirgha-AI/dirgha-skills` is a placeholder until the public repository exists (publication pending
 Salik, above).
 
 ## Skills in this tree
