@@ -205,7 +205,7 @@ def main():
         "supports exactly two hosts, `opencode` and `claude-code`",
         "keeps no lockfile",
         "no public release today",
-        "clone and build it (Apache-2.0)",
+        "installer source is not yet published",
     ]:
         check(snippet in readme_text, f"README no-Node fallback states: {snippet}")
     host_rows = [ln for ln in readme_text.splitlines() if ln.startswith("| **")]

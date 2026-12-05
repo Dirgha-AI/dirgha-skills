@@ -2,15 +2,13 @@
 
 Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.
 
-Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 2026-12-05,
-Salik decision D4). The `multi-agent` installer CLI installs the coordinator skill from
+Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 2026-12-05).
+The `multi-agent` installer CLI installs the coordinator skill from
 this tree into OpenCode and Claude Code skill directories.
 
 This repo distributes Dirgha's agent skills as one `SKILL.md` source tree that
 compatible agent hosts can reference. It contains no product code: the skills
-are guidance files, copied verbatim from the Dirgha repository
-([Dirgha-AI/dirgha](https://github.com/Dirgha-AI/dirgha) at commit
-`1678be5d5e9ef3dfa8418c3f7e2d38ce2660bb4a`, Apache-2.0 — see `LICENSE`).
+are guidance files (Apache-2.0 and MIT — see `LICENSE` and `NOTICE`).
 
 ## Install
 
@@ -23,16 +21,9 @@ npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a openco
 
 No-Node alternative: the `multi-agent` installer is one standard-library Rust
 binary that supports exactly two hosts, `opencode` and `claude-code`. It writes
-a single `SKILL.md` and keeps no lockfile. There is no public release today, so
-clone and build it (Apache-2.0) until one exists:
-
-```bash
-git clone https://github.com/Dirgha-AI/multi-agent
-cd multi-agent
-cargo build --release
-./target/release/multi-agent install opencode
-./target/release/multi-agent install claude-code
-```
+a single `SKILL.md` and keeps no lockfile. There is no public release today —
+the installer source is not yet published as a standalone repository, so use
+the skills CLI path above until the first release (Apache-2.0).
 
 Verified skill discovery paths (checked 2026-12). Only the first two are
 supported by the binary; the rest state what a host needs:
