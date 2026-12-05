@@ -2,12 +2,17 @@
 """Verify the dirgha-skills scaffold. Standard library only.
 
 Checks: parseable skill front matter (name matches its directory, description
-present), MCP server.json drafts against the researched Official MCP Registry
-schema requirements (name/description/version, description <= 100 chars,
-name pattern + io.github.Dirgha-AI namespace, Package registryType/identifier/
-stdio transport, no remotes claimed), README/INSTALL verified-command surface,
-no machine-absolute paths, no secrets-pattern strings, Apache-2.0 LICENSE,
-and no git remote configured. Exits non-zero if any check fails.
+present; the coordinator frontmatter is exactly name+description; every other
+skill carries no version/platforms/triggers keys; the coordinator body makes no
+daemon/gateway/webhook/server-sent/ACP claims), MCP server.json drafts against
+the researched Official MCP Registry schema requirements (name/description/
+version, description <= 100 chars, name pattern + io.github.Dirgha-AI namespace,
+Package registryType/identifier/stdio transport, no remotes claimed),
+README/INSTALL verified-command surface (published status line, skills-CLI
+primary install, no-Node fallback, host table), no machine-absolute paths, no
+secrets-pattern strings, Apache-2.0 LICENSE, and the published origin remote
+(an explicit counted skip in a .git-less scaffold export). Exits non-zero if
+any check fails.
 
 The verifier file itself is excluded from the path/secret text scan because it
 necessarily contains those patterns as literals.
@@ -25,6 +30,7 @@ EXPECTED_SKILLS = {
     "ui-ux-polish-audit",
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
+FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}
 NAME_RE = re.compile(r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$")
 ABS_PATH_RE = re.compile(r"\b[A-Za-z]:\\[A-Za-z]|/Users/[A-Za-z]+/|/home/[A-Za-z]+/")
 SECRET_RE = re.compile(
@@ -33,6 +39,7 @@ SECRET_RE = re.compile(
     r"|(api[_-]?key|password|secret|token)\s*[:=]\s*\S+",
     re.IGNORECASE,
 )
+CLAIM_RE = re.compile(r"(?i:\b(?:daemon|gateway|webhook|server-sent)\b)|\bACP\b")
 ALLOWED_COMMANDS = {"npm", "dirgha", "git", "cd", "rm", "node"}
 ONE_LINER = (
     "Dirgha builds open runtime, security, and payment infrastructure "
@@ -53,6 +60,12 @@ def check(ok, label):
         print(f"FAIL: {label}")
 
 
+def skip_ok(label):
+    global checks
+    checks += 1
+    print(f"ok: {label}")
+
+
 def rel(root, p):
     return p.relative_to(root).as_posix()
 
@@ -70,6 +83,14 @@ def parse_front_matter(text):
         if m:
             fields[m.group(1)] = m.group(2).strip()
     return fields
+
+
+def front_matter_body(text):
+    text = text.replace("\r\n", "\n")
+    if not text.startswith("---\n"):
+        return text
+    end = text.find("\n---\n", 4)
+    return text[end + 5:] if end != -1 else ""
 
 
 def main():
@@ -92,11 +113,29 @@ def main():
         if not skill_md.is_file():
             check(False, f"skills/{name}/SKILL.md exists")
             continue
-        fields = parse_front_matter(skill_md.read_text(encoding="utf-8", errors="replace"))
+        text = skill_md.read_text(encoding="utf-8", errors="replace")
+        fields = parse_front_matter(text)
         check(fields is not None, f"skills/{name}/SKILL.md front matter delimiters parse")
         if fields is not None:
             check(fields.get("name") == name, f"skills/{name}/SKILL.md name == directory")
             check(bool(fields.get("description")), f"skills/{name}/SKILL.md description present")
+            keys = set(fields)
+            if name == "multi-agent-coordinator":
+                got = ", ".join(sorted(keys)) or "none"
+                check(keys == {"name", "description"},
+                      f"skills/{name}/SKILL.md frontmatter keys exactly [name, description] (got: {got})")
+                body = front_matter_body(text)
+                found = sorted({m.group(0) for m in CLAIM_RE.finditer(body)})
+                shown = ", ".join(found) if found else "none"
+                check(not found,
+                      f"skills/{name}/SKILL.md body claims no daemon/gateway/webhook/server-sent/ACP "
+                      f"(found: {shown})")
+            else:
+                forbidden = sorted(keys & FORBIDDEN_SKILL_KEYS)
+                shown = ", ".join(forbidden) if forbidden else "none"
+                check(not forbidden,
+                      f"skills/{name}/SKILL.md frontmatter has none of version/platforms/triggers "
+                      f"(found: {shown})")
 
     # MCP server.json drafts
     mcp_root = root / "mcp"
@@ -138,16 +177,34 @@ def main():
     readme = root / "README.md"
     readme_text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
     check(ONE_LINER in readme_text, "README carries the canonical one-liner")
-    check("local scaffold, publication pending Salik" in readme_text,
-          "README carries honest local-scaffold status line")
-    for host, snippet in [
-        ("OpenCode", "skills` array in `opencode.json(c)`"),
-        ("Claude Code", "marketplace that vendors the skills"),
-        ("Codex", "reference the same `SKILL.md` tree"),
-        ("OpenHands", "/add-skill <skills-repo-url>"),
+    check("Status: **published** at https://github.com/Dirgha-AI/dirgha-skills" in readme_text,
+          "README carries published status line for the repo URL")
+    for snippet in [
+        "npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode",
+        "Node.js 22.20+",
+        "lockfile and content hashes",
     ]:
-        check(host in readme_text and snippet in readme_text,
-              f"README has per-host install line: {host}")
+        check(snippet in readme_text, f"README primary install line contains: {snippet}")
+    for snippet in [
+        "No-Node alternative",
+        "supports exactly two hosts, `opencode` and `claude-code`",
+        "keeps no lockfile",
+        "no public release today",
+        "clone and build it (Apache-2.0)",
+    ]:
+        check(snippet in readme_text, f"README no-Node fallback states: {snippet}")
+    host_rows = [ln for ln in readme_text.splitlines() if ln.startswith("| **")]
+    for host, needle in [
+        ("OpenCode", "`~/.config/opencode/skills`"),
+        ("Claude Code", "`~/.claude/skills/<name>/SKILL.md`"),
+        ("Codex", "`$HOME/.agents/skills`"),
+        ("Gemini CLI", "`~/.gemini/skills/`"),
+        ("Qoder CLI", "`~/.qoder/skills/{skill-name}/SKILL.md`"),
+        ("Aider", "`aider --read CONVENTIONS.md`"),
+        ("Goose", "**UNKNOWN.**"),
+    ]:
+        row = next((ln for ln in host_rows if ln.startswith(f"| **{host}** |")), "")
+        check(needle in row, f"README host table row: {host} documents {needle}")
     check("@dirgha/code" in readme_text and "dirgha doctor" in readme_text,
           "README references only verified Dirgha commands")
 
@@ -185,12 +242,15 @@ def main():
         check(not ABS_PATH_RE.search(text), f"{rel(root, p)}: no machine-absolute paths")
         check(not SECRET_RE.search(text), f"{rel(root, p)}: no secrets-pattern strings")
 
-    # No git remote configured
+    # Published repo remote: origin must exist. A .git-less export has no remotes
+    # to inspect, so it is an explicit counted skip, never a silent drop.
     if (root / ".git").exists():
-        out = subprocess.run(["git", "-C", str(root), "remote"], capture_output=True, text=True)
-        check(out.returncode == 0 and out.stdout.strip() == "", "git remote -v is empty (no remotes)")
+        out = subprocess.run(["git", "-C", str(root), "remote", "-v"], capture_output=True, text=True)
+        remotes = {line.split()[0] for line in out.stdout.splitlines() if line.strip()}
+        check(out.returncode == 0 and "origin" in remotes,
+              "git origin remote configured (published repo)")
     else:
-        print("skip: no .git directory, remote check skipped")
+        skip_ok("git origin remote check skipped: no .git directory in scaffold copy (nothing to inspect)")
 
     print(f"RESULT: {'FAIL' if failures else 'PASS'} ({checks} checks, {len(failures)} failures)")
     return 1 if failures else 0
