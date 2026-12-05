@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Dirgha-AI/dirgha-mcp",
+  "title": "Dirgha MCP Kernel",
+  "description": "Dirgha coding-agent MCP kernel over stdio, with gated tools and offline-verifiable receipts.",
+  "repository": {
+    "url": "https://github.com/Dirgha-AI/dirgha",
+    "source": "github"
+  },
+  "version": "2.1.4",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@dirgha/code",
+      "version": "2.1.4",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

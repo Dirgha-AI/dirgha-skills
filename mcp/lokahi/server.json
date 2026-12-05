@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Dirgha-AI/lokahi",
+  "title": "Lokahi MCP Gate",
+  "description": "Lokahi deterministic MCP policy gate and stdio proxy for agent tool calls. Fail-closed.",
+  "repository": {
+    "url": "https://github.com/Dirgha-AI/lokahi",
+    "source": "github"
+  },
+  "version": "1.3.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "lokahi",
+      "version": "1.3.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
