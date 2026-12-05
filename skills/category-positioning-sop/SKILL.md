@@ -1,6 +1,6 @@
 ---
 name: category-positioning-sop
-description: How to turn a thin AI wrapper startup into a category leader. Positioning SOP for AI-native startups. Use when the user mentions category positioning, turning an AI wrapper into a category leader, a positioning SOP, category design, or startup positioning, AI wrapper to category leader.
+description: Use when the user is positioning an AI-native startup, testing whether a product is a thin wrapper, defining a category, or writing a category positioning narrative.
 disable-model-invocation: false
 ---
 

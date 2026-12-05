@@ -1,6 +1,6 @@
 ---
 name: ai-native-build-log
-description: Document and demonstrate how to build software with AI-native workflows — prompting, agent orchestration, build process, and the result. Use when the user mentions an AI-native build, building with AI, an AI-native workflow, prompting process, agent orchestration, or a build log, how I built with AI.
+description: Use when the user wants to document or demonstrate an AI-native build, including prompts, agent orchestration, workflow decisions, and results, or asks how a product was built with AI.
 disable-model-invocation: false
 ---
 

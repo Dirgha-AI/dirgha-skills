@@ -1,6 +1,6 @@
 ---
 name: scaling-up-framework
-description: Align People, Strategy, Execution, and Cash to scale a company past the founder-led stage. Use when the user asks about scaling a company, organizational alignment, Rockefeller habits, a one-page strategic plan, or growth bottlenecks, scaling up, company scaling, one page strategic plan.
+description: Use when the user is scaling past the founder-led stage and needs help with people, strategy, execution, cash, Rockefeller habits, a one-page strategic plan, or growth bottlenecks.
 disable-model-invocation: false
 ---
 

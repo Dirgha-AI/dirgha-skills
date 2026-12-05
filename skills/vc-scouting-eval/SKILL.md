@@ -1,6 +1,6 @@
 ---
 name: vc-scouting-eval
-description: Build and score a neutral investor target list, then diligence VCs before a term sheet. Use when you need to find investors, build a target list, score investors, diligence a VC, or estimate how many investors to contact.
+description: Use when the user needs to find, filter, score, or diligence investors, build a neutral VC target list, estimate funnel size, or prepare for a term-sheet conversation.
 ---
 
 # VC Scouting & Evaluation

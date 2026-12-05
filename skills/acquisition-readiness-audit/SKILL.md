@@ -1,6 +1,6 @@
 ---
 name: acquisition-readiness-audit
-description: Assess and prepare your company for acquisition by identifying buyers, cleaning your cap table, and organizing due diligence materials. Use when the user mentions acquisition readiness, getting acquired, buyer identification, due diligence prep, a clean cap table, valuation drivers, or exit preparation.
+description: Use when the user is preparing for an acquisition, identifying likely buyers, cleaning a cap table, organizing due diligence, or assessing exit readiness and valuation drivers.
 disable-model-invocation: false
 ---
 

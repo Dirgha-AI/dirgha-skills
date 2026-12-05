@@ -1,6 +1,6 @@
 ---
 name: post-eval
-description: Evaluate a draft social post (X/Twitter or LinkedIn) before publishing. Scores strategic alignment, proof of work, content quality, timing, and risk, then recommends POST or DON'T POST. Use when the user says "evaluate this post", "should I post this", "review my tweet", "check this LinkedIn", "is this post good", or pastes draft copy for feedback, post feedback.
+description: Use when the user wants a draft post evaluated before publishing on X or LinkedIn, including strategic alignment, proof, quality, timing, risk, or a POST or DON'T POST decision.
 disable-model-invocation: false
 ---
 

@@ -27,8 +27,15 @@ runbook below).
 The canonical hash is frozen in the harness:
 
 ```
-a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+4aeb7b215f26c7e3a3425748c6b2425ccef037dc7c383270addd44682c4e0fd4
 ```
+
+History: the 2026-12-05 transcript recorded the prior frontmatter at
+`a89ea33a…`. On 2026-12-06 the coordinator description was rewritten to start
+with "Use when", so the frozen hash was re-pinned to `4aeb7b21…`. A fresh
+four-leg run needs the rebuilt binary and a Linux host; the local Windows
+attempt on 2026-12-06 failed because the available `multi-agent` binary embeds
+the old skill bytes and the HOME path mapping did not register as user-scoped.
 
 ## Run
 
@@ -80,9 +87,8 @@ The committed transcript is the all-pass run after that fix.
 
 **Not executed in this milestone.** It requires:
 
-1. Salik's push approval for the `dirgha-skills` line (the fixed frontmatter is
-   still only in local commits), and
-2. Salik's hands on the keyboard for the `npx` leg.
+1. these bytes to be pushed to the public repository, and
+2. a person at the keyboard for the `npx` leg.
 
 Do not run this before the push: the public repo would serve old bytes.
 
@@ -125,7 +131,7 @@ and its hash must be:
 
 ```bash
 sha256sum "$PROOF_HOME/.config/opencode/skills/multi-agent-coordinator/SKILL.md"
-# a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18
+# 4aeb7b215f26c7e3a3425748c6b2425ccef037dc7c383270addd44682c4e0fd4
 ```
 
 The CLI's own success line is quoted with the hash; a success line without the

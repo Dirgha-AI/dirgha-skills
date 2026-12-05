@@ -1,6 +1,6 @@
 ---
 name: aeo-geo-playbook
-description: Answer Engine Optimization / Generative Engine Optimization playbook. A repeatable system for becoming the answer AI engines give for your category queries. Use when the user mentions AEO, GEO, AI visibility, answer engine optimization, generative engine optimization, or getting cited by ChatGPT, Claude, Perplexity, Gemini, or Google AI Overviews, AEO playbook, GEO playbook, AI visibility audit.
+description: Use when the user wants to improve answer engine optimization (AEO), generative engine optimization (GEO), AI visibility, or citations in ChatGPT, Claude, Perplexity, Gemini, or Google AI Overviews.
 disable-model-invocation: false
 ---
 

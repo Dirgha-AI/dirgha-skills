@@ -1,6 +1,6 @@
 ---
 name: deep-work-protocol
-description: Design rituals and schedules that maximize focused, distraction-free work on your highest-value tasks. Use when the user asks about deep work, focus schedules, attention residue, productivity rituals, or cognitive performance.
+description: Use when the user wants to design deep-work rituals, focus schedules, attention-residue controls, or productivity routines for sustained concentration.
 disable-model-invocation: false
 ---
 

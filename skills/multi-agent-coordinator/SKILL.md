@@ -1,6 +1,6 @@
 ---
 name: multi-agent-coordinator
-description: Coordinate one architect with parallel worker agents using exclusive ownership, small verified milestones, and human-gated publishing
+description: Use when a task is large enough for multiple agents but still needs one architect to own planning, file boundaries, integration, verification, and human approval for publishing.
 ---
 
 # Multi-agent coordinator

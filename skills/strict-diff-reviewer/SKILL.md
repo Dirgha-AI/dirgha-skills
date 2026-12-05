@@ -1,6 +1,6 @@
 ---
 name: strict-diff-reviewer
-description: Hostile pre-merge review protocol that reads the full diff, checks for constraint regressions, and rejects unverified claims
+description: Use when a change is ready for pre-merge review and the reviewer must read the full diff, check constraints, rerun verification, and reject unsupported claims.
 ---
 
 # Strict diff reviewer

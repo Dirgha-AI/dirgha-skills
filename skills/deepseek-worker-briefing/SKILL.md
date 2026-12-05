@@ -1,6 +1,6 @@
 ---
 name: deepseek-worker-briefing
-description: Write atomic task briefs that let fast open-weight worker models complete one bounded change with verifiable evidence
+description: Use when dispatching a bounded task to an open-weight worker model through Dirgha, OpenCode subagents, or a similar runner and the brief needs explicit scope, allowed paths, verification commands, and a return contract.
 ---
 
 # DeepSeek worker briefing

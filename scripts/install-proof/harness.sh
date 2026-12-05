@@ -21,7 +21,7 @@
 set -euo pipefail
 
 SKILL_NAME="multi-agent-coordinator"
-EXPECTED_SHA="a89ea33a4d73986f86a4a84ad3ad7849c0c0a9289857cdad70b644b8ac1efb18"
+EXPECTED_SHA="4aeb7b215f26c7e3a3425748c6b2425ccef037dc7c383270addd44682c4e0fd4"
 
 skills_src=""
 binary=""

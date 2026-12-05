@@ -1,6 +1,6 @@
 ---
 name: growth-hacking-loop
-description: Run rapid growth experiments across acquisition, activation, retention, and revenue using a structured growth team process. Use when the user mentions growth hacking, growth teams, rapid experimentation, activation, retention, or a stalled acquisition funnel, user activation, retention loop.
+description: Use when the user needs growth experimentation across acquisition, activation, retention, or revenue, especially when a growth team, growth hacking, or a stalled funnel is involved.
 disable-model-invocation: false
 ---
 

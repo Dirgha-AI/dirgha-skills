@@ -1,36 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="How Dirgha Skills work: pick a skill, install one file, your host loads it, your agent follows the procedure">
-  <rect width="1200" height="360" fill="#ffffff"/>
-  <text x="60" y="56" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How it works</text>
-  <text x="60" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#64748b">One plain file per skill. Your host loads it when the task matches — no server, no account, no daemon.</text>
-  <g font-family="'Segoe UI', Arial, sans-serif">
-    <rect x="60" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
-    <circle cx="100" cy="170" r="20" fill="#1840ed"/><text x="100" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
-    <text x="88" y="232" font-size="23" font-weight="700" fill="#0f172a">Pick a skill</text>
-    <text x="88" y="262" font-size="16" fill="#475569">Browse the index below.</text>
-    <text x="88" y="284" font-size="16" fill="#475569">One folder, one SKILL.md.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="workflow-title workflow-desc">
+  <title id="workflow-title">How Dirgha Skills work</title>
+  <desc id="workflow-desc">Warm editorial workflow diagram with four steps: pick a skill, install its SKILL.md, let the agent host load it, and have the agent follow the procedure with verifiable work.</desc>
+  <rect width="1200" height="420" fill="#f4efe4"/>
+  <text x="64" y="72" font-family="'Literata', Georgia, serif" font-size="38" font-weight="500" letter-spacing="-1" fill="#191612">How Dirgha Skills work</text>
+  <text x="64" y="106" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2.5" fill="#963d2b">FOUR STEPS · ONE FILE</text>
+
+  <g aria-label="Step 1: pick a skill">
+    <rect x="64" y="150" width="250" height="180" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="64" y1="150" x2="314" y2="150" stroke="#963d2b" stroke-width="5"/>
+    <text x="92" y="188" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#963d2b">01</text>
+    <text x="92" y="226" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" fill="#191612">Pick a skill</text>
+    <text x="92" y="258" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#433c34">Browse the index.</text>
+    <text x="92" y="284" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#6f6558">one SKILL.md</text>
   </g>
-  <text x="315" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#1840ed">→</text>
-  <g font-family="'Segoe UI', Arial, sans-serif">
-    <rect x="350" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
-    <circle cx="390" cy="170" r="20" fill="#1840ed"/><text x="390" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-    <text x="378" y="232" font-size="23" font-weight="700" fill="#0f172a">Install one file</text>
-    <text x="378" y="262" font-family="Consolas, monospace" font-size="14" fill="#475569">npx skills add …</text>
-    <text x="378" y="284" font-size="16" fill="#475569">Lockfile + content hashes.</text>
+  <text x="338" y="252" font-family="'IBM Plex Mono', Consolas, monospace" font-size="30" fill="#c89d54" aria-hidden="true">→</text>
+
+  <g aria-label="Step 2: install one file">
+    <rect x="384" y="150" width="250" height="180" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="384" y1="150" x2="634" y2="150" stroke="#963d2b" stroke-width="5"/>
+    <text x="412" y="188" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#963d2b">02</text>
+    <text x="412" y="226" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" fill="#191612">Install one file</text>
+    <text x="412" y="258" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#6f6558">npx skills add …</text>
+    <text x="412" y="284" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#433c34">Lockfile + hashes</text>
   </g>
-  <text x="605" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#1840ed">→</text>
-  <g font-family="'Segoe UI', Arial, sans-serif">
-    <rect x="640" y="130" width="240" height="170" rx="14" fill="#f7f8fa" stroke="#1840ed" stroke-width="2"/>
-    <circle cx="680" cy="170" r="20" fill="#1840ed"/><text x="680" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-    <text x="668" y="232" font-size="23" font-weight="700" fill="#0f172a">Host loads it</text>
-    <text x="668" y="262" font-size="16" fill="#475569">OpenCode · Claude · Codex</text>
-    <text x="668" y="284" font-size="16" fill="#475569">Discovery paths verified.</text>
+  <text x="658" y="252" font-family="'IBM Plex Mono', Consolas, monospace" font-size="30" fill="#c89d54" aria-hidden="true">→</text>
+
+  <g aria-label="Step 3: host loads it">
+    <rect x="704" y="150" width="250" height="180" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="704" y1="150" x2="954" y2="150" stroke="#963d2b" stroke-width="5"/>
+    <text x="732" y="188" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#963d2b">03</text>
+    <text x="732" y="226" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" fill="#191612">Host loads it</text>
+    <text x="732" y="258" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#433c34">OpenCode · Claude · Codex</text>
+    <text x="732" y="284" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#433c34">Host's skill path</text>
   </g>
-  <text x="895" y="225" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#22c55e">→</text>
-  <g font-family="'Segoe UI', Arial, sans-serif">
-    <rect x="930" y="130" width="240" height="170" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-    <circle cx="970" cy="170" r="20" fill="#22c55e"/><text x="970" y="179" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
-    <text x="958" y="232" font-size="23" font-weight="700" fill="#0f172a">Agent acts</text>
-    <text x="958" y="262" font-size="16" fill="#475569">Follows the procedure.</text>
-    <text x="958" y="284" font-size="16" fill="#475569">Evidence you can check.</text>
+  <text x="928" y="252" font-family="'IBM Plex Mono', Consolas, monospace" font-size="30" fill="#c89d54" aria-hidden="true">→</text>
+
+  <g aria-label="Step 4: agent acts">
+    <rect x="968" y="150" width="224" height="180" rx="6" fill="#f6efe1" stroke="#c89d54" stroke-width="1.5"/>
+    <line x1="968" y1="150" x2="1192" y2="150" stroke="#c89d54" stroke-width="5"/>
+    <text x="994" y="188" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#963d2b">04</text>
+    <text x="994" y="226" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" fill="#191612">Agent acts</text>
+    <text x="994" y="258" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#433c34">Follows procedure</text>
+    <text x="994" y="284" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#433c34">Verifiable result</text>
   </g>
+  <text x="64" y="372" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6f6558">No server. No account. No daemon.</text>
 </svg>

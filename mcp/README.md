@@ -1,10 +1,8 @@
 # MCP `server.json` drafts (unpublished)
 
-One draft per MCP server, written against the Official MCP Registry schema
-(`https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json` — the
-maintained schema hosted by the registry, not a schema invented here). Nothing in this
-folder is published: publishing needs the `io.github.Dirgha-AI` namespace, which is a
-Salik-owned GitHub-auth step.
+One draft per MCP server, written against the Official MCP Registry schema at `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`.
+
+Nothing in this folder is published. Publishing requires authentication for the `io.github.Dirgha-AI` namespace.
 
 | Draft | Server name | Package | Transport |
 |---|---|---|---|
@@ -12,29 +10,19 @@ Salik-owned GitHub-auth step.
 | `lokahi/server.json` | `io.github.Dirgha-AI/lokahi` | PyPI `lokahi` 1.3.2 | stdio |
 | `abundance-mcp/server.json` | `io.github.Dirgha-AI/abundance-mcp` | npm `@dirgha/abundance` 0.1.1 | stdio |
 
-Transports are declared truthfully: all three servers speak MCP over stdio locally today
-(Dirgha's native host serves its tool registry over stdio; Lokahi's console script is its
-stdio proxy; Abundance's MCP bin uses a stdio transport). No `remotes` endpoint is claimed,
-because no public remote endpoint runs.
+All three drafts use local stdio transport. Dirgha's native host serves its tool registry over stdio, Lokahi's console script is its stdio proxy, and Abundance's MCP binary uses a stdio transport. No remote endpoint is claimed because none runs publicly.
 
-## Placeholder fields awaiting a real publish decision
+## Fields to resolve before publication
 
-- **Abundance package identifier/version** — `@dirgha/abundance` 0.1.1 is the local package
-  record; the package is not published to npm yet (registry lookup returns 404). The
-  `packages` entry becomes real only when the publish-or-not decision lands and the package
-  is on npm.
-- **Lokahi package version** — `1.3.2` is the version in the Lokahi repository; the live
-  PyPI version is older until 1.3.2 is published. Publish first, then the registry entry.
-- **`mcpName` ownership markers** — the registry verifies package ownership via an
-  `mcpName` field (npm) or an `mcp-name:` line in the package README (PyPI). Those markers
-  belong in the Dirgha, Lokahi, and Abundance packages, not in this repo, and are still to
-  be added there.
-- **Binary/argument selection** — which installed binary a registry client launches (for
-  Dirgha, the native host's `--mcp` mode) is a publish-time decision; the drafts declare
-  package + stdio transport only.
-- **Repository `id`** — optional in the schema; fill from the GitHub API at publish time if
-  wanted.
+- **Abundance package identifier and version.** `@dirgha/abundance` 0.1.1 is the local package record, but the package is not on npm yet. The `packages` entry becomes usable only after the package is published.
+- **Lokahi package version.** `1.3.2` is the version in the Lokahi repository. PyPI still serves an older version, so publish 1.3.2 before adding the registry entry.
+- **`mcpName` ownership markers.** The registry verifies package ownership through an `mcpName` field for npm or an `mcp-name:` line in the PyPI README. Add those markers in the Dirgha, Lokahi, and Abundance packages.
+- **Binary and argument selection.** Decide which installed binary a registry client launches. Dirgha's native host uses `--mcp`; the drafts currently declare only the package and stdio transport.
+- **Repository `id`.** This field is optional. Fill it from the GitHub API at publication time if needed.
 
-Salik-only remainder for this surface: authenticate the `io.github.Dirgha-AI` namespace,
-publish the three entries (e.g. with the registry's `mcp-publisher` validate/publish flow),
-and confirm each entry with the registry search API.
+## Publishing checklist
+
+1. Authenticate the `io.github.Dirgha-AI` namespace.
+2. Resolve the package versions and ownership markers above.
+3. Validate and publish each entry with the registry's `mcp-publisher` flow.
+4. Confirm each entry through the registry search API.

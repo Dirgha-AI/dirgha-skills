@@ -17,9 +17,9 @@ startup-agent-skills
     deep-work-protocol, doing-content-right-sop, growth-hacking-loop,
     lean-startup-method, post-eval, scaling-up-framework,
     traction-channel-prioritization, unicorn-pattern-analysis
-  Modifications: frontmatter only. The `triggers` list was removed and any
-  trigger phrase missing from the description was appended to it. Bodies and
-  evals are byte-identical. The exact changes are itemised in
+  Modifications: frontmatter only. The `triggers` list was removed, and on
+  2026-12-06 the descriptions were rewritten to start with "Use when". Bodies
+  and evals are byte-identical. The original import is itemised in
   docs/port-import-2026-12-05.md.
   License text: https://github.com/salikshah/startup-agent-skills/blob/4ec0b25/LICENSE
 
@@ -29,3 +29,15 @@ vc-scouting-eval
   License: MIT
   Copyright (c) 2026 Startup Skills contributors
   Imported: skills/vc-scouting-eval/, all tracked files byte-identical.
+
+openaeo
+  Source: https://github.com/wespreadjam/openaeo
+  Pinned commit: c2ceed6613c58da37aea4b5e1e4df97f8fb3d659
+  License: MIT
+  Copyright (c) 2026 openaeo contributors
+  Imported: skills/openaeo/ (SKILL.md, references/, scripts/ and the script
+  tests). Modifications: frontmatter description rewritten trigger-first on
+  2026-12-06. The body and references are byte-identical. The upstream
+  knowledge/ directory is not imported; two reference files name it as "in the
+  openaeo repo". See docs/port-import-2026-12-06-openaeo.md.
+  License text: https://github.com/wespreadjam/openaeo/blob/c2ceed66/LICENSE

@@ -1,6 +1,6 @@
 ---
 name: ui-ux-polish-audit
-description: First-run and visual QA checklist covering time-to-first-value, empty states, contrast, responsive viewports, and dead controls
+description: Use when a user-facing CLI, desktop, web, or TUI surface needs a first-run and visual QA pass covering time to first value, empty states, contrast, responsive viewports, or dead controls.
 ---
 
 # UI/UX polish audit

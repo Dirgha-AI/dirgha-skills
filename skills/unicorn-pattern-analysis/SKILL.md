@@ -1,6 +1,6 @@
 ---
 name: unicorn-pattern-analysis
-description: Analyze patterns across unicorn startups to extract actionable insights for category creation, timing, and funding strategy. Use when the user mentions unicorn analysis, pattern recognition, category creation, startup funding patterns, unicorn timing, or a startup case study.
+description: Use when the user wants to analyze patterns across unicorn startups for category creation, timing, funding strategy, founder-market fit, or startup case studies.
 disable-model-invocation: false
 ---
 

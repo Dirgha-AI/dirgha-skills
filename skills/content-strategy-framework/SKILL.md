@@ -1,6 +1,6 @@
 ---
 name: content-strategy-framework
-description: Avoid the content trap by building bundled, linked content strategies that create platform advantages. Use when the user mentions the content trap, content strategy, bundled content, linking strategy, platform thinking, or content differentiation.
+description: Use when the user mentions the content trap, content strategy, bundled or linked content, platform thinking, content differentiation, or a defensible content strategy.
 disable-model-invocation: false
 ---
 

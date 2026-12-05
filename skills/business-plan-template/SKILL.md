@@ -1,6 +1,6 @@
 ---
 name: business-plan-template
-description: Write a comprehensive business plan with executive summary, market analysis, competitive positioning, and financial projections. Use when the user asks for a business plan, financial projections, market analysis, a funding ask, competitive analysis, or a business plan template, winning business plan.
+description: Use when the user needs a business plan, executive summary, market analysis, competitive positioning, financial projections, funding ask, or business plan template.
 disable-model-invocation: false
 ---
 

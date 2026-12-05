@@ -1,6 +1,6 @@
 ---
 name: doing-content-right-sop
-description: Build a sustainable, distribution-first content engine that grows audience and authority without burnout. Use when the user mentions content marketing strategy, content pillars, audience building, a content calendar, content repurposing, or doing content right.
+description: Use when the user wants a distribution-first content engine, content pillars, audience building, content calendar, repurposing workflow, or sustainable content marketing SOP.
 disable-model-invocation: false
 ---
 

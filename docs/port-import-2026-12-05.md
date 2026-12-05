@@ -1,5 +1,9 @@
 # Port import, 2026-12-05
 
+> Superseded in part, 2026-12-06: the descriptions were rewritten to start with
+> "Use when" instead of appending trigger fragments. Bodies and evals remain
+> byte-identical. The diffs below record the original 2026-12-05 import.
+
 Milestone `O126 skills-port-import`. Executes the decision in
 `mission-control/growth/laxmi-submissions-2026-12-05/SINGLE-SKILLS-REPO-DECISION.md`:
 one public skills home, every skill flat under `skills/<frontmatter-name>/`.

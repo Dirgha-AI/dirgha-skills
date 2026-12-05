@@ -1,6 +1,6 @@
 ---
 name: lean-startup-method
-description: Apply the Build-Measure-Learn feedback loop to validate business hypotheses with minimum viable products. Use when the user asks about lean startup, MVP design, validated learning, build-measure-learn, or whether to pivot or persevere, build measure learn.
+description: Use when the user is applying lean startup, designing an MVP, testing a risky business hypothesis, seeking validated learning, or deciding whether to pivot or persevere.
 disable-model-invocation: false
 ---
 

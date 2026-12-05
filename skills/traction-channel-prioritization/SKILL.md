@@ -1,6 +1,6 @@
 ---
 name: traction-channel-prioritization
-description: Systematically identify and test your highest-potential traction channels using the bullseye framework. Use when the user asks which traction channel to test, mentions the bullseye framework, customer acquisition, channel prioritization, or the 19 traction channels, traction testing.
+description: Use when the user is choosing or testing traction channels, applying the bullseye framework, prioritizing customer acquisition channels, or planning a traction experiment.
 disable-model-invocation: false
 ---
 

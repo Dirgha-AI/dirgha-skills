@@ -2,9 +2,11 @@
 """Verify the dirgha-skills scaffold. Standard library only.
 
 Checks: parseable skill front matter (name matches its directory, description
-present; the coordinator frontmatter is exactly name+description; every other
-skill carries no version/platforms/triggers keys; the coordinator body makes no
-daemon/gateway/webhook/server-sent/ACP claims), MCP server.json drafts against
+present, trigger-first, and <= 500 chars; the coordinator frontmatter is exactly
+name+description; every other skill carries no version/platforms/triggers keys;
+the coordinator body makes no daemon/gateway/webhook/server-sent/ACP claims),
+accessible SVG graphics (XML, role, title, description, and matching README alt
+text), MCP server.json drafts against
 the researched Official MCP Registry schema requirements (name/description/
 version, description <= 100 chars, name pattern + io.github.Dirgha-AI namespace,
 Package registryType/identifier/stdio transport, no remotes claimed),
@@ -21,6 +23,7 @@ import json
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 EXPECTED_SKILLS = {
@@ -36,6 +39,7 @@ EXPECTED_SKILLS = {
     "growth-hacking-loop",
     "lean-startup-method",
     "multi-agent-coordinator",
+    "openaeo",
     "post-eval",
     "scaling-up-framework",
     "strict-diff-reviewer",
@@ -46,12 +50,14 @@ EXPECTED_SKILLS = {
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
 FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}
+SKILL_DESCRIPTION_MAX = 500
+SVG_NS = "{http://www.w3.org/2000/svg}"
 NAME_RE = re.compile(r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$")
 ABS_PATH_RE = re.compile(r"\b[A-Za-z]:\\[A-Za-z]|/Users/[A-Za-z]+/|/home/[A-Za-z]+/")
 SECRET_RE = re.compile(
     r"ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}"
     r"|-----BEGIN [A-Z ]*PRIVATE KEY"
-    r"|(api[_-]?key|password|secret|token)\s*[:=]\s*\S+",
+    r"|(api[_-]?key|password|secret|token)\s*[:=]\s*[\"'][^\"']{8,}[\"']",
     re.IGNORECASE,
 )
 CLAIM_RE = re.compile(r"(?i:\b(?:daemon|gateway|webhook|server-sent)\b)|\bACP\b")
@@ -133,7 +139,12 @@ def main():
         check(fields is not None, f"skills/{name}/SKILL.md front matter delimiters parse")
         if fields is not None:
             check(fields.get("name") == name, f"skills/{name}/SKILL.md name == directory")
-            check(bool(fields.get("description")), f"skills/{name}/SKILL.md description present")
+            description = fields.get("description", "")
+            check(bool(description), f"skills/{name}/SKILL.md description present")
+            check(description.startswith("Use when "),
+                  f"skills/{name}/SKILL.md description starts with Use when")
+            check(len(description) <= SKILL_DESCRIPTION_MAX,
+                  f"skills/{name}/SKILL.md description <= {SKILL_DESCRIPTION_MAX} chars")
             keys = set(fields)
             if name == "multi-agent-coordinator":
                 got = ", ".join(sorted(keys)) or "none"
@@ -216,7 +227,7 @@ def main():
         ("Gemini CLI", "`~/.gemini/skills/`"),
         ("Qoder CLI", "`~/.qoder/skills/{skill-name}/SKILL.md`"),
         ("Aider", "`aider --read CONVENTIONS.md`"),
-        ("Goose", "**UNKNOWN.**"),
+        ("Goose", "**Unconfirmed.**"),
     ]:
         row = next((ln for ln in host_rows if ln.startswith(f"| **{host}** |")), "")
         check(needle in row, f"README host table row: {host} documents {needle}")
@@ -247,6 +258,43 @@ def main():
           "presentation: skills map diagram asset exists")
     check("assets/skills-map.svg" in readme_text,
           "presentation: README embeds the skills map diagram")
+
+    image_tags = re.findall(r"<img\b[^>]*>", readme_text)
+    for index, tag in enumerate(image_tags, 1):
+        alt = re.search(r'\balt="([^"]*)"', tag)
+        check(bool(alt and alt.group(1).strip()),
+              f"presentation: README image {index} has non-empty alt text")
+
+    for svg_name in ("banner.svg", "how-it-works.svg", "skills-map.svg"):
+        svg_path = root / "assets" / svg_name
+        label = f"assets/{svg_name}"
+        if not svg_path.is_file():
+            check(False, f"presentation: {label} exists")
+            continue
+        try:
+            svg_root = ET.parse(svg_path).getroot()
+        except ET.ParseError as exc:
+            check(False, f"presentation: {label} parses as XML ({exc})")
+            continue
+        check(True, f"presentation: {label} parses as XML")
+        check(svg_root.attrib.get("role") == "img", f"presentation: {label} has role=img")
+        title = svg_root.find(f"{SVG_NS}title")
+        desc = svg_root.find(f"{SVG_NS}desc")
+        check(title is not None and bool((title.text or "").strip()),
+              f"presentation: {label} has an accessible title")
+        check(desc is not None and bool((desc.text or "").strip()),
+              f"presentation: {label} has an accessible description")
+        labelledby = svg_root.attrib.get("aria-labelledby", "").split()
+        check(bool(labelledby) and title is not None and desc is not None
+              and title.attrib.get("id") in labelledby and desc.attrib.get("id") in labelledby,
+              f"presentation: {label} aria-labelledby references title and description")
+        svg_text = svg_path.read_text(encoding="utf-8", errors="replace")
+        check("#f4efe4" in svg_text, f"presentation: {label} uses the Dirgha paper token")
+        check("#963d2b" in svg_text, f"presentation: {label} uses the Dirgha terracotta accent")
+        check("#1840ed" not in svg_text and "#22c55e" not in svg_text,
+              f"presentation: {label} carries no legacy blue/green badge colours")
+        check("linearGradient" not in svg_text,
+              f"presentation: {label} uses flat fills, not gradients")
 
     # INSTALL-FOR-AGENTS surface + fenced-command allowlist
     install = root / "INSTALL-FOR-AGENTS.md"

@@ -1,43 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Map of the 19 Dirgha skills grouped by orchestration, engineering, startup and strategy, and fundraising">
-  <rect width="1200" height="560" fill="#ffffff"/>
-  <text x="60" y="58" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">19 skills, four groups</text>
-  <text x="60" y="90" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#64748b">Every skill is one flat folder under skills/. Install only the ones your job needs.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Dirgha Skills map</title>
+  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 3 engineering skills, 15 startup and strategy skills, and 1 fundraising skill, all flat folders under skills/.</desc>
+  <rect width="1200" height="650" fill="#f4efe4"/>
+  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">20 skills, four groups</text>
+  <text x="64" y="98" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#963d2b">FLAT FOLDER UNDER skills/ · INSTALL ONLY WHAT YOUR JOB NEEDS</text>
 
-  <rect x="60" y="120" width="260" height="190" rx="14" fill="#eff6ff" stroke="#1840ed" stroke-width="2"/>
-  <text x="88" y="158" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#1840ed">Orchestration · 1</text>
-  <text x="88" y="196" font-family="Consolas, monospace" font-size="17" fill="#0f172a">multi-agent-coordinator</text>
-  <text x="88" y="228" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#475569">One architect, parallel workers,</text>
-  <text x="88" y="250" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#475569">exclusive files, verified done.</text>
-
-  <rect x="340" y="120" width="260" height="190" rx="14" fill="#f7f8fa" stroke="#475569" stroke-width="2"/>
-  <text x="368" y="158" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#334155">Engineering · 3</text>
-  <g font-family="Consolas, monospace" font-size="16" fill="#0f172a">
-    <text x="368" y="196">deepseek-worker-briefing</text>
-    <text x="368" y="228">strict-diff-reviewer</text>
-    <text x="368" y="260">ui-ux-polish-audit</text>
-  </g>
-  <text x="368" y="292" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#475569">Briefs · review · interface QA</text>
-
-  <rect x="620" y="120" width="520" height="190" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="648" y="158" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#15803d">Startup &amp; Strategy · 14</text>
-  <g font-family="Consolas, monospace" font-size="15" fill="#0f172a">
-    <text x="648" y="196">lean-startup-method · post-eval</text>
-    <text x="648" y="226">aeo-geo-playbook · growth-hacking-loop</text>
-    <text x="648" y="256">traction-channel-prioritization</text>
-    <text x="648" y="286">scaling-up-framework · deep-work-protocol</text>
+  <g aria-label="Orchestration group">
+    <rect x="64" y="128" width="356" height="176" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="64" y1="128" x2="420" y2="128" stroke="#963d2b" stroke-width="5"/>
+    <text x="88" y="168" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">ORCHESTRATION · 1</text>
+    <text x="88" y="204" font-family="Consolas, monospace" font-size="17" fill="#191612">multi-agent-coordinator</text>
+    <text x="88" y="238" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#433c34">One architect, parallel workers,</text>
+    <text x="88" y="260" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#433c34">exclusive files, verified milestones.</text>
   </g>
 
-  <rect x="60" y="330" width="1080" height="180" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-  <text x="88" y="368" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#b45309">Startup &amp; Strategy — continued</text>
-  <g font-family="Consolas, monospace" font-size="16" fill="#0f172a">
-    <text x="88" y="408">content-strategy-framework · doing-content-right-sop</text>
-    <text x="88" y="438">acquisition-readiness-audit · ai-native-build-log</text>
-    <text x="88" y="468">unicorn-pattern-analysis · business-plan-template</text>
-    <text x="88" y="498">category-positioning-sop</text>
+  <g aria-label="Engineering group">
+    <rect x="436" y="128" width="356" height="176" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="436" y1="128" x2="792" y2="128" stroke="#c89d54" stroke-width="5"/>
+    <text x="460" y="168" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">ENGINEERING · 3</text>
+    <g font-family="Consolas, monospace" font-size="15.5" fill="#191612">
+      <text x="460" y="200">deepseek-worker-briefing</text>
+      <text x="460" y="228">strict-diff-reviewer</text>
+      <text x="460" y="256">ui-ux-polish-audit</text>
+    </g>
+    <text x="460" y="284" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#6f6558">Briefs · review · interface QA</text>
   </g>
-  <rect x="880" y="350" width="230" height="140" rx="12" fill="#ffffff" stroke="#1840ed" stroke-width="2"/>
-  <text x="902" y="388" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#1840ed">Fundraising · 1</text>
-  <text x="902" y="420" font-family="Consolas, monospace" font-size="16" fill="#0f172a">vc-scouting-eval</text>
-  <text x="902" y="450" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#475569">Gate → dedupe → score</text>
-  <text x="902" y="470" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#475569">→ diligence → funnel</text>
+
+  <g aria-label="Fundraising group">
+    <rect x="808" y="128" width="336" height="176" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="808" y1="128" x2="1144" y2="128" stroke="#c89d54" stroke-width="5"/>
+    <text x="832" y="168" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">FUNDRAISING · 1</text>
+    <text x="832" y="204" font-family="Consolas, monospace" font-size="17" fill="#191612">vc-scouting-eval</text>
+    <text x="832" y="238" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#433c34">Gate → dedupe → score</text>
+    <text x="832" y="260" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#433c34">→ diligence → funnel</text>
+  </g>
+
+  <g aria-label="Startup and strategy group">
+    <rect x="64" y="320" width="1080" height="300" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="64" y1="320" x2="1144" y2="320" stroke="#963d2b" stroke-width="5"/>
+    <text x="88" y="362" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">STARTUP &amp; STRATEGY · 15</text>
+    <g font-family="Consolas, monospace" font-size="15.5" fill="#191612">
+      <text x="88" y="400">lean-startup-method</text>
+      <text x="88" y="427">aeo-geo-playbook</text>
+      <text x="88" y="454">growth-hacking-loop</text>
+      <text x="88" y="481">traction-channel-prioritization</text>
+      <text x="88" y="508">scaling-up-framework</text>
+      <text x="88" y="535">content-strategy-framework</text>
+      <text x="88" y="562">post-eval</text>
+      <text x="88" y="589">openaeo</text>
+      <text x="620" y="400">doing-content-right-sop</text>
+      <text x="620" y="427">acquisition-readiness-audit</text>
+      <text x="620" y="454">ai-native-build-log</text>
+      <text x="620" y="481">deep-work-protocol</text>
+      <text x="620" y="508">unicorn-pattern-analysis</text>
+      <text x="620" y="535">business-plan-template</text>
+      <text x="620" y="562">category-positioning-sop</text>
+    </g>
+  </g>
 </svg>
