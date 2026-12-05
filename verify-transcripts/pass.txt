@@ -1,0 +1,89 @@
+python3 scripts/verify-scaffold.py
+ok: LICENSE present, Apache-2.0
+ok: skills present (deepseek-worker-briefing, multi-agent-coordinator, strict-diff-reviewer, ui-ux-polish-audit) == source set (deepseek-worker-briefing, multi-agent-coordinator, strict-diff-reviewer, ui-ux-polish-audit)
+ok: skills/deepseek-worker-briefing/SKILL.md front matter delimiters parse
+ok: skills/deepseek-worker-briefing/SKILL.md name == directory
+ok: skills/deepseek-worker-briefing/SKILL.md description present
+ok: skills/multi-agent-coordinator/SKILL.md front matter delimiters parse
+ok: skills/multi-agent-coordinator/SKILL.md name == directory
+ok: skills/multi-agent-coordinator/SKILL.md description present
+ok: skills/strict-diff-reviewer/SKILL.md front matter delimiters parse
+ok: skills/strict-diff-reviewer/SKILL.md name == directory
+ok: skills/strict-diff-reviewer/SKILL.md description present
+ok: skills/ui-ux-polish-audit/SKILL.md front matter delimiters parse
+ok: skills/ui-ux-polish-audit/SKILL.md name == directory
+ok: skills/ui-ux-polish-audit/SKILL.md description present
+ok: mcp drafts present (abundance-mcp, dirgha-mcp, lokahi) == expected (abundance-mcp, dirgha-mcp, lokahi)
+ok: mcp/abundance-mcp/server.json parses as JSON
+ok: mcp/abundance-mcp/server.json name is registry-shaped io.github.Dirgha-AI/*
+ok: mcp/abundance-mcp/server.json description present and <= 100 chars
+ok: mcp/abundance-mcp/server.json version present and specific
+ok: mcp/abundance-mcp/server.json claims no remote endpoint
+ok: mcp/abundance-mcp/server.json has packages entry
+ok: mcp/abundance-mcp/server.json package registryType+identifier present
+ok: mcp/abundance-mcp/server.json package transport is stdio
+ok: mcp/abundance-mcp/server.json repository url+source present
+ok: mcp/dirgha-mcp/server.json parses as JSON
+ok: mcp/dirgha-mcp/server.json name is registry-shaped io.github.Dirgha-AI/*
+ok: mcp/dirgha-mcp/server.json description present and <= 100 chars
+ok: mcp/dirgha-mcp/server.json version present and specific
+ok: mcp/dirgha-mcp/server.json claims no remote endpoint
+ok: mcp/dirgha-mcp/server.json has packages entry
+ok: mcp/dirgha-mcp/server.json package registryType+identifier present
+ok: mcp/dirgha-mcp/server.json package transport is stdio
+ok: mcp/dirgha-mcp/server.json repository url+source present
+ok: mcp/lokahi/server.json parses as JSON
+ok: mcp/lokahi/server.json name is registry-shaped io.github.Dirgha-AI/*
+ok: mcp/lokahi/server.json description present and <= 100 chars
+ok: mcp/lokahi/server.json version present and specific
+ok: mcp/lokahi/server.json claims no remote endpoint
+ok: mcp/lokahi/server.json has packages entry
+ok: mcp/lokahi/server.json package registryType+identifier present
+ok: mcp/lokahi/server.json package transport is stdio
+ok: mcp/lokahi/server.json repository url+source present
+ok: README carries the canonical one-liner
+ok: README carries honest local-scaffold status line
+ok: README has per-host install line: OpenCode
+ok: README has per-host install line: Claude Code
+ok: README has per-host install line: Codex
+ok: README has per-host install line: OpenHands
+ok: README references only verified Dirgha commands
+ok: INSTALL-FOR-AGENTS.md contains: npm install -g @dirgha/code@2.1.4
+ok: INSTALL-FOR-AGENTS.md contains: dirgha setup --features
+ok: INSTALL-FOR-AGENTS.md contains: dirgha doctor
+ok: INSTALL-FOR-AGENTS.md contains: "HEALTHY"
+ok: INSTALL-FOR-AGENTS.md contains: npm uninstall -g @dirgha/code
+ok: INSTALL fenced command is verified: npm (npm install -g @dirgha/code@2.1.4)
+ok: INSTALL fenced command is verified: dirgha (dirgha setup --features)
+ok: INSTALL fenced command is verified: dirgha (dirgha doctor)
+ok: INSTALL fenced command is verified: git (git clone https://github.com/Dirgha-AI/dirgha.git)
+ok: INSTALL fenced command is verified: cd (cd dirgha && npm ci && npm run build && node bin/dirgha.mjs )
+ok: INSTALL fenced command is verified: npm (npm uninstall -g @dirgha/code)
+ok: INSTALL fenced command is verified: rm (rm -rf ~/.dirgha)
+ok: .gitignore: no machine-absolute paths
+ok: .gitignore: no secrets-pattern strings
+ok: INSTALL-FOR-AGENTS.md: no machine-absolute paths
+ok: INSTALL-FOR-AGENTS.md: no secrets-pattern strings
+ok: LICENSE: no machine-absolute paths
+ok: LICENSE: no secrets-pattern strings
+ok: README.md: no machine-absolute paths
+ok: README.md: no secrets-pattern strings
+ok: mcp/README.md: no machine-absolute paths
+ok: mcp/README.md: no secrets-pattern strings
+ok: mcp/abundance-mcp/server.json: no machine-absolute paths
+ok: mcp/abundance-mcp/server.json: no secrets-pattern strings
+ok: mcp/dirgha-mcp/server.json: no machine-absolute paths
+ok: mcp/dirgha-mcp/server.json: no secrets-pattern strings
+ok: mcp/lokahi/server.json: no machine-absolute paths
+ok: mcp/lokahi/server.json: no secrets-pattern strings
+ok: skills/deepseek-worker-briefing/SKILL.md: no machine-absolute paths
+ok: skills/deepseek-worker-briefing/SKILL.md: no secrets-pattern strings
+ok: skills/multi-agent-coordinator/SKILL.md: no machine-absolute paths
+ok: skills/multi-agent-coordinator/SKILL.md: no secrets-pattern strings
+ok: skills/strict-diff-reviewer/SKILL.md: no machine-absolute paths
+ok: skills/strict-diff-reviewer/SKILL.md: no secrets-pattern strings
+ok: skills/ui-ux-polish-audit/SKILL.md: no machine-absolute paths
+ok: skills/ui-ux-polish-audit/SKILL.md: no secrets-pattern strings
+ok: git remote -v is empty (no remotes)
+RESULT: PASS (86 checks, 0 failures)
+exit=0
