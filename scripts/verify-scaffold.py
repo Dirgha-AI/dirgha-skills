@@ -222,6 +222,23 @@ def main():
         check(needle in row, f"README host table row: {host} documents {needle}")
     check("@dirgha/code" in readme_text and "dirgha doctor" in readme_text,
           "README references only verified Dirgha commands")
+    # Presentation gate (added 2026-12-06 after the basic-README incident):
+    # structure checks above cannot see design. These machine proxies are the
+    # minimum a public front door must satisfy before a human visual pass.
+    banner = root / "assets" / "banner.svg"
+    check(banner.is_file() and banner.stat().st_size > 1000,
+          "presentation: banner asset exists and is non-trivial")
+    first_lines = "\n".join(readme_text.splitlines()[:6])
+    check("assets/banner.svg" in first_lines,
+          "presentation: README opens with the banner image")
+    check("## Quickstart" in readme_text,
+          "presentation: README has a Quickstart section")
+    install_lines = [i for i, ln in enumerate(readme_text.splitlines(), 1)
+                     if "npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator" in ln]
+    check(bool(install_lines) and install_lines[0] <= 60,
+          "presentation: install command lands in the first screen (line <= 60)")
+    check(not any(tok in readme_text for tok in ("TODO", "TBD", "Lorem ipsum")),
+          "presentation: README carries no placeholder markers")
 
     # INSTALL-FOR-AGENTS surface + fenced-command allowlist
     install = root / "INSTALL-FOR-AGENTS.md"

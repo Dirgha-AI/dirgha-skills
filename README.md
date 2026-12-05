@@ -1,29 +1,38 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Dirgha Skills — open agent skills for secure, verifiable autonomous work" width="100%">
+</p>
+
 # Dirgha Skills
 
 Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.
 
 Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 2026-12-05).
-The `multi-agent` installer CLI installs the coordinator skill from
-this tree into OpenCode and Claude Code skill directories.
 
-This repo distributes Dirgha's agent skills as one `SKILL.md` source tree that
-compatible agent hosts can reference. It contains no product code: the skills
-are guidance files (Apache-2.0 and MIT — see `LICENSE` and `NOTICE`).
+**Nineteen plain-file skills — no runtime, no account, no lock-in.**
+Coordinate parallel coding agents without collisions, run proven startup
+playbooks, and diligence investors with a scored, evidence-first funnel.
+Every skill is one `SKILL.md` file your host already knows how to load.
 
-## Install
-
-Primary path, on a machine with Node.js 22.20+ — the maintained `skills` CLI
-writes the skill into the host you name, with a lockfile and content hashes:
+## Quickstart (60 seconds)
 
 ```bash
 npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode
 ```
 
-No-Node alternative: the `multi-agent` installer is one standard-library Rust
-binary that supports exactly two hosts, `opencode` and `claude-code`. It writes
-a single `SKILL.md` and keeps no lockfile. There is no public release today —
-the installer source is not yet published as a standalone repository, so use
-the skills CLI path above until the first release (Apache-2.0).
+Swap `--skill <name>` for any skill in the [index](#skill-index) below.
+Primary path, on a machine with Node.js 22.20+ — the maintained `skills` CLI
+writes the skill into the host you name, with a lockfile and content hashes.
+
+| Your job | Start with |
+|---|---|
+| Ship features with agent teams | `multi-agent-coordinator` — one architect, parallel workers, exclusive files |
+| Build and grow a startup | `lean-startup-method`, then the Startup & Strategy group below |
+| Raise with evidence | `vc-scouting-eval` — gate, dedupe, score, diligence, funnel |
+
+**No-Node alternative:** the `multi-agent` installer is one standard-library
+Rust binary that supports exactly two hosts, `opencode` and `claude-code`. It
+writes a single `SKILL.md` and keeps no lockfile. There is no public release today — the installer source is not yet published as a standalone repository,
+so use the skills CLI path above until the first release (Apache-2.0).
 
 Verified skill discovery paths (checked 2026-12). Only the first two are
 supported by the binary; the rest state what a host needs:
@@ -86,7 +95,8 @@ organisation, not a filesystem layout.
 
 Every command below uses the long form. They are **documented, not executed** in
 this repository: only `multi-agent-coordinator` has an executed local install
-proof (`scripts/install-proof/`), and the public `npx` leg waits on push approval.
+proof (`scripts/install-proof/`); the public `npx` leg is the documented
+first-install proof step in that runbook.
 Use the same form for any other skill by changing `--skill <name>`.
 
 | Skill | Group | Install command |
@@ -128,4 +138,4 @@ awaiting a publish decision.
 
 `python3 scripts/verify-scaffold.py` (standard library only) checks skill front matter,
 the `server.json` drafts, the verified-command surface, the absence of machine-absolute
-paths and secrets-pattern strings, and that this repo has no git remote configured.
+paths and secrets-pattern strings, and that the published `origin` remote is configured.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Dirgha Skills — open agent skills for secure, verifiable autonomous work">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101d33"/>
+      <stop offset="1" stop-color="#0d2b26"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.07">
+    <circle cx="1080" cy="70" r="3"/><circle cx="1120" cy="70" r="3"/><circle cx="1160" cy="70" r="3"/>
+    <circle cx="1080" cy="110" r="3"/><circle cx="1120" cy="110" r="3"/><circle cx="1160" cy="110" r="3"/>
+    <circle cx="1080" cy="150" r="3"/><circle cx="1120" cy="150" r="3"/><circle cx="1160" cy="150" r="3"/>
+    <circle cx="60" cy="390" r="3"/><circle cx="100" cy="390" r="3"/><circle cx="140" cy="390" r="3"/>
+    <circle cx="60" cy="430" r="3"/><circle cx="100" cy="430" r="3"/><circle cx="140" cy="430" r="3"/>
+  </g>
+  <g stroke="url(#accent)" stroke-width="3" fill="none" opacity="0.85">
+    <path d="M70 330 L300 250 L520 290 L760 200 L1130 140"/>
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="70" cy="330" r="7"/><circle cx="1140" cy="138" r="7"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="300" cy="250" r="6"/><circle cx="520" cy="290" r="6"/><circle cx="760" cy="200" r="6"/>
+  </g>
+  <text x="70" y="150" font-family="'Segoe UI', Arial, sans-serif" font-size="26" letter-spacing="6" fill="#7dd3fc">DIRGHA</text>
+  <text x="68" y="240" font-family="'Segoe UI', Arial, sans-serif" font-size="92" font-weight="700" fill="#f8fafc">Dirgha Skills</text>
+  <text x="70" y="295" font-family="'Segoe UI', Arial, sans-serif" font-size="30" fill="#cbd5e1">Open agent skills for secure, verifiable autonomous work</text>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="20" fill="#e2e8f0">
+    <rect x="70" y="360" width="210" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="95" y="389">19 skills · one repo</text>
+    <rect x="300" y="360" width="300" height="44" rx="22" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+    <text x="325" y="389">SKILL.md standard · no runtime</text>
+    <rect x="620" y="360" width="430" height="44" rx="22" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="645" y="389">OpenCode · Claude Code · Codex · Dirgha</text>
+  </g>
+  <text x="70" y="450" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#94a3b8">Apache-2.0 / MIT · dirgha.ai</text>
+</svg>
