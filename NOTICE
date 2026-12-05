@@ -1,0 +1,31 @@
+Dirgha Skills
+Copyright 2026 Dirgha AI
+
+This repository is distributed under the Apache License 2.0 (see LICENSE), with
+the third-party skill content below reproduced under its own MIT license and
+attribution. Nothing in this file changes the license of the imported files.
+
+startup-agent-skills
+  Source: https://github.com/salikshah/startup-agent-skills
+  Pinned commit: 4ec0b25 (startup skills unchanged from main HEAD 7cbc184)
+  License: MIT
+  Copyright (c) 2026 Startup Skills contributors
+  Imported: 14 startup skills, flattened from skills/<category>/<name>/ to
+  skills/<name>/:
+    acquisition-readiness-audit, aeo-geo-playbook, ai-native-build-log,
+    business-plan-template, category-positioning-sop, content-strategy-framework,
+    deep-work-protocol, doing-content-right-sop, growth-hacking-loop,
+    lean-startup-method, post-eval, scaling-up-framework,
+    traction-channel-prioritization, unicorn-pattern-analysis
+  Modifications: frontmatter only. The `triggers` list was removed and any
+  trigger phrase missing from the description was appended to it. Bodies and
+  evals are byte-identical. The exact changes are itemised in
+  docs/port-import-2026-12-05.md.
+  License text: https://github.com/salikshah/startup-agent-skills/blob/4ec0b25/LICENSE
+
+vc-scouting-eval
+  Source: https://github.com/salikshah/startup-agent-skills
+  Pinned commit: 4ec0b25
+  License: MIT
+  Copyright (c) 2026 Startup Skills contributors
+  Imported: skills/vc-scouting-eval/, all tracked files byte-identical.

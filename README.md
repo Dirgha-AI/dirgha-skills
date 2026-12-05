@@ -47,14 +47,78 @@ supported by the binary; the rest state what a host needs:
 | **Aider** | No skill concept. Conventions are a Markdown file loaded read-only: `aider --read CONVENTIONS.md` | Not applicable | None possible without an Aider change. Do not list Aider as supported |
 | **Goose** | **UNKNOWN.** The recipes documentation describes YAML recipes and scheduling; it documents no `SKILL.md` path | UNKNOWN | Do not claim Goose until a Goose user confirms a skill loads |
 
-## Skills in this tree
+## Skill index
+
+Every skill lives flat under `skills/<name>/`. The groups below are the README's
+organisation, not a filesystem layout.
+
+### Orchestration
+
+| Skill | What it does |
+|---|---|
+| `multi-agent-coordinator` | Coordinate one architect with parallel worker agents under exclusive file ownership, verified milestones, and human-gated publishing |
+
+### Engineering
 
 | Skill | What it does |
 |---|---|
 | `deepseek-worker-briefing` | Write atomic task briefs that let fast open-weight worker models complete one bounded change with verifiable evidence |
-| `multi-agent-coordinator` | Coordinate one architect with parallel worker agents using exclusive ownership, small verified milestones, and human-gated publishing |
-| `strict-diff-reviewer` | Hostile pre-merge review protocol that reads the full diff, checks for constraint regressions, and rejects unverified claims |
-| `ui-ux-polish-audit` | First-run and visual QA checklist covering time-to-first-value, empty states, contrast, responsive viewports, and dead controls |
+| `strict-diff-reviewer` | Hostile pre-merge review that reads the full diff, checks constraint regressions, and rejects unverified claims |
+| `ui-ux-polish-audit` | First-run and visual QA checklist for time-to-first-value, empty states, contrast, responsive viewports, and dead controls |
+
+### Startup & Strategy
+
+| Skill | What it does |
+|---|---|
+| `lean-startup-method` | Apply the Build-Measure-Learn loop to test hypotheses with minimum viable products and decide pivot or persevere |
+| `aeo-geo-playbook` | Become the answer AI engines cite for category queries with an answer-engine and generative-engine optimisation system |
+| `growth-hacking-loop` | Run rapid growth experiments across acquisition, activation, retention, and revenue with a structured team process |
+| `traction-channel-prioritization` | Use the bullseye framework to pick and test the highest-potential traction channels |
+| `scaling-up-framework` | Align people, strategy, execution, and cash to scale past the founder-led stage |
+| `content-strategy-framework` | Build bundled, linked content strategies that create platform advantages instead of chasing better content |
+| `doing-content-right-sop` | Run a distribution-first content engine that grows audience and authority without burnout |
+| `acquisition-readiness-audit` | Prepare for acquisition: identify buyers, clean the cap table, and organise due diligence |
+| `ai-native-build-log` | Document an AI-native build with its prompts, agent orchestration, process, and result |
+| `deep-work-protocol` | Design rituals and schedules for focused, distraction-free work on the highest-value tasks |
+| `unicorn-pattern-analysis` | Extract category, timing, and funding lessons from patterns across unicorn startups |
+| `business-plan-template` | Write a business plan with an executive summary, market analysis, positioning, and financial projections |
+| `category-positioning-sop` | Turn a thin AI wrapper into a category leader with a positioning narrative |
+| `post-eval` | Score a draft social post for strategic alignment, proof, quality, timing, and risk before publishing |
+
+### Fundraising
+
+| Skill | What it does |
+|---|---|
+| `vc-scouting-eval` | Build and score a neutral investor target list, then diligence VCs before a term sheet |
+
+### Install one skill
+
+Every command below uses the long form. They are **documented, not executed** in
+this repository: only `multi-agent-coordinator` has an executed local install
+proof (`scripts/install-proof/`), and the public `npx` leg waits on push approval.
+Use the same form for any other skill by changing `--skill <name>`.
+
+| Skill | Group | Install command |
+|---|---|---|
+| `multi-agent-coordinator` | Orchestration | `npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode` |
+| `deepseek-worker-briefing` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill deepseek-worker-briefing -a opencode` |
+| `strict-diff-reviewer` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill strict-diff-reviewer -a opencode` |
+| `ui-ux-polish-audit` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill ui-ux-polish-audit -a opencode` |
+| `lean-startup-method` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill lean-startup-method -a opencode` |
+| `aeo-geo-playbook` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill aeo-geo-playbook -a opencode` |
+| `growth-hacking-loop` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill growth-hacking-loop -a opencode` |
+| `traction-channel-prioritization` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill traction-channel-prioritization -a opencode` |
+| `scaling-up-framework` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill scaling-up-framework -a opencode` |
+| `content-strategy-framework` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill content-strategy-framework -a opencode` |
+| `doing-content-right-sop` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill doing-content-right-sop -a opencode` |
+| `acquisition-readiness-audit` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill acquisition-readiness-audit -a opencode` |
+| `ai-native-build-log` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill ai-native-build-log -a opencode` |
+| `deep-work-protocol` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill deep-work-protocol -a opencode` |
+| `unicorn-pattern-analysis` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill unicorn-pattern-analysis -a opencode` |
+| `business-plan-template` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill business-plan-template -a opencode` |
+| `category-positioning-sop` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill category-positioning-sop -a opencode` |
+| `post-eval` | Startup & Strategy | `npx skills add Dirgha-AI/dirgha-skills --skill post-eval -a opencode` |
+| `vc-scouting-eval` | Fundraising | `npx skills add Dirgha-AI/dirgha-skills --skill vc-scouting-eval -a opencode` |
 
 ## Installing Dirgha itself
 

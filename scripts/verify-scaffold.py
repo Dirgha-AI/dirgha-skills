@@ -24,10 +24,25 @@ import sys
 from pathlib import Path
 
 EXPECTED_SKILLS = {
+    "acquisition-readiness-audit",
+    "aeo-geo-playbook",
+    "ai-native-build-log",
+    "business-plan-template",
+    "category-positioning-sop",
+    "content-strategy-framework",
+    "deep-work-protocol",
     "deepseek-worker-briefing",
+    "doing-content-right-sop",
+    "growth-hacking-loop",
+    "lean-startup-method",
     "multi-agent-coordinator",
+    "post-eval",
+    "scaling-up-framework",
     "strict-diff-reviewer",
+    "traction-channel-prioritization",
     "ui-ux-polish-audit",
+    "unicorn-pattern-analysis",
+    "vc-scouting-eval",
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
 FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}

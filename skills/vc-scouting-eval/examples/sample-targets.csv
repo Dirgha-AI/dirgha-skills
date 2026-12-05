@@ -1,0 +1,6 @@
+firm_name,person_name,role,stage_focus,sector_focus,geography,last_activity_date,last_activity_url,route,cheque_min,cheque_max,source_url,source_date
+ExampleCo Capital,Alex Example,Partner,seed,b2b saas; ai,us,2026-10-01,https://example.com/activity/1,form: https://example.com/contact,500000,1500000,https://example.com/source/1,2026-10-02
+Sample Ventures,Jordan Sample,Principal,pre-seed; seed,fintech,eu,2026-09-15,https://example.com/activity/2,intro via portfolio founder,250000,750000,https://example.com/source/2,2026-09-16
+Placeholder Partners,Casey Placeholder,Managing Partner,seed,climate; hardware,global,2025-06-01,https://example.com/activity/3,form: https://example.com/contact,500000,2000000,https://example.com/source/3,2026-07-01
+Illustrative Fund,Morgan Demo,Associate,growth,consumer,us,2026-11-20,https://example.com/activity/4,,5000000,10000000,https://example.com/source/4,2026-11-21
+Synthetic Seed Fund,Riley Synthetic,Founder,seed,developer tools,us,2026-12-01,https://example.com/activity/5,form: https://example.com/apply,25000,150000,https://example.com/source/5,2026-12-02

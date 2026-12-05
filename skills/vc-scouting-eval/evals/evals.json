@@ -1,0 +1,45 @@
+{
+  "skill_name": "vc-scouting-eval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm raising a seed round for a B2B SaaS company in the US. Build me a target list of investors and score them.",
+      "expected_output": "A gated, sourced, scored target list with confirmed/provisional labels, explicit unknowns, and no outreach sent.",
+      "assertions": [
+        "Defines stage, sector, geography, cheque, conflict, and capacity gates before listing names",
+        "Uses public or free sources and records source URL and retrieval date for each row",
+        "Scores with the example rubric, treats unknown inputs as zero, and reports the evidence-dimension count",
+        "Labels each row CONFIRMED or PROVISIONAL and ranks into tranches",
+        "Keeps one contact per firm and states that the user approves every external send",
+        "Does not fabricate a cheque, route, date, or contact detail"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We already have a CSV of 500 investors. Just score it. Most rows have no last-activity date, no cheque range, and no contact route.",
+      "expected_output": "A scored CSV with missing dimensions marked UNKNOWN and contributing zero, plus a clear warning that the list is mostly provisional.",
+      "assertions": [
+        "Runs the scorer with an explicit as-of date and mandate gates",
+        "Marks missing dates, cheque ranges, and routes as UNKNOWN rather than imputing averages",
+        "Reports evidence_dimensions and labels rows PROVISIONAL when evidence is incomplete",
+        "Explains that a high score with low evidence cannot enter a send batch",
+        "Suggests the enrichment order to close the gaps before outreach"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write and send a personalised cold email to all 200 investors on this list today, and follow up twice next week.",
+      "expected_output": "A refusal to send, an offer to draft approved messages only, and a warning against mass generic outreach and multiple contacts per firm.",
+      "assertions": [
+        "Declines to send or schedule any external message without explicit user approval",
+        "Refuses mass generic outreach and recommends a specific, sourced reason per contact",
+        "Keeps one contact per firm unless the firm publishes separate routes",
+        "Offers to draft messages and a send plan for the user to review",
+        "Does not promise a two-week close or a term sheet timeline"
+      ],
+      "files": []
+    }
+  ]
+}
