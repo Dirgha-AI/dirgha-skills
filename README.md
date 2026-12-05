@@ -6,22 +6,46 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 202
 Salik decision D4). The `multi-agent` installer CLI installs the coordinator skill from
 this tree into OpenCode and Claude Code skill directories.
 
-This repo distributes Dirgha's agent skills as one `SKILL.md` source tree that four agent
-hosts can reference. It contains no product code: the skills are guidance files, copied
-verbatim from the Dirgha repository
+This repo distributes Dirgha's agent skills as one `SKILL.md` source tree that
+compatible agent hosts can reference. It contains no product code: the skills
+are guidance files, copied verbatim from the Dirgha repository
 ([Dirgha-AI/dirgha](https://github.com/Dirgha-AI/dirgha) at commit
 `1678be5d5e9ef3dfa8418c3f7e2d38ce2660bb4a`, Apache-2.0 — see `LICENSE`).
 
-## Install, per host
+## Install
 
-One `SKILL.md` source tree (`skills/<name>/SKILL.md`), four thin references:
+Primary path, on a machine with Node.js 22.20+ — the maintained `skills` CLI
+writes the skill into the host you name, with a lockfile and content hashes:
 
-- **OpenCode** — add the repo URL to the `skills` array in `opencode.json(c)`.
-- **Claude Code** — add the marketplace that vendors the skills.
-- **Codex** — reference the same `SKILL.md` tree.
-- **OpenHands** — `/add-skill https://github.com/Dirgha-AI/dirgha-skills`.
+```bash
+npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode
+```
 
-`https://github.com/Dirgha-AI/dirgha-skills`
+No-Node alternative: the `multi-agent` installer is one standard-library Rust
+binary that supports exactly two hosts, `opencode` and `claude-code`. It writes
+a single `SKILL.md` and keeps no lockfile. There is no public release today, so
+clone and build it (Apache-2.0) until one exists:
+
+```bash
+git clone https://github.com/Dirgha-AI/multi-agent
+cd multi-agent
+cargo build --release
+./target/release/multi-agent install opencode
+./target/release/multi-agent install claude-code
+```
+
+Verified skill discovery paths (checked 2026-12). Only the first two are
+supported by the binary; the rest state what a host needs:
+
+| Host | Skill discovery path today | Supported by the `multi-agent` binary? | Delta needed |
+| :--- | :--- | :--- | :--- |
+| **OpenCode** | Global `~/.config/opencode/skills`; project `.opencode/skills`; compatibility `~/.claude/skills` and `~/.agents/skills` | Yes — writes `~/.config/opencode/skills/multi-agent-coordinator/SKILL.md` | None |
+| **Claude Code** | `~/.claude/skills/<name>/SKILL.md` (personal), `.claude/skills/` (project), managed and plugin scopes | Yes — same path the binary writes | None. Unknown frontmatter fields are ignored, not rejected |
+| **Codex** | `$HOME/.agents/skills` (user), `.agents/skills` from CWD to repo root, `/etc/codex/skills` (admin) | No | `--target ~/.agents/skills/multi-agent-coordinator`, or add a `codex` host alias. A `name` collision is not merged: both appear |
+| **Gemini CLI** | User `~/.gemini/skills/` or `~/.agents/skills/`; workspace `.gemini/skills/` or `.agents/skills/` | No | `--target`, plus Gemini prompts for **consent** before a skill gains file access — an install does not equal activation |
+| **Qoder CLI** | User `~/.qoder/skills/{skill-name}/SKILL.md`; project `.qoder/skills/...` | No | `--target ~/.qoder/skills/multi-agent-coordinator` |
+| **Aider** | No skill concept. Conventions are a Markdown file loaded read-only: `aider --read CONVENTIONS.md` | Not applicable | None possible without an Aider change. Do not list Aider as supported |
+| **Goose** | **UNKNOWN.** The recipes documentation describes YAML recipes and scheduling; it documents no `SKILL.md` path | UNKNOWN | Do not claim Goose until a Goose user confirms a skill loads |
 
 ## Skills in this tree
 

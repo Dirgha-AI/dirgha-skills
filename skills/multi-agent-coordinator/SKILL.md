@@ -1,10 +1,6 @@
 ---
 name: multi-agent-coordinator
 description: Coordinate one architect with parallel worker agents using exclusive ownership, small verified milestones, and human-gated publishing
-version: 1.0.0
-platforms: [cli, daemon, gateway, acp]
-triggers:
-  keywords: [multi-agent, coordinator, delegate, orchestration, parallel workers]
 ---
 
 # Multi-agent coordinator
