@@ -2,9 +2,9 @@
 
 Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.
 
-Status: **local scaffold, publication pending Salik.** This repository exists only on the
-machine where it was scaffolded. It has no remote, is not published anywhere, and no GitHub
-repository has been created for it yet. Salik creates and pushes the public repository later.
+Status: **published** at https://github.com/Dirgha-AI/dirgha-skills (created 2026-12-05,
+Salik decision D4). The `multi-agent` installer CLI installs the coordinator skill from
+this tree into OpenCode and Claude Code skill directories.
 
 This repo distributes Dirgha's agent skills as one `SKILL.md` source tree that four agent
 hosts can reference. It contains no product code: the skills are guidance files, copied
@@ -21,8 +21,7 @@ One `SKILL.md` source tree (`skills/<name>/SKILL.md`), four thin references:
 - **Codex** — reference the same `SKILL.md` tree.
 - **OpenHands** — `/add-skill https://github.com/Dirgha-AI/dirgha-skills`.
 
-`https://github.com/Dirgha-AI/dirgha-skills` is a placeholder until the public repository exists (publication pending
-Salik, above).
+`https://github.com/Dirgha-AI/dirgha-skills`
 
 ## Skills in this tree
 
