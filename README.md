@@ -1,63 +1,38 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills banner: 20 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills banner: open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
 </p>
 
-<p align="center">
-  <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
-  <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-20-22c55e.svg" alt="20 skills"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
-  <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
-</p>
+# Dirgha Skills
 
-<h1 align="center">Dirgha Skills</h1>
+Open agent skills for secure, verifiable work, installable as plain `SKILL.md` files.
 
-<p align="center">
-  <strong>Open agent skills for secure, verifiable work.</strong><br>
-  Install a skill as plain files. Your agent host loads its <code>SKILL.md</code> when the task matches.
-</p>
+## What is Dirgha Skills?
 
-Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.
+Agent skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. This repository publishes skills as plain files you can inspect, edit, and version, each following the Agent Skills specification with one `SKILL.md` file that a host loads when the current task matches the skill description.
 
 Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
-## What are skills?
+## Who is it for?
 
-Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
-
-This repository contains 20 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
-
-## Quickstart
-
-```bash
-npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode
-```
-
-Replace `--skill <name>` with any skill in the [index](#skill-index).
-
-The primary path uses Node.js 22.20+ and the maintained `skills` CLI. It writes the skill into the host you name and records a lockfile and content hashes.
-
-### Choose by job
-
-| Your job | Start with |
-|---|---|
-| Ship features with agent teams | `multi-agent-coordinator`: one architect, parallel workers, exclusive files |
-| Build and grow a startup | `lean-startup-method`, then the startup and strategy skills below |
-| Raise with evidence | `vc-scouting-eval`: gate, dedupe, score, diligence, funnel |
-| Review a risky change | `strict-diff-reviewer`: full diff, constraint checks, verified claims |
-| Polish a user-facing surface | `ui-ux-polish-audit`: first run, empty states, contrast, responsive layouts |
-
-### No-Node alternative
-
-The source-only `multi-agent` installer supports exactly two hosts, `opencode` and `claude-code`. It writes a single `SKILL.md` and keeps no lockfile. There is no public release today, and the installer source is not yet published as a standalone repository, so use the skills CLI command above.
+- Agent users who want proven procedures for coordination, engineering, startup, and fundraising tasks.
+- Teams that prefer inspectable plain files over a hosted skill service or account.
+- Maintainers who want skills they can edit, version, and review like any other source.
+- Hosts and tools implementing the open Agent Skills specification.
 
 ## How it works
+
+1. Pick a skill from the index below by the job you are doing now.
+2. Install its files into your agent host with the command pattern in the next section.
+3. Your host discovers the skill folder and loads `SKILL.md` when a task matches its description.
+4. The agent follows the procedure in that file for the matched task.
 
 <p align="center">
   <img src="assets/how-it-works.svg" alt="Four-step workflow: pick a skill, install its SKILL.md, let the host load it, and have the agent follow the procedure" width="100%">
 </p>
 
-## Host discovery paths
+<p align="center">
+  <img src="assets/skills-map.svg" alt="Dirgha Skills map: orchestration, engineering, startup and strategy, and fundraising skills in one repository" width="100%">
+</p>
 
 The `multi-agent` installer writes OpenCode and Claude Code paths directly. The other rows document the manual target a host needs or the current limitation.
 
@@ -67,103 +42,102 @@ The `multi-agent` installer writes OpenCode and Claude Code paths directly. The 
 | **Claude Code** | `~/.claude/skills/<name>/SKILL.md` (personal), `.claude/skills/` (project), managed and plugin scopes | Yes. Writes the same path the binary uses | None. Unknown frontmatter fields are ignored |
 | **Codex** | `$HOME/.agents/skills` (user), `.agents/skills` from CWD to repo root, `/etc/codex/skills` (admin) | No | Use `--target ~/.agents/skills/multi-agent-coordinator`, or add a `codex` host alias. A name collision is not merged |
 | **Gemini CLI** | User `~/.gemini/skills/` or `~/.agents/skills/`; workspace `.gemini/skills/` or `.agents/skills/` | No | Use `--target`. Gemini asks for consent before a skill gains file access, so installation does not equal activation |
-| **Qoder CLI** | User `~/.qoder/skills/{skill-name}/SKILL.md`; project `.qoder/skills/...` | No | Use `--target ~/.qoder/skills/multi-agent-coordinator` |
+| **Qoder CLI** | User `~/.qoder/skills/{skill-name}/SKILL.md`; project `.qoder/skills/{skill-name}` | No | Use `--target ~/.qoder/skills/multi-agent-coordinator` |
 | **Aider** | No skill concept. Conventions are a Markdown file loaded read-only with `aider --read CONVENTIONS.md` | Not applicable | None without an Aider change. Do not list Aider as supported |
 | **Goose** | **Unconfirmed.** The recipes documentation describes YAML recipes and scheduling, but no `SKILL.md` path | Unconfirmed | Do not claim support until a Goose user confirms that a skill loads |
 
-## Skills map
+## Quickstart
 
-<p align="center">
-  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 1 orchestration skill, 3 engineering skills, 14 startup and strategy skills, and 1 fundraising skill" width="100%">
-</p>
-
-## Skill index
-
-Every skill lives flat under `skills/<name>/`. The groups below organize the README; they do not change the filesystem layout.
-
-### Orchestration
-
-| Skill | What it does |
-|---|---|
-| `multi-agent-coordinator` | Coordinate parallel workers with one architect, exclusive file ownership, and verified milestones |
-
-### Engineering
-
-| Skill | What it does |
-|---|---|
-| `deepseek-worker-briefing` | Write bounded worker briefs with explicit scope, allowed paths, verification commands, and return contracts |
-| `strict-diff-reviewer` | Review the full diff for scope drift, constraint regressions, and unsupported claims before merge |
-| `ui-ux-polish-audit` | Audit first-run flow, empty states, contrast, responsive layouts, and dead controls |
-
-### Startup and strategy
-
-| Skill | What it does |
-|---|---|
-| `lean-startup-method` | Test risky business hypotheses with MVPs and decide whether to pivot or persevere |
-| `aeo-geo-playbook` | Improve AEO and GEO visibility and earn citations from AI answer engines |
-| `growth-hacking-loop` | Run structured growth experiments across acquisition, activation, retention, and revenue |
-| `traction-channel-prioritization` | Prioritize and test traction channels with the bullseye framework |
-| `scaling-up-framework` | Align people, strategy, execution, and cash as the company grows past founder-led management |
-| `content-strategy-framework` | Build bundled, linked content strategies that create a defensible platform advantage |
-| `doing-content-right-sop` | Run a distribution-first content engine with clear pillars, calendars, and repurposing |
-| `acquisition-readiness-audit` | Prepare for acquisition with buyer research, cap-table cleanup, and due-diligence materials |
-| `ai-native-build-log` | Document an AI-native build, including prompts, agent orchestration, process, and results |
-| `deep-work-protocol` | Design rituals and schedules for sustained, distraction-free work |
-| `unicorn-pattern-analysis` | Analyze unicorn case studies for category, timing, funding, and founder-market-fit patterns |
-| `business-plan-template` | Write a business plan with market analysis, positioning, financial projections, and a funding ask |
-| `category-positioning-sop` | Test whether an AI product is a thin wrapper, define a category, and write the positioning narrative |
-| `openaeo` | Run a free AEO or GEO audit: buyer questions, AI answers, scores, accuracy, site checks, and a ranked fix list |
-| `post-eval` | Score a draft social post for strategy, proof, quality, timing, and risk before publishing |
-
-### Fundraising
-
-| Skill | What it does |
-|---|---|
-| `vc-scouting-eval` | Build and score a neutral investor target list, then diligence VCs before a term sheet |
-
-## Install one skill
-
-Use the same command form for any skill by changing `--skill <name>`.
-
-| Skill | Group | Install command |
-|---|---|---|
-| `multi-agent-coordinator` | Orchestration | `npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode` |
-| `deepseek-worker-briefing` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill deepseek-worker-briefing -a opencode` |
-| `strict-diff-reviewer` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill strict-diff-reviewer -a opencode` |
-| `ui-ux-polish-audit` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill ui-ux-polish-audit -a opencode` |
-| `lean-startup-method` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill lean-startup-method -a opencode` |
-| `aeo-geo-playbook` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill aeo-geo-playbook -a opencode` |
-| `growth-hacking-loop` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill growth-hacking-loop -a opencode` |
-| `traction-channel-prioritization` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill traction-channel-prioritization -a opencode` |
-| `scaling-up-framework` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill scaling-up-framework -a opencode` |
-| `content-strategy-framework` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill content-strategy-framework -a opencode` |
-| `doing-content-right-sop` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill doing-content-right-sop -a opencode` |
-| `acquisition-readiness-audit` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill acquisition-readiness-audit -a opencode` |
-| `ai-native-build-log` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill ai-native-build-log -a opencode` |
-| `deep-work-protocol` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill deep-work-protocol -a opencode` |
-| `unicorn-pattern-analysis` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill unicorn-pattern-analysis -a opencode` |
-| `business-plan-template` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill business-plan-template -a opencode` |
-| `category-positioning-sop` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill category-positioning-sop -a opencode` |
-| `openaeo` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill openaeo -a opencode` |
-| `post-eval` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill post-eval -a opencode` |
-| `vc-scouting-eval` | Fundraising | `npx skills add Dirgha-AI/dirgha-skills --skill vc-scouting-eval -a opencode` |
-
-The commands above are documented install paths. The local install proof in `scripts/install-proof/` covers placement and Dirgha discovery for `multi-agent-coordinator`; it does not prove that every host activates the skill on a live task.
-
-## Installing Dirgha itself
-
-Other repositories can copy the agent-install block in [`INSTALL-FOR-AGENTS.md`](INSTALL-FOR-AGENTS.md). It uses the verified commands `npm install -g @dirgha/code`, `dirgha setup --features`, `dirgha doctor`, and `dirgha --version`.
-
-## MCP server drafts
-
-Draft `server.json` manifests for the Official MCP Registry live under `mcp/`. They are unpublished. [`mcp/README.md`](mcp/README.md) lists the fields that must be resolved before publication.
-
-## Verification
-
-Run the standard-library verifier:
+The primary path uses Node.js 22.20+ and the maintained `skills` CLI. It writes the skill into the host you name and records a lockfile and content hashes.
 
 ```bash
-python3 scripts/verify-scaffold.py
+npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode
 ```
 
-It checks skill frontmatter, trigger-first descriptions, MCP drafts, documented install commands, graphics accessibility and palette, machine-absolute paths, secret-pattern strings, the Apache-2.0 license, and the published `origin` remote.
+Replace `--skill <name>` with any skill in the index below, and `-a opencode` with your host. Every skill lives flat under `skills/<name>/` in this repository, so you can also copy a skill folder by hand if your host does not offer an installer.
+
+### No-Node alternative
+
+The source-only `multi-agent` installer supports exactly two hosts, `opencode` and `claude-code`. It writes a single `SKILL.md` and keeps no lockfile. There is no public release today, and the installer source is not yet published as a standalone repository, so use the skills CLI command above.
+
+| Skill | Group | What it does |
+|---|---|---|
+| `multi-agent-coordinator` | Orchestration | Coordinate parallel workers with one architect, exclusive file ownership, and verified milestones |
+| `deepseek-worker-briefing` | Engineering | Write bounded worker briefs with explicit scope, allowed paths, verification commands, and return contracts |
+| `strict-diff-reviewer` | Engineering | Review the full diff for scope drift, constraint regressions, and unsupported claims before merge |
+| `ui-ux-polish-audit` | Engineering | Audit first-run flow, empty states, contrast, responsive layouts, and dead controls |
+| `lean-startup-method` | Startup and strategy | Test risky business hypotheses with MVPs and decide whether to pivot or persevere |
+| `aeo-geo-playbook` | Startup and strategy | Improve AEO and GEO visibility and earn citations from AI answer engines |
+| `growth-hacking-loop` | Startup and strategy | Run structured growth experiments across acquisition, activation, retention, and revenue |
+| `traction-channel-prioritization` | Startup and strategy | Prioritize and test traction channels with the bullseye framework |
+| `scaling-up-framework` | Startup and strategy | Align people, strategy, execution, and cash as the company grows past founder-led management |
+| `content-strategy-framework` | Startup and strategy | Build bundled, linked content strategies that create a defensible platform advantage |
+| `doing-content-right-sop` | Startup and strategy | Run a distribution-first content engine with clear pillars, calendars, and repurposing |
+| `acquisition-readiness-audit` | Startup and strategy | Prepare for acquisition with buyer research, cap-table cleanup, and due-diligence materials |
+| `ai-native-build-log` | Startup and strategy | Document an AI-native build, including prompts, agent orchestration, process, and results |
+| `deep-work-protocol` | Startup and strategy | Design rituals and schedules for sustained, distraction-free work |
+| `unicorn-pattern-analysis` | Startup and strategy | Analyze unicorn case studies for category, timing, funding, and founder-market-fit patterns |
+| `business-plan-template` | Startup and strategy | Write a business plan with market analysis, positioning, financial projections, and a funding ask |
+| `category-positioning-sop` | Startup and strategy | Test whether an AI product is a thin wrapper, define a category, and write the positioning narrative |
+| `openaeo` | Startup and strategy | Run a free AEO or GEO audit: buyer questions, AI answers, scores, accuracy, site checks, and a ranked fix list |
+| `post-eval` | Startup and strategy | Score a draft social post for strategy, proof, quality, timing, and risk before publishing |
+| `vc-scouting-eval` | Fundraising | Build and score a neutral investor target list, then diligence VCs before a term sheet |
+
+## Trust and limits
+
+- Installation is not activation. Whether a host loads a skill on a live task depends on that host, so confirm discovery in your own environment.
+- The local install proof in `scripts/install-proof/` covers placement and Dirgha discovery for `multi-agent-coordinator` only; it does not prove that every host activates every skill.
+- Goose support is unconfirmed and Aider has no skill concept; neither is listed as supported until a user confirms a skill loads.
+- Draft MCP server manifests under `mcp/` are unpublished. See [mcp/README.md](mcp/README.md) for the fields that must be resolved before publication.
+- Verify the scaffold after editing with `python3 scripts/verify-scaffold.py`, which checks frontmatter, documented install commands, graphics accessibility, and license.
+- To install Dirgha itself alongside these skills, follow [INSTALL-FOR-AGENTS.md](INSTALL-FOR-AGENTS.md), which uses `npm install -g @dirgha/code` and then `dirgha doctor` to verify the installation.
+
+## How it fits the Dirgha suite
+
+Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots. Dirgha Skills is the open distribution segment of that spine: plain, inspectable procedures that agents can load into the Dirgha runtime and other hosts, alongside [Dirgha](https://github.com/Dirgha-AI/dirgha) for execution, [Lokahi](https://github.com/Dirgha-AI/lokahi) for policy, [Arniko](https://github.com/Dirgha-AI/arniko) for scanning, and [Abundance](https://github.com/Dirgha-AI/abundance) for agent payments.
+
+## Frequently asked questions
+
+### What is an agent skill?
+
+A folder containing a `SKILL.md` instruction file, plus optional scripts and resources, that a host loads when a task matches the skill description. The format follows the [Agent Skills specification](https://agentskills.io/specification.md).
+
+### How do I install a skill?
+
+Use the `npx skills add Dirgha-AI/dirgha-skills --skill <name> -a <host>` pattern from the Quickstart, or copy the skill folder from `skills/<name>/` into your host's discovery path by hand.
+
+### Does installing a skill guarantee my agent will use it?
+
+No. The host decides when to load a skill, and some hosts ask for consent before a skill gains file access. Installation places the files; activation is the host's behavior.
+
+### Can I edit a skill after installing it?
+
+Yes. Skills are plain files. Edit the installed copy, or edit the source in this repository and reinstall, and version the result with your project.
+
+### How are skills verified before publication?
+
+Each skill's frontmatter, the documented install commands, the graphics, and the MCP drafts are checked by `python3 scripts/verify-scaffold.py` in this repository.
+
+## Canonical links
+
+- [Agent install guide](INSTALL-FOR-AGENTS.md)
+- [MCP server drafts](mcp/README.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security](SECURITY.md)
+- [Support](SUPPORT.md)
+- [License](LICENSE)
+- [Releases](https://github.com/Dirgha-AI/dirgha-skills/releases)
+
+Report vulnerabilities privately to [hello@dirgha.ai](mailto:hello@dirgha.ai) with `SECURITY` in the subject. See [SECURITY.md](SECURITY.md).
+
+---
+
+<div align="center">
+
+[Website](https://dirgha.ai) · [GitHub](https://github.com/Dirgha-AI) · [X](https://x.com/salik) · [Sponsor](https://github.com/sponsors/Dirgha-AI) · [Contact](mailto:hello@dirgha.ai)
+
+<sub>Dirgha builds open runtime, security, and payment infrastructure for enterprise agents and robots.</sub>
+
+</div>
