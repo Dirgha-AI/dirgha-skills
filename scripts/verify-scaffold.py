@@ -35,6 +35,7 @@ EXPECTED_SKILLS = {
     "content-strategy-framework",
     "deep-work-protocol",
     "deepseek-worker-briefing",
+    "dirgha-integrations",
     "doing-content-right-sop",
     "growth-hacking-loop",
     "lean-startup-method",

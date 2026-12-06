@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills banner: 20 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills banner: 21 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
 </p>
 
 <p align="center">
   <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-20-22c55e.svg" alt="20 skills"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-21-22c55e.svg" alt="21 skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
   <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
 </p>
@@ -25,7 +25,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
 
-This repository contains 20 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
+This repository contains 21 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
 
 ## Quickstart
 
@@ -92,6 +92,7 @@ Every skill lives flat under `skills/<name>/`. The groups below organize the REA
 | Skill | What it does |
 |---|---|
 | `deepseek-worker-briefing` | Write bounded worker briefs with explicit scope, allowed paths, verification commands, and return contracts |
+| `dirgha-integrations` | Connect apps through the governed Dirgha gateway: vaulted credentials, policy-gated execution, signed audit |
 | `strict-diff-reviewer` | Review the full diff for scope drift, constraint regressions, and unsupported claims before merge |
 | `ui-ux-polish-audit` | Audit first-run flow, empty states, contrast, responsive layouts, and dead controls |
 
@@ -129,6 +130,7 @@ Use the same command form for any skill by changing `--skill <name>`.
 |---|---|---|
 | `multi-agent-coordinator` | Orchestration | `npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode` |
 | `deepseek-worker-briefing` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill deepseek-worker-briefing -a opencode` |
+| `dirgha-integrations` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill dirgha-integrations -a opencode` |
 | `strict-diff-reviewer` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill strict-diff-reviewer -a opencode` |
 | `ui-ux-polish-audit` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill ui-ux-polish-audit -a opencode` |
 | `lean-startup-method` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill lean-startup-method -a opencode` |
