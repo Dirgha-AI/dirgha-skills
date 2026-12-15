@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-21-22c55e.svg" alt="21 skills"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-23-22c55e.svg" alt="23 skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
   <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
 </p>
@@ -25,7 +25,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
 
-This repository contains 21 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
+This repository contains 23 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
 
 ## Quickstart
 
@@ -95,6 +95,8 @@ Every skill lives flat under `skills/<name>/`. The groups below organize the REA
 | `dirgha-integrations` | Connect apps through the governed Dirgha gateway: vaulted credentials, policy-gated execution, signed audit |
 | `strict-diff-reviewer` | Review the full diff for scope drift, constraint regressions, and unsupported claims before merge |
 | `ui-ux-polish-audit` | Audit first-run flow, empty states, contrast, responsive layouts, and dead controls |
+| `sancho` | Route clinic-facing work across intake, scheduling, clinician review, consent, FHIR/ABDM, comms, billing and audit with clinical guardrails |
+| `labs` | Run and extend Dirgha Labs: JobSpec, placement policy, sandbox providers, single-request evidence with citation verification, receipts |
 
 ### Startup and strategy
 

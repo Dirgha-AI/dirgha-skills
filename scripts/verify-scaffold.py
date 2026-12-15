@@ -48,6 +48,8 @@ EXPECTED_SKILLS = {
     "ui-ux-polish-audit",
     "unicorn-pattern-analysis",
     "vc-scouting-eval",
+    "sancho",
+    "labs",
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
 FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}
