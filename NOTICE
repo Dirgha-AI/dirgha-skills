@@ -59,3 +59,18 @@ android-device-testing
   repository; the no-acceleration environment notes are measured in the
   authoring workspace, not taken from upstream.
   License texts: each upstream repository's LICENSE file.
+
+product-demo-video
+  Source: ideas unified and rewritten from the sources listed in the skill's
+  own Sources line; no code or text was imported or copied. Upstreams named:
+  motiontheagency (product demo study), imaginive, studio1hq, devreel,
+  thefoundertape, apollostudio, videocontentforstartups (articles);
+  PostHog/posthog recording-demo-videos skill, windmill-labs/windmill
+  demo-video skill, learnermaker/project-demo-video-skill (MIT),
+  Code-Victor/skills ui-demo-video, mohitagw15856/pm-claude-skills
+  demo-video-kit, getopenscreen/openscreen, microsoft/cat-agent-skills,
+  aictrl-dev/skills, evanryuu/my-skills.
+  Created: 2026-12-18. Modifications: all text newly written; commands are
+  argv-style and platform-specific traps are marked as measured in the
+  authoring workspace.
+  License texts: each upstream repository's LICENSE file.

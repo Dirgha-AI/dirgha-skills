@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills banner: 22 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills banner: 23 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
 </p>
 
 <p align="center">
   <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-22-22c55e.svg" alt="22 skills"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-23-22c55e.svg" alt="23 skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
   <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
 </p>
@@ -25,7 +25,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
 
-This repository contains 22 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
+This repository contains 23 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
 
 ## Quickstart
 
@@ -47,6 +47,7 @@ The primary path uses Node.js 22.20+ and the maintained `skills` CLI. It writes 
 | Review a risky change | `strict-diff-reviewer`: full diff, constraint checks, verified claims |
 | Polish a user-facing surface | `ui-ux-polish-audit`: first run, empty states, contrast, responsive layouts |
 | Prove a mobile change on a device | `android-device-testing`: headless emulator, adb UI loop, screenshots, crash gate |
+| Show a product working | `product-demo-video`: one honest job, real output, captions, mp4/gif cuts |
 
 ### No-Node alternative
 
@@ -97,6 +98,7 @@ Every skill lives flat under `skills/<name>/`. The groups below organize the REA
 | `strict-diff-reviewer` | Review the full diff for scope drift, constraint regressions, and unsupported claims before merge |
 | `ui-ux-polish-audit` | Audit first-run flow, empty states, contrast, responsive layouts, and dead controls |
 | `android-device-testing` | Verify an Android app or drive a device from an agent session: headless boot, uiautomator loop, screenshot evidence, logcat crash gate |
+| `product-demo-video` | Make honest product demo videos: one real job, proof early, labelled mocks, per-platform capture, captions and cuts |
 
 ### Startup and strategy
 
