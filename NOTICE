@@ -41,3 +41,21 @@ openaeo
   knowledge/ directory is not imported; two reference files name it as "in the
   openaeo repo". See docs/port-import-2026-12-06-openaeo.md.
   License text: https://github.com/wespreadjam/openaeo/blob/c2ceed66/LICENSE
+
+android-device-testing
+  Source: ideas unified and rewritten from several upstream skill collections;
+  no code or text was imported or copied:
+    https://github.com/mangerik/Android-Headless-Testing-Skill
+    https://github.com/skydoves/android-testing-skills
+    https://github.com/android/skills
+    https://github.com/ilivinskyi/mobile-tester
+    https://github.com/wimi321/mobile-webview-testing (MIT)
+    https://github.com/lukas-hinterleitner/visual-app-skills (Apache-2.0)
+  Tools named, not bundled: openatx/uiautomator2 (MIT),
+  Genymobile/scrcpy (Apache-2.0), mobile-dev-inc/Maestro (Apache-2.0),
+  appium/appium (Apache-2.0), mobile-next/mobile-mcp (Apache-2.0),
+  DeviceFarmer/stf (Apache-2.0).
+  Created: 2026-12-18. Modifications: all text is newly written for this
+  repository; the no-acceleration environment notes are measured in the
+  authoring workspace, not taken from upstream.
+  License texts: each upstream repository's LICENSE file.
