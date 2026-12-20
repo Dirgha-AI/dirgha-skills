@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills banner: 24 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills banner: 26 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
 </p>
 
 <p align="center">
   <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-24-22c55e.svg" alt="24 skills"></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-26-22c55e.svg" alt="26 skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
   <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
 </p>
@@ -25,7 +26,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
 
-This repository contains 24 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
+This repository contains 26 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
 
 ## Quickstart
 
@@ -77,7 +78,7 @@ The `multi-agent` installer writes OpenCode and Claude Code paths directly. The 
 ## Skills map
 
 <p align="center">
-  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 1 orchestration skill, 7 engineering skills, 15 startup and strategy skills, and 1 fundraising skill" width="100%">
+  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, and 1 fundraising skill" width="100%">
 </p>
 
 ## Skill index
@@ -101,6 +102,8 @@ Every skill lives flat under `skills/<name>/`. The groups below organize the REA
 | `android-device-testing` | Verify an Android app or drive a device from an agent session: headless boot, uiautomator loop, screenshot evidence, logcat crash gate |
 | `product-demo-video` | Make honest product demo videos: one real job, proof early, labelled mocks, per-platform capture, captions and cuts |
 | `ai-training-index` | Query the Dirgha Science AI Training Index: 490 link-verified training libraries, trainers, recipes, datasets and reports across LLM, audio, vision and VLA models |
+| `sancho` | Route clinic-facing work across intake, scheduling, clinician review, consent, FHIR/ABDM, comms, billing and audit with clinical guardrails |
+| `labs` | Run and extend Dirgha Labs: JobSpec, placement policy, sandbox providers, single-request evidence with citation verification, receipts |
 
 ### Startup and strategy
 
