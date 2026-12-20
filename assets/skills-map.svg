@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">Dirgha Skills map</title>
-  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 4 engineering skills, 15 startup and strategy skills, and 1 fundraising skill, all flat folders under skills/.</desc>
+  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 7 engineering skills, 15 startup and strategy skills, and 1 fundraising skill, all flat folders under skills/.</desc>
   <rect width="1200" height="650" fill="#f4efe4"/>
-  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">21 skills, four groups</text>
+  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">24 skills, four groups</text>
   <text x="64" y="98" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#963d2b">FLAT FOLDER UNDER skills/ · INSTALL ONLY WHAT YOUR JOB NEEDS</text>
 
   <g aria-label="Orchestration group">
@@ -17,14 +17,16 @@
   <g aria-label="Engineering group">
     <rect x="436" y="128" width="356" height="176" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
     <line x1="436" y1="128" x2="792" y2="128" stroke="#c89d54" stroke-width="5"/>
-    <text x="460" y="168" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">ENGINEERING · 4</text>
-    <g font-family="Consolas, monospace" font-size="15.5" fill="#191612">
-      <text x="460" y="192">deepseek-worker-briefing</text>
-      <text x="460" y="218">dirgha-integrations</text>
-      <text x="460" y="244">strict-diff-reviewer</text>
-      <text x="460" y="270">ui-ux-polish-audit</text>
+    <text x="460" y="158" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">ENGINEERING · 7</text>
+        <g font-family="Consolas, monospace" font-size="13.5" fill="#191612">
+      <text x="460" y="182">deepseek-worker-briefing</text>
+      <text x="460" y="198.5">dirgha-integrations</text>
+      <text x="460" y="215">strict-diff-reviewer</text>
+      <text x="460" y="231.5">ui-ux-polish-audit</text>
+      <text x="460" y="248">android-device-testing</text>
+      <text x="460" y="264.5">product-demo-video</text>
+      <text x="460" y="281">ai-training-index</text>
     </g>
-    <text x="460" y="292" font-family="'Instrument Sans', 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#6f6558">Briefs · gateway · review · interface QA</text>
   </g>
 
   <g aria-label="Fundraising group">
