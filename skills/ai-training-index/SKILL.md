@@ -58,7 +58,9 @@ jq -r 'map(select(.github != null and .verified == true))
 Dataset, Report, Paper, Benchmark, List), `what` (one factual line), `stars`
 (the table value), `section`, `domain`, `github` (`owner/repo` or null),
 `verified` (true for resolved GitHub links), `stars_verified`, `archived`,
-`pushed_at`, `license`, `verified_on`.
+`pushed_at`, `license`, `verified_on`, `head_sha` (the GitHub HEAD commit seen at
+verification; the commit-pinned record per repo - description, topics, repository
+size, README hash - is in `index/snapshots/manifest.jsonl`).
 
 ## How to cite
 
