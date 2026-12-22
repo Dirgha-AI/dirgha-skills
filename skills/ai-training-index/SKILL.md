@@ -23,6 +23,9 @@ repository:
 - "Compare the options for fine-tuning, pretraining, audio, vision or computer-use models."
 - "Which serving engine, kernel, quantization method, speculative-decoding or KV-cache tool should I use for inference?"
 - "Give me a verified source for AI training or inference-engineering resources to cite."
+- "What is the technique behind this trainer or recipe, which lab ships it, and
+  does it conflict with the rest of the stack?" - that is the technique-level
+  companion described under [Companion](#companion-technique-level-detail).
 
 ## How to query
 
@@ -80,6 +83,33 @@ Stars are a point-in-time snapshot and drift daily; present them with the
 entry's `verified_on` date (training 2026-12-20, inference 2026-12-21). Rank by
 `stars_verified` only when asked for popularity, and never call an entry "the
 best" on stars alone.
+
+## Companion: technique-level detail
+
+This catalogue answers *which resource to use*: rows with links, types, stars
+and licences. It does not explain the method a row implements. For that, pair it
+with **pretrain-index v0.5.0** (released 20 Dec 2026), the technique-level
+companion:
+
+- 354 technique specs with code-vs-paper gotchas and knobs, 1,450 typed
+  lite-graph edges (949 `synergizes_with`, 276 `evolved_from`, 137 `requires`,
+  88 `conflicts_with`), 39 end-to-end milestone recipes, 24 frontier lab
+  dossiers, 14 triage playbooks, 17 open problems, 1,104 verified primary
+  sources; 8 pillars, 27 categories, 9 modalities. These are the v0.5.0 release
+  figures; the live `manifest.json` is authoritative (v0.5.1, 1,105 sources,
+  built 22 Dec 2026).
+- Query it: `https://pretrainindex.org/api/v1/manifest.json` for counts,
+  `/api/v1/index.jsonl` for the compact index, `/api/v1/graph.json` for the
+  edges, `/api/v1/techniques/<id>` for one spec, `/AGENTS.md` for the agent
+  playbook. The worker-backed search, `check-stack`, `diagnose` and `/mcp`
+  routes were not serving on 22 Dec 2026 (404/405); run the corpus locally for
+  those.
+- Release and source: https://github.com/Sudhendra/pretrain-index/releases/tag/v0.5.0
+
+Division of labour: pick the resource here, then justify the method there, then
+cite the primary paper the technique spec names - and keep the tier (T1
+replicated ablation through T5 untested hypothesis) and the scale regime in the
+answer.
 
 ## Limits
 
