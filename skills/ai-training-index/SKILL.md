@@ -95,7 +95,9 @@ companion:
   lite-graph edges (949 `synergizes_with`, 276 `evolved_from`, 137 `requires`,
   88 `conflicts_with`), 39 end-to-end milestone recipes, 24 frontier lab
   dossiers, 14 triage playbooks, 17 open problems, 1,104 verified primary
-  sources; 8 pillars, 27 categories, 9 modalities.
+  sources; 8 pillars, 27 categories, 9 modalities. These are the v0.5.0 release
+  figures; the live `manifest.json` is authoritative (v0.5.1, 1,105 sources,
+  built 22 Dec 2026).
 - Query it: `https://pretrainindex.org/api/v1/manifest.json` for counts,
   `/api/v1/index.jsonl` for the compact index, `/api/v1/graph.json` for the
   edges, `/api/v1/techniques/<id>` for one spec, `/AGENTS.md` for the agent
