@@ -53,6 +53,11 @@ EXPECTED_SKILLS = {
     "vc-scouting-eval",
     "sancho",
     "labs",
+    "finetune-qlora",
+    "dataset-review",
+    "eval-gate",
+    "model-card",
+    "distill-teacher",
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
 FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}
