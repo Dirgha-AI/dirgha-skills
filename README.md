@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills banner: 26 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills banner: 31 open agent skills in one repository, using the SKILL.md standard with no runtime" width="100%">
 </p>
 
 <p align="center">
   <a href="https://agentskills.io/specification.md"><img src="https://img.shields.io/badge/spec-agentskills.io-1840ed.svg" alt="Agent Skills specification"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
   <a href="#verification"><img src="https://img.shields.io/badge/verifier-scaffold-brightgreen.svg" alt="Scaffold verifier"></a>
-  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-26-22c55e.svg" alt="26 skills"></a>
+  <a href="#skill-index"><img src="https://img.shields.io/badge/skills-31-22c55e.svg" alt="31 skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-informational.svg" alt="License: Apache-2.0 / MIT"></a>
   <a href="https://dirgha.ai"><img src="https://img.shields.io/badge/web-dirgha.ai-1840ed.svg" alt="Dirgha website"></a>
 </p>
@@ -26,7 +26,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 Agent Skills are folders of instructions, scripts, and resources that an agent host loads for specialized tasks. Each skill follows the [Agent Skills specification](https://agentskills.io/specification.md): one `SKILL.md` file with `name` and `description` frontmatter, followed by the procedure the agent should use.
 
-This repository contains 26 skills, from multi-agent coordination to investor diligence. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
+This repository contains 31 skills, from multi-agent coordination to investor diligence and receipted fine-tuning. They are plain files that you can inspect, edit, and version. No account or hosted service is required to read or install them.
 
 ## Quickstart
 
@@ -104,6 +104,11 @@ Every skill lives flat under `skills/<name>/`. The groups below organize the REA
 | `ai-training-index` | Query the Dirgha Science AI Training Index: 490 link-verified training libraries, trainers, recipes, datasets and reports across LLM, audio, vision and VLA models |
 | `sancho` | Route clinic-facing work across intake, scheduling, clinician review, consent, FHIR/ABDM, comms, billing and audit with clinical guardrails |
 | `labs` | Run and extend Dirgha Labs: JobSpec, placement policy, sandbox providers, single-request evidence with citation verification, receipts |
+| `finetune-qlora` | Scaffold and run a QLoRA fine-tune with Unsloth through Dirgha Train: train.yaml, audit, Kaggle notebook, epoch ablation, receipt |
+| `dataset-review` | Run the three blind agent reviewers, measure pairwise Cohen's kappa, accept 2-of-3 majorities, adjudicate 1-1-1 splits, fail closed |
+| `eval-gate` | Score rules, TF-IDF, zero-shot and adapter baselines on the same splits and apply the pass/fail gate |
+| `model-card` | Generate the model card, dataset card, cost ledger and Ed25519 receipt from the run record |
+| `distill-teacher` | Label a corpus with a teacher model and record per-row provenance and licence checks |
 
 ### Startup and strategy
 
@@ -158,6 +163,11 @@ Use the same command form for any skill by changing `--skill <name>`.
 | `openaeo` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill openaeo -a opencode` |
 | `post-eval` | Startup and strategy | `npx skills add Dirgha-AI/dirgha-skills --skill post-eval -a opencode` |
 | `vc-scouting-eval` | Fundraising | `npx skills add Dirgha-AI/dirgha-skills --skill vc-scouting-eval -a opencode` |
+| `finetune-qlora` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill finetune-qlora -a opencode` |
+| `dataset-review` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill dataset-review -a opencode` |
+| `eval-gate` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill eval-gate -a opencode` |
+| `model-card` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill model-card -a opencode` |
+| `distill-teacher` | Engineering | `npx skills add Dirgha-AI/dirgha-skills --skill distill-teacher -a opencode` |
 
 The commands above are documented install paths. The local install proof in `scripts/install-proof/` covers placement and Dirgha discovery for `multi-agent-coordinator`; it does not prove that every host activates the skill on a live task.
 
