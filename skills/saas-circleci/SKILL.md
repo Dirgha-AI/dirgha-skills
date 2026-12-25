@@ -59,10 +59,10 @@ curl -s -H "Authorization: Bearer $CIRCLE_TOKEN" \
 curl -s -H "Authorization: Bearer $CIRCLE_TOKEN" \
   "https://circleci.com/api/v3/workflows?filter[run_id]=<run-id>"
 curl -s -H "Authorization: Bearer $CIRCLE_TOKEN" \
-  "https://circleci.com/api/v3/jobs/<job-id>/stderr"
+  "https://circleci.com/api/v3/jobs/<job-id>/stderr?filter[step_num]=<n>"
 # Trigger a run: read the pipeline and branch first; show the request and get approval.
 curl -s -X POST -H "Authorization: Bearer $CIRCLE_TOKEN" -H "Content-Type: application/json" \
-  "https://circleci.com/api/v3/runs" \
+  "https://circleci.com/api/v3/runs?filter[project_id]=<project-id>" \
   -d '{"data":{"attributes":{"checkout":{"branch":"<branch>"}},"references":{"pipeline":{"id":"<pipeline-id>"}}}}'
 ```
 
