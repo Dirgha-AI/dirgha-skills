@@ -2,21 +2,22 @@
 
 The SaaS skills library covers the software an enterprise agent meets in production. Each skill is one folder under `skills/saas-<tool>/SKILL.md`, follows the same Agent Skills front matter as the rest of the repository, and gives an agent the concrete CLI and API surface, the preconditions, and the safety rules for one tool.
 
-Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data.
+Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging.
 
 ## Categories
 
 | Category | Skills | What the agent gets |
 |---|---|---|
-| Cloud | `saas-aws`, `saas-gcp`, `saas-azure` | Caller and region confirmation, inventory and log reads, scoped changes, IAM and network safety |
-| Containers and orchestration | `saas-kubernetes`, `saas-docker` | Context and namespace checks, workload reads, reviewed manifests, image and runtime safety |
-| CI/CD | `saas-github-actions`, `saas-gitlab-ci`, `saas-jenkins`, `saas-azure-devops`, `saas-argocd` | Run and job reads, failed logs, dispatch, rerun, sync preview, workflow hardening |
-| Infrastructure as code | `saas-terraform` | Init, validate, plan, saved-plan apply, state reads, HCP Terraform API |
+| Cloud | `saas-aws`, `saas-gcp`, `saas-azure`, `saas-oracle`, `saas-cloudflare`, `saas-hetzner`, `saas-ovhcloud` | Caller and region confirmation, inventory and log reads, scoped changes, IAM and network safety |
+| Containers and service mesh | `saas-kubernetes`, `saas-docker`, `saas-helm`, `saas-istio`, `saas-cilium`, `saas-rancher` | Context and namespace checks, workload reads, reviewed manifests, mesh and policy review, image and runtime safety |
+| CI/CD | `saas-github-actions`, `saas-gitlab-ci`, `saas-jenkins`, `saas-azure-devops`, `saas-argocd`, `saas-circleci`, `saas-buildkite`, `saas-bitbucket`, `saas-tekton` | Run and job reads, failed logs, dispatch, rerun, sync preview, workflow hardening |
+| Infrastructure as code | `saas-terraform`, `saas-pulumi`, `saas-ansible`, `saas-cloudformation`, `saas-crossplane` | Init, validate, plan and preview, saved-plan apply, state reads, check mode, change sets, controller API |
 | Identity and access | `saas-okta`, `saas-entra-id`, `saas-auth0`, `saas-keycloak`, `saas-google-workspace`, `saas-spire` | Directory and tenant reads, app and role review, least-privilege writes, sign-in and audit logs, workload identity |
 | Secrets and keys | `saas-hashicorp-vault`, `saas-azure-key-vault`, `saas-gcp-kms`, `saas-1password`, `saas-doppler` | Seal and auth status, metadata-only reads, key and secret inventory, policy and audit review, short-lived tokens |
-| Observability | `saas-datadog`, `saas-splunk`, `saas-prometheus`, `saas-grafana`, `saas-opentelemetry`, `saas-sentry`, `saas-pagerduty` | Bounded log, metric and trace queries, dashboards and rules, alert and incident changes |
+| Observability | `saas-datadog`, `saas-splunk`, `saas-prometheus`, `saas-grafana`, `saas-opentelemetry`, `saas-sentry`, `saas-pagerduty`, `saas-elastic`, `saas-new-relic`, `saas-dynatrace`, `saas-sumo-logic`, `saas-wazuh`, `saas-microsoft-sentinel` | Bounded log, metric and trace queries, dashboards and rules, alert and incident changes |
 | Ticketing and collaboration | `saas-jira`, `saas-servicenow`, `saas-slack`, `saas-linear`, `saas-confluence`, `saas-notion`, `saas-teams` | Bounded searches, record and issue reads, reviewed comments, pages, transitions and posts |
 | Data | `saas-snowflake`, `saas-postgres`, `saas-databricks`, `saas-bigquery`, `saas-mongodb` | Session and role checks, metadata reads, bounded SQL and queries, transaction and migration safety |
+| Databases and vector stores | `saas-mysql`, `saas-clickhouse`, `saas-duckdb`, `saas-pgvector`, `saas-pinecone` | Session and extension checks, schema and index reads, bounded SQL and similarity queries, reviewed writes |
 | AI providers | `saas-openai`, `saas-bedrock`, `saas-vertex-ai`, `saas-ollama`, `saas-vllm` | Model listing, scoped inference, local serving, prompt and output safety |
 | Agent protocol | `saas-mcp` | Capability discovery, tool listing, JSON-RPC calls, server and schema review |
 | Payments | `saas-stripe`, `saas-adyen` | Account and mode checks, payment, refund and subscription reads, money-moving writes with approval and idempotency |
@@ -29,7 +30,7 @@ Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastruct
 | Compliance and GRC | `saas-vanta`, `saas-drata`, `saas-onetrust` | Tenant and scope checks, control, test, risk and evidence reads, reviewed evidence and owner updates |
 | Research and science | `saas-wandb`, `saas-mlflow`, `saas-jupyter`, `saas-ro-crate` | Entity and server checks, run, experiment and notebook reads, metadata validation, reviewed logging and writes |
 | Healthcare | `saas-epic`, `saas-hl7v2` | FHIR and interface checks, patient and message reads, validation, reviewed writes with PHI protection |
-| Messaging and data | `saas-kafka`, `saas-redis` | Cluster and instance checks, topic, consumer group and key reads, bounded consumes and scans, reviewed writes |
+| Messaging | `saas-kafka`, `saas-redis`, `saas-rabbitmq`, `saas-nats` | Cluster and instance checks, topic, queue, stream and consumer reads, bounded consumes and scans, reviewed writes |
 
 ## Inclusion criteria
 
@@ -41,7 +42,7 @@ A tool enters the library when all of these hold:
 - It has a clear Dirgha hook: a gate, a receipt or a scan that applies to the action.
 - The skill names no competitor products and carries no secrets, private paths or unverified figures.
 
-Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Later waves add the remaining categories under the same format and the same criteria.
+Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging. Later waves add the remaining categories under the same format and the same criteria.
 
 ## Skills
 
@@ -50,14 +51,30 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-aws`](../skills/saas-aws/SKILL.md) | Cloud | AWS | STS identity, EC2, S3, IAM, CloudTrail, CloudFormation, CloudWatch Logs, SigV4 API calls | Gate, receipt, scan |
 | [`saas-gcp`](../skills/saas-gcp/SKILL.md) | Cloud | Google Cloud | Auth and project checks, Compute Engine, Cloud Storage, IAM, GKE, Cloud Logging, REST calls | Gate, receipt, scan |
 | [`saas-azure`](../skills/saas-azure/SKILL.md) | Cloud | Microsoft Azure | Subscription and tenant checks, resource groups, VMs, AKS, storage, role assignments, activity log, ARM and Graph calls | Gate, receipt, scan |
-| [`saas-kubernetes`](../skills/saas-kubernetes/SKILL.md) | Containers and orchestration | Kubernetes | Context and namespace checks, pods, events, logs, rollouts, RBAC, diff and server-side dry run, API server reads | Gate, receipt, scan |
-| [`saas-docker`](../skills/saas-docker/SKILL.md) | Containers and orchestration | Docker | Daemon and context checks, containers, images, logs, compose, builds, Engine API over the Unix socket | Gate, receipt, scan |
+| [`saas-oracle`](../skills/saas-oracle/SKILL.md) | Cloud | Oracle Cloud Infrastructure | Tenancy, compartment and region checks, compute, object storage, OKE, vault metadata, audit events, OCI CLI and signed API calls | Gate, receipt, scan |
+| [`saas-cloudflare`](../skills/saas-cloudflare/SKILL.md) | Cloud | Cloudflare | Account and zone checks, DNS records, Workers and deployments, R2, KV, D1, Pages, audit logs, Wrangler and API v4 | Gate, receipt, scan |
+| [`saas-hetzner`](../skills/saas-hetzner/SKILL.md) | Cloud | Hetzner Cloud | Context and project checks, servers, volumes, networks, firewalls, load balancers, floating IPs, hcloud and Cloud API | Gate, receipt, scan |
+| [`saas-ovhcloud`](../skills/saas-ovhcloud/SKILL.md) | Cloud | OVHcloud | Endpoint and project checks, instances, regions, quotas, storage, managed Kubernetes, operations, ovhcloud CLI and API v2 | Gate, receipt, scan |
+| [`saas-kubernetes`](../skills/saas-kubernetes/SKILL.md) | Containers and service mesh | Kubernetes | Context and namespace checks, pods, events, logs, rollouts, RBAC, diff and server-side dry run, API server reads | Gate, receipt, scan |
+| [`saas-docker`](../skills/saas-docker/SKILL.md) | Containers and service mesh | Docker | Daemon and context checks, containers, images, logs, compose, builds, Engine API over the Unix socket | Gate, receipt, scan |
+| [`saas-helm`](../skills/saas-helm/SKILL.md) | Containers and service mesh | Helm | Release, values, manifest and history reads, template, lint and server-side dry run, rollback, Kubernetes release Secrets, OCI tags | Gate, receipt, scan |
+| [`saas-istio`](../skills/saas-istio/SKILL.md) | Containers and service mesh | Istio | Mesh and namespace checks, analyze, proxy-status and proxy-config, certificates metadata, mesh CRDs, Envoy admin and Istiod debug | Gate, receipt, scan |
+| [`saas-cilium`](../skills/saas-cilium/SKILL.md) | Containers and service mesh | Cilium | Agent status, endpoints, services, identities, policies, bounded drop monitor, Hubble flows, Cilium CRDs, agent API | Gate, receipt, scan |
+| [`saas-rancher`](../skills/saas-rancher/SKILL.md) | Containers and service mesh | Rancher | Server, cluster and project checks, clusters, projects, namespaces, nodes, workloads, kubectl proxy, v3 API | Gate, receipt, scan |
 | [`saas-github-actions`](../skills/saas-github-actions/SKILL.md) | CI/CD | GitHub Actions | Workflow runs, jobs, failed logs, dispatch, rerun, PR checks, Actions REST API | Gate, receipt, scan |
 | [`saas-gitlab-ci`](../skills/saas-gitlab-ci/SKILL.md) | CI/CD | GitLab CI/CD | Pipelines, jobs, traces, lint, run, retry, GitLab REST API | Gate, receipt, scan |
 | [`saas-jenkins`](../skills/saas-jenkins/SKILL.md) | CI/CD | Jenkins | Controller and user checks, jobs, builds, console logs, build trigger and stop, Jenkins CLI and REST API | Gate, receipt, scan |
 | [`saas-azure-devops`](../skills/saas-azure-devops/SKILL.md) | CI/CD | Azure DevOps | Organization and project checks, pipelines, runs, repos, pull requests, work items, az devops and REST API | Gate, receipt, scan |
 | [`saas-argocd`](../skills/saas-argocd/SKILL.md) | CI/CD | Argo CD | Application, sync and health reads, diff, dry-run sync, rollback, argocd CLI and API server | Gate, receipt, scan |
+| [`saas-circleci`](../skills/saas-circleci/SKILL.md) | CI/CD | CircleCI | Project and token checks, runs, workflows, jobs, logs and artifacts, config validate, trigger, rerun and cancel, CLI and API v3 | Gate, receipt, scan |
+| [`saas-buildkite`](../skills/saas-buildkite/SKILL.md) | CI/CD | Buildkite | Organization and pipeline checks, builds, jobs, logs, annotations, agents, create, retry and cancel, bk CLI and REST API v2 | Gate, receipt, scan |
+| [`saas-bitbucket`](../skills/saas-bitbucket/SKILL.md) | CI/CD | Bitbucket Cloud | Workspace and repository checks, pipelines, steps and logs, pull requests, branches, commits, trigger and stop, REST API v2.0 | Gate, receipt, scan |
+| [`saas-tekton`](../skills/saas-tekton/SKILL.md) | CI/CD | Tekton | Context and namespace checks, pipelines, tasks, PipelineRuns, TaskRuns, logs, start and cancel, tkn and Kubernetes API | Gate, receipt, scan |
 | [`saas-terraform`](../skills/saas-terraform/SKILL.md) | Infrastructure as code | Terraform | Init, validate, plan, saved-plan apply, state reads, HCP Terraform API | Gate, receipt, scan |
+| [`saas-pulumi`](../skills/saas-pulumi/SKILL.md) | Infrastructure as code | Pulumi | Stack and backend checks, outputs, config, history, preview, update, state export, pulumi CLI and Cloud API | Gate, receipt, scan |
+| [`saas-ansible`](../skills/saas-ansible/SKILL.md) | Infrastructure as code | Ansible | Inventory and limit checks, facts, syntax check, check mode with diff, galaxy and lint, Automation Controller API | Gate, receipt, scan |
+| [`saas-cloudformation`](../skills/saas-cloudformation/SKILL.md) | Infrastructure as code | AWS CloudFormation | Account and region checks, stacks, resources, events, drift, validate, change sets, execute approved change set, cfn-lint and cfn-guard | Gate, receipt, scan |
+| [`saas-crossplane`](../skills/saas-crossplane/SKILL.md) | Infrastructure as code | Crossplane | Context and namespace checks, providers, XRDs, compositions, composites, claims, managed resources, local render and validate, Kubernetes API | Gate, receipt, scan |
 | [`saas-okta`](../skills/saas-okta/SKILL.md) | Identity and access | Okta | Org and identity checks, users, groups, apps, system logs, Okta Management API | Gate, receipt, scan |
 | [`saas-entra-id`](../skills/saas-entra-id/SKILL.md) | Identity and access | Microsoft Entra ID | Tenant and principal checks, users, groups, apps, service principals, role assignments, sign-in logs, Microsoft Graph | Gate, receipt, scan |
 | [`saas-auth0`](../skills/saas-auth0/SKILL.md) | Identity and access | Auth0 | Tenant and identity checks, users, applications, actions, organizations, logs, Auth0 CLI and Management API | Gate, receipt, scan |
@@ -76,6 +93,12 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-opentelemetry`](../skills/saas-opentelemetry/SKILL.md) | Observability | OpenTelemetry | Collector validation, health and metrics, OTLP traces, metrics and logs, otelcol and OTLP HTTP and gRPC | Gate, receipt, scan |
 | [`saas-sentry`](../skills/saas-sentry/SKILL.md) | Observability | Sentry | Issues, events, releases, sourcemaps, sentry CLI and Sentry API | Gate, receipt, scan |
 | [`saas-pagerduty`](../skills/saas-pagerduty/SKILL.md) | Observability | PagerDuty | Incidents, services, schedules, on-call rotations, notes, pd CLI and PagerDuty REST API v2 | Gate, receipt, scan |
+| [`saas-elastic`](../skills/saas-elastic/SKILL.md) | Observability | Elasticsearch and Kibana | Cluster health, nodes, indices, mappings, ILM, bounded searches, data views, saved objects, alerting rules, Elasticsearch and Kibana APIs | Gate, receipt, scan |
+| [`saas-new-relic`](../skills/saas-new-relic/SKILL.md) | Observability | New Relic | Profile and account checks, entities, APM applications, workloads, bounded NRQL, NerdGraph, REST API v2, Insights query API | Gate, receipt, scan |
+| [`saas-dynatrace`](../skills/saas-dynatrace/SKILL.md) | Observability | Dynatrace | Environment and token checks, entities, problems, metrics, logs, SLOs, workflows, settings, dtctl and Environment API v2 | Gate, receipt, scan |
+| [`saas-sumo-logic`](../skills/saas-sumo-logic/SKILL.md) | Observability | Sumo Logic | Deployment and key checks, bounded search jobs, messages and records, monitors, dashboards, health events, Sumo Logic API | Gate, receipt, scan |
+| [`saas-wazuh`](../skills/saas-wazuh/SKILL.md) | Observability | Wazuh | Manager and API user checks, agents, rules, decoders, cluster, SCA, syscollector, indexer alerts and vulnerability state | Gate, receipt, scan |
+| [`saas-microsoft-sentinel`](../skills/saas-microsoft-sentinel/SKILL.md) | Observability | Microsoft Sentinel | Workspace and tenant checks, incidents, alert rules, data connectors, watchlists, bookmarks, bounded KQL, az sentinel and ARM and Log Analytics APIs | Gate, receipt, scan |
 | [`saas-jira`](../skills/saas-jira/SKILL.md) | Ticketing and collaboration | Jira | JQL search, issue reads, create, comment, transitions, acli and Jira REST API v3 | Gate, receipt, scan |
 | [`saas-servicenow`](../skills/saas-servicenow/SKILL.md) | Ticketing and collaboration | ServiceNow | Incident, change, request and CMDB queries, record reads and updates, snc CLI and Table API | Gate, receipt, scan |
 | [`saas-slack`](../skills/saas-slack/SKILL.md) | Ticketing and collaboration | Slack | Channel and thread reads, user listing, reviewed posts, Slack CLI and Web API | Gate, receipt, scan |
@@ -88,6 +111,11 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-databricks`](../skills/saas-databricks/SKILL.md) | Data | Databricks | Workspace checks, clusters, jobs, runs, warehouses, bounded SQL, databricks CLI and REST API | Gate, receipt, scan |
 | [`saas-bigquery`](../skills/saas-bigquery/SKILL.md) | Data | Google BigQuery | Project and dataset checks, tables, jobs, bounded SQL, bq CLI and BigQuery REST API | Gate, receipt, scan |
 | [`saas-mongodb`](../skills/saas-mongodb/SKILL.md) | Data | MongoDB | Cluster and user checks, collections, documents, indexes, mongosh, atlas CLI and Atlas Administration API | Gate, receipt, scan |
+| [`saas-mysql`](../skills/saas-mysql/SKILL.md) | Databases and vector stores | MySQL | Instance and user checks, schema, tables, processlist, grants, replica status, bounded SQL, mysql, mysqlsh and drivers | Gate, receipt, scan |
+| [`saas-clickhouse`](../skills/saas-clickhouse/SKILL.md) | Databases and vector stores | ClickHouse | Host and user checks, databases, tables, processes, query log, settings, bounded SQL, clickhouse-client and HTTP interface | Gate, receipt, scan |
+| [`saas-duckdb`](../skills/saas-duckdb/SKILL.md) | Databases and vector stores | DuckDB | File and mode checks, tables, columns, sizes, extensions, plans, bounded SQL, duckdb CLI and client libraries | Gate, receipt, scan |
+| [`saas-pgvector`](../skills/saas-pgvector/SKILL.md) | Databases and vector stores | pgvector | Database and extension checks, vector columns and indexes, distance operators, bounded similarity queries, psql and drivers | Gate, receipt, scan |
+| [`saas-pinecone`](../skills/saas-pinecone/SKILL.md) | Databases and vector stores | Pinecone | Project, index and namespace checks, stats, namespaces, backups, bounded queries and fetches, reviewed upserts and deletes, pc CLI and REST API | Gate, receipt, scan |
 | [`saas-openai`](../skills/saas-openai/SKILL.md) | AI providers | OpenAI API | Model listing, Responses and chat requests, embeddings, files, openai CLI and REST API | Gate, receipt, scan |
 | [`saas-bedrock`](../skills/saas-bedrock/SKILL.md) | AI providers | Amazon Bedrock | Foundation model and guardrail listing, converse and invoke-model, Bedrock Runtime API | Gate, receipt, scan |
 | [`saas-vertex-ai`](../skills/saas-vertex-ai/SKILL.md) | AI providers | Vertex AI | Model, endpoint and custom-job listing, predict and generateContent, gcloud and REST API | Gate, receipt, scan |
@@ -121,8 +149,10 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-ro-crate`](../skills/saas-ro-crate/SKILL.md) | Research and science | RO-Crate | Crate root and profile checks, metadata reads, file and entity adds, validation, rocrate CLI and rocrate-validator | Gate, receipt, scan |
 | [`saas-epic`](../skills/saas-epic/SKILL.md) | Healthcare | Epic | FHIR base URL and app checks, patient, observation, condition, medication and encounter reads, Epic on FHIR R4 | Gate, receipt, scan |
 | [`saas-hl7v2`](../skills/saas-hl7v2/SKILL.md) | Healthcare | HL7 v2 | Interface and MLLP checks, message parsing and validation, segment reads, reviewed sends, hl7apy | Gate, receipt, scan |
-| [`saas-kafka`](../skills/saas-kafka/SKILL.md) | Messaging and data | Apache Kafka | Cluster and topic checks, topics, partitions, consumer groups, bounded consumes, Kafka CLI, kcat and REST Proxy | Gate, receipt, scan |
-| [`saas-redis`](../skills/saas-redis/SKILL.md) | Messaging and data | Redis | Instance and ACL checks, server info, bounded scans, key reads, memory and slowlog, redis-cli and Redis Cloud API | Gate, receipt, scan |
+| [`saas-kafka`](../skills/saas-kafka/SKILL.md) | Messaging | Apache Kafka | Cluster and topic checks, topics, partitions, consumer groups, bounded consumes, Kafka CLI, kcat and REST Proxy | Gate, receipt, scan |
+| [`saas-redis`](../skills/saas-redis/SKILL.md) | Messaging | Redis | Instance and ACL checks, server info, bounded scans, key reads, memory and slowlog, redis-cli and Redis Cloud API | Gate, receipt, scan |
+| [`saas-rabbitmq`](../skills/saas-rabbitmq/SKILL.md) | Messaging | RabbitMQ | Node and vhost checks, queues, exchanges, bindings, consumers, connections, policies, bounded get and reviewed publish, rabbitmqctl and HTTP API | Gate, receipt, scan |
+| [`saas-nats`](../skills/saas-nats/SKILL.md) | Messaging | NATS | Context and server checks, streams, consumers, KV buckets, bounded reads, reviewed publish and request, nats CLI, monitoring endpoints and JetStream API | Gate, receipt, scan |
 
 ## Install one skill
 
