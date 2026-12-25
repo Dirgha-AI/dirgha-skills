@@ -17,7 +17,7 @@ Notion stores pages, databases, data sources and blocks behind a versioned REST 
 
 ## Preconditions
 
-- Credentials come from `ntn login` or an integration token in `NOTION_TOKEN`. Never print the token or page content containing secrets.
+- Credentials come from `ntn login` or an integration token in `NOTION_API_TOKEN`. Never print the token or page content containing secrets.
 - Confirm the integration and API version first: `ntn api v1/users/me` or `GET https://api.notion.com/v1/users/me` with `Notion-Version: 2026-12-01`.
 - Least privilege: share only the pages and data sources the integration needs; prefer read-only for investigation.
 - CLI: Notion CLI (`ntn --version`). API: Notion API (`https://api.notion.com/v1/...`).
@@ -39,23 +39,23 @@ ntn files list
 
 ```bash
 # Use an integration token and the current Notion-Version header; never echo the token.
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   "https://api.notion.com/v1/users/me"
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   -H "Content-Type: application/json" -X POST "https://api.notion.com/v1/search" \
   -d '{"filter":{"property":"object","value":"page"},"page_size":20}'
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   "https://api.notion.com/v1/pages/<page-id>"
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   "https://api.notion.com/v1/blocks/<block-id>/children?page_size=50"
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   -H "Content-Type: application/json" -X POST "https://api.notion.com/v1/data_sources/<data-source-id>/query" \
   -d '{"page_size":20}'
 # Writes: read the parent page first, then create or update with the exact ids.
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   -H "Content-Type: application/json" -X POST "https://api.notion.com/v1/pages" \
   -d '{"parent":{"page_id":"<page-id>"},"properties":{"title":{"title":[{"text":{"content":"<title>"}}]}}}'
-curl -s -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2026-12-01" \
+curl -s -H "Authorization: Bearer $NOTION_API_TOKEN" -H "Notion-Version: 2026-12-01" \
   -H "Content-Type: application/json" -X POST "https://api.notion.com/v1/comments" \
   -d '{"parent":{"page_id":"<page-id>"},"rich_text":[{"text":{"content":"<comment>"}}]}'
 ```

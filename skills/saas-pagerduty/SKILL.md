@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # PagerDuty
 
-PagerDuty manages incidents, services, escalation policies, schedules and on-call rotations. The `pd` CLI from the PagerDuty Go client covers read commands; incident updates, notes and configuration changes go through the PagerDuty REST API v2.
+PagerDuty manages incidents, services, escalation policies, schedules and on-call rotations. The `pd` CLI from PagerDuty's `go-pagerduty` client covers read commands; incident updates, notes and configuration changes go through the PagerDuty REST API v2.
 
 ## When to use
 
@@ -20,7 +20,7 @@ PagerDuty manages incidents, services, escalation policies, schedules and on-cal
 - Credentials come from a PagerDuty API key in the environment or a scoped OAuth app token. Never print the API key, OAuth token or integration key.
 - Confirm the account and user first: `GET https://api.pagerduty.com/users/me`.
 - Least privilege: use a read-only API key for investigation and a scoped OAuth app for writes; never use an account-wide admin key for routine work.
-- CLI: PagerDuty CLI (`pd --help`, from the PagerDuty Go client). API: PagerDuty REST API v2 (`https://api.pagerduty.com/...`).
+- CLI: PagerDuty CLI (`pd --help`, from `PagerDuty/go-pagerduty`). API: PagerDuty REST API v2 (`https://api.pagerduty.com/...`).
 
 ## Commands
 

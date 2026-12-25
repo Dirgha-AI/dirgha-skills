@@ -30,18 +30,18 @@ MongoDB stores documents in collections and exposes them through the wire protoc
 mongosh --version
 mongosh "$MONGODB_URI" --eval 'db.runCommand({ ping: 1 })'
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("admin").runCommand({ listDatabases: 1 })'
-mongosh "$MONGODB_URI" --eval 'db.getCollectionNames()'
-mongosh "$MONGODB_URI" --eval 'db.users.find({}, {email: 1}).limit(5)'
-mongosh "$MONGODB_URI" --eval 'db.users.findOne({_id: ObjectId("<document-id>")})'
-mongosh "$MONGODB_URI" --eval 'db.users.getIndexes()'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").getCollectionNames()'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").users.find({}, {email: 1}).limit(5)'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").users.findOne({_id: ObjectId("<document-id>")})'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").users.getIndexes()'
 atlas --version
 atlas clusters list
 atlas clusters describe <cluster> --projectId <project-id>
 atlas dbusers list --projectId <project-id>
 atlas alerts list --projectId <project-id>
 # Writes: read the document first, then update or delete the exact _id.
-mongosh "$MONGODB_URI" --eval 'db.users.updateOne({_id: ObjectId("<document-id>")}, {$set: {status: "active"}})'
-mongosh "$MONGODB_URI" --eval 'db.users.deleteOne({_id: ObjectId("<document-id>")})'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").users.updateOne({_id: ObjectId("<document-id>")}, {$set: {status: "active"}})'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("<db>").users.deleteOne({_id: ObjectId("<document-id>")})'
 ```
 
 ### API
