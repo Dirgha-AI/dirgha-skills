@@ -48,7 +48,7 @@ curl -s -H "Authorization: Bearer $ONETRUST_ACCESS_TOKEN" -H "Accept: applicatio
   "https://<hostname>/api/assessment/v2/assessments"
 curl -s -H "Authorization: Bearer $ONETRUST_ACCESS_TOKEN" -H "Content-Type: application/json" \
   -X POST "https://<hostname>/api/risk/v2/risks/pages?page=0&size=20" \
-  -d '{"<filter>":"<value>"}'
+  -d '{"filters":{}}'
 curl -s -H "Authorization: Bearer $ONETRUST_ACCESS_TOKEN" -H "Accept: application/json" \
   "https://<hostname>/api/consentmanager/v1/collectionpoints"
 curl -s -H "Authorization: Bearer $ONETRUST_ACCESS_TOKEN" -H "Accept: application/json" \

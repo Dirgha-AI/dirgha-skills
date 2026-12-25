@@ -21,7 +21,7 @@ Redis is an in-memory data store used for caching, queues, sessions and real-tim
 - Credentials come from a dedicated Redis ACL user and password in the environment; use TLS (`--tls --cacert <ca-file>`) in production. Never print passwords, ACL secrets, key values containing personal data or session tokens.
 - Confirm the instance and user first: `redis-cli -h <host> -p 6380 --tls --cacert <ca-file> --user <user> --pass "$REDIS_PASSWORD" PING` and `ACL WHOAMI`.
 - Least privilege: use an ACL user with read access to the exact key patterns and commands the task needs; prefer read-only for investigation; never use the `default` user or an administrator for routine reads.
-- CLI: `redis-cli` (`redis-cli --help`). API: RESP over TCP/TLS and Redis client libraries; Redis Cloud API (`https://api.redislabs.com/v1/...`) for Cloud accounts.
+- CLI: `redis-cli` (`redis-cli --help`). API: RESP over TCP/TLS and Redis client libraries; Redis Cloud API (`https://api.redislabs.com/v1/...`) for Cloud accounts, authenticated with an account key and a user secret key.
 
 ## Commands
 
@@ -49,11 +49,11 @@ redis-cli -h <host> -p 6380 --tls --cacert <ca-file> --user <user> --pass "$REDI
 ### API
 
 ```bash
-# Redis Cloud API: use a scoped API key; never echo it.
-curl -s -H "Authorization: Bearer $REDIS_CLOUD_API_KEY" -H "Accept: application/json" \
-  "https://api.redislabs.com/v1/subscriptions"
-curl -s -H "Authorization: Bearer $REDIS_CLOUD_API_KEY" -H "Accept: application/json" \
-  "https://api.redislabs.com/v1/subscriptions/<subscription-id>/databases"
+# Redis Cloud API: account key plus user secret key; never echo either.
+curl -s -H "x-api-key: $REDIS_CLOUD_ACCOUNT_KEY" -H "x-api-secret-key: $REDIS_CLOUD_SECRET_KEY" \
+  -H "Accept: application/json" "https://api.redislabs.com/v1/subscriptions"
+curl -s -H "x-api-key: $REDIS_CLOUD_ACCOUNT_KEY" -H "x-api-secret-key: $REDIS_CLOUD_SECRET_KEY" \
+  -H "Accept: application/json" "https://api.redislabs.com/v1/subscriptions/<subscription-id>/databases"
 # RESP over TLS: use a client library with a dedicated ACL user and bounded scans.
 python3 -c '
 import os, redis

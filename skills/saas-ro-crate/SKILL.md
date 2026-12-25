@@ -35,7 +35,7 @@ rocrate add file <file-path> -c <crate-dir> -P name=<name>
 rocrate add dataset <dir-path> -c <crate-dir>
 rocrate write-zip <crate.zip> -c <crate-dir>
 rocrate-validator validate <crate-dir>
-rocrate-validator validate <crate-dir> --profile <profile-name>
+rocrate-validator validate <crate-dir> --profile-identifier <profile-name>
 python3 -m json.tool <crate-dir>/ro-crate-metadata.json
 ```
 

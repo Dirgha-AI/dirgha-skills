@@ -42,8 +42,8 @@ curl -s -H "Authorization: Bearer $EPIC_ACCESS_TOKEN" -H "Accept: application/fh
 ### API
 
 ```bash
-# SMART on FHIR token exchange: use the token endpoint; never echo the secret.
-curl -s -X POST "https://<fhir-base>/oauth2/token" \
+# SMART on FHIR token exchange: use the token_endpoint from smart-configuration; never echo the secret.
+curl -s -X POST "$EPIC_TOKEN_ENDPOINT" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=client_credentials&client_id=$EPIC_CLIENT_ID&client_secret=$EPIC_CLIENT_SECRET"
 curl -s -H "Authorization: Bearer $EPIC_ACCESS_TOKEN" -H "Accept: application/fhir+json" \

@@ -18,7 +18,7 @@ Weights & Biases (W&B) tracks machine-learning experiments, sweeps, artifacts, r
 ## Preconditions
 
 - Credentials come from `wandb login` or `WANDB_API_KEY` in the environment; use a service account or a scoped API key for automation. Never print the API key, run secrets or dataset contents.
-- Confirm the entity and project first: `wandb status` and `wandb.Api().default_entity` or `GET https://api.wandb.ai/graphql` with a viewer query.
+- Confirm the entity and project first: `wandb status` and `wandb.Api().default_entity` or `POST https://api.wandb.ai/graphql` with a viewer query.
 - Least privilege: use a project-scoped service account or API key; prefer read-only for investigation; never use a personal admin key for routine reads.
 - CLI: W&B CLI (`wandb --help`). API: W&B Public API (`wandb.Api()`), GraphQL (`https://api.wandb.ai/graphql`) and the W&B SDK.
 
