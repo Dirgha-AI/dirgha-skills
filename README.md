@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills: 55 agent skills in one repository, plain SKILL.md files, no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills: 80 agent skills in one repository, plain SKILL.md files, no runtime" width="100%">
 </p>
 
 <h1 align="center">Dirgha Skills</h1>
@@ -14,7 +14,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 A skill is a folder with a `SKILL.md` file that follows the Agent Skills specification. The host reads the front matter, decides whether the task matches, and loads the body when it does. Nothing is compiled, and nothing runs on its own.
 
-This repository holds 55 of them, written for the work around building and running Dirgha: coordinating agent workers, writing and reviewing prose, security review, fundraising, applications, and the SaaS tools an enterprise agent meets in production.
+This repository holds 80 of them, written for the work around building and running Dirgha: coordinating agent workers, writing and reviewing prose, security review, fundraising, applications, and the SaaS tools an enterprise agent meets in production.
 
 ## What it does
 
@@ -22,7 +22,7 @@ This repository holds 55 of them, written for the work around building and runni
 - **Writes and reviews prose.** A humanizer pass, a writing-guidelines review and a claim register that makes every number name its source.
 - **Runs a security review.** A threat-model pass over a change, a prompt-injection review and a receipt check.
 - **Prepares funding material.** A deck outline, an application answer set and an objection bank.
-- **Covers the enterprise SaaS stack.** 24 Wave 1 skills for cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing, data, AI providers and the Model Context Protocol.
+- **Covers the enterprise SaaS stack.** 49 skills across Wave 1 and Wave 2 for cloud, containers, CI/CD, infrastructure as code, identity and access, secrets and keys, observability, ticketing and collaboration, data, AI providers, payments and the Model Context Protocol.
 
 The full list, grouped by job, is under `skills/` in this repository. The SaaS library has its own index at [`docs/saas-skills-index.md`](docs/saas-skills-index.md).
 
@@ -34,18 +34,19 @@ The SaaS skills library gives an agent the concrete CLI and API surface, precond
 |---|---|
 | Cloud | `saas-aws`, `saas-gcp`, `saas-azure` |
 | Containers and orchestration | `saas-kubernetes`, `saas-docker` |
-| CI/CD | `saas-github-actions`, `saas-gitlab-ci` |
+| CI/CD | `saas-github-actions`, `saas-gitlab-ci`, `saas-jenkins`, `saas-azure-devops`, `saas-argocd` |
 | Infrastructure as code | `saas-terraform` |
-| Identity | `saas-okta`, `saas-entra-id` |
-| Secrets | `saas-hashicorp-vault` |
-| Observability | `saas-datadog`, `saas-splunk` |
-| Ticketing and collaboration | `saas-jira`, `saas-servicenow`, `saas-slack` |
-| Data | `saas-snowflake`, `saas-postgres` |
+| Identity and access | `saas-okta`, `saas-entra-id`, `saas-auth0`, `saas-keycloak`, `saas-google-workspace`, `saas-spire` |
+| Secrets and keys | `saas-hashicorp-vault`, `saas-azure-key-vault`, `saas-gcp-kms`, `saas-1password`, `saas-doppler` |
+| Observability | `saas-datadog`, `saas-splunk`, `saas-prometheus`, `saas-grafana`, `saas-opentelemetry`, `saas-sentry`, `saas-pagerduty` |
+| Ticketing and collaboration | `saas-jira`, `saas-servicenow`, `saas-slack`, `saas-linear`, `saas-confluence`, `saas-notion`, `saas-teams` |
+| Data | `saas-snowflake`, `saas-postgres`, `saas-databricks`, `saas-bigquery`, `saas-mongodb` |
 | AI providers | `saas-openai`, `saas-bedrock`, `saas-vertex-ai`, `saas-ollama`, `saas-vllm` |
 | Agent protocol | `saas-mcp` |
+| Payments | `saas-stripe`, `saas-adyen` |
 
 <p align="center">
-  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 55 skills in six groups - orchestration, engineering, fundraising, startup and strategy, Dirgha Train, and the 24-skill SaaS library" width="100%">
+  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 80 skills in six groups - orchestration, engineering, fundraising, startup and strategy, Dirgha Train, and the 49-skill SaaS library" width="100%">
 </p>
 
 Categories, inclusion criteria and the full table are in [`docs/saas-skills-index.md`](docs/saas-skills-index.md).
@@ -81,7 +82,7 @@ Discovery paths differ by host: a global skills folder under the host's config d
 
 ## Status and scope
 
-- **Published, at 55 skills.** The count matches the folder listing under `skills/` and the SaaS index.
+- **Published, at 80 skills.** The count matches the folder listing under `skills/` and the SaaS index.
 - **Some skills are opinionated about this project.** Where a skill names Dirgha paths or conventions, it is written for this repository and reads as advice elsewhere.
 - **A skill is an instruction, not a boundary.** The host follows it because it was loaded, and a model can drift from an instruction. Enforcement lives in Dirgha Guard.
 - **Verification is a scaffold check.** `python3 scripts/verify-scaffold.py` checks structure and front matter.
