@@ -20,7 +20,7 @@ AutoGen is a framework for building multi-agent conversations and teams, with Au
 - Credentials come from environment variables (model provider keys in the environment) or a local `.env` file that is never committed. Never print API keys, prompts containing secrets or user data.
 - Confirm the environment first: `autogenstudio --help` and `python3 -c "import autogen_agentchat; print(autogen_agentchat.__version__)"`.
 - Least privilege: use a dedicated project and a scoped model key; prefer local runs for development; never use a production key for experiments.
-- CLI: AutoGen Studio CLI (`autogenstudio --help`). API: AutoGen Studio FastAPI endpoints (`http://127.0.0.1:8081/api/...`) and the served team endpoint (`http://127.0.0.1:8084/api/chat`).
+- CLI: AutoGen Studio CLI (`autogenstudio --help`). API: AutoGen Studio FastAPI endpoints (`http://127.0.0.1:8081/api/...`) and the served team endpoint (`http://127.0.0.1:8084/predict/{task}`).
 
 ## Commands
 
@@ -41,9 +41,7 @@ curl -s "http://127.0.0.1:8081/api/docs" | head -5
 curl -s "http://127.0.0.1:8081/api/teams"
 curl -s "http://127.0.0.1:8081/api/sessions"
 curl -s "http://127.0.0.1:8081/api/runs"
-curl -s -H "Content-Type: application/json" \
-  -X POST "http://127.0.0.1:8084/api/chat" \
-  -d '{"workflow":"<workflow-name>","message":"<bounded-input>"}'
+curl -s "http://127.0.0.1:8084/predict/<bounded-input>"
 ```
 
 ## Safety rules

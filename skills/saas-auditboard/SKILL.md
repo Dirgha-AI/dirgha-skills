@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # AuditBoard
 
-AuditBoard is a governance, risk and compliance platform for audit, risk, controls and SOX programs. Its API is available on the AuditBoard developer portal with OAuth 2.0 client credentials or a bearer token, scoped to the customer subdomain at `https://<subdomain>.auditboardapp.com/api/v1`.
+AuditBoard is a governance, risk and compliance platform for audit, risk, controls and SOX programs. Its API is available on the AuditBoard developer portal with a bearer token (or an OAuth 2.0 client where your tenant supports it), scoped to the customer subdomain at `https://<subdomain>.auditboardapp.com/api/v1`.
 
 ## When to use
 
@@ -18,9 +18,9 @@ AuditBoard is a governance, risk and compliance platform for audit, risk, contro
 
 ## Preconditions
 
-- Credentials come from an AuditBoard OAuth 2.0 client (`AUDITBOARD_CLIENT_ID` and `AUDITBOARD_CLIENT_SECRET`) exchanged for a bearer token, or a bearer token in `AUDITBOARD_ACCESS_TOKEN`; the subdomain is in `AUDITBOARD_SUBDOMAIN`. Confirm the exact API host in your AuditBoard developer portal; tenants use `<subdomain>.auditboardapp.com` and some use `app.auditboard.com`. Never print the client secret, access token or audit and personnel data.
+- Credentials come from a bearer token issued in the AuditBoard developer portal in `AUDITBOARD_ACCESS_TOKEN` (or an OAuth 2.0 client in `AUDITBOARD_CLIENT_ID` and `AUDITBOARD_CLIENT_SECRET` where your tenant supports it); the subdomain is in `AUDITBOARD_SUBDOMAIN`. Confirm the exact API host in your AuditBoard developer portal; tenants use `<subdomain>.auditboardapp.com` and some use `app.auditboard.com`. Never print the client secret, access token or audit and personnel data.
 - Confirm the subdomain and token first: `GET https://$AUDITBOARD_SUBDOMAIN.auditboardapp.com/api/v1/me`.
-- Least privilege: request only the scopes the task needs (for example `action.view` for reads); prefer read-only for investigation; never use an administrator token for routine reads.
+- Least privilege: request only the scopes your developer portal assigns (for example a view-only scope for reads); prefer read-only for investigation; never use an administrator token for routine reads.
 - CLI: no first-party AuditBoard CLI; use `curl` or an HTTP client. API: AuditBoard API (`https://<subdomain>.auditboardapp.com/api/v1/...`).
 
 ## Commands
@@ -58,7 +58,7 @@ curl -s -H "Authorization: Bearer $AUDITBOARD_ACCESS_TOKEN" -H "Content-Type: ap
 ## Safety rules
 
 - Never print secrets: no client secret, access token, audit data or personnel data in output or logs.
-- Least privilege: request only the scopes the task needs; prefer read-only for investigation; never use an administrator token for routine reads.
+- Least privilege: request only the scopes your developer portal assigns; prefer read-only for investigation; never use an administrator token for routine reads.
 - Read before write: read the record, show the fields, old and new values and reason, and get explicit human approval before writing.
 - Destructive calls (delete a record, change framework scope, revoke a token, change roles) are irreversible; they need explicit confirmation and a named target.
 - Bound every list with `limit` and pagination; never export the full audit or personnel dataset into a conversation or an unapproved file.

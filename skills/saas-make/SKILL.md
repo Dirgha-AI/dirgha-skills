@@ -17,7 +17,7 @@ Make is a workflow automation platform that exposes scenarios, executions, conne
 
 ## Preconditions
 
-- Credentials come from a Make API token in `MAKE_API_TOKEN` (header `Authorization: Token <token>`) with the zone URL in `MAKE_ZONE_URL` (for example `https://eu1.make.com`). Never print the token, connection credentials or scenario payloads containing personal data.
+- Credentials come from a Make API token in `MAKE_API_TOKEN` (header `Authorization: Token <token>`) with the zone host in `MAKE_ZONE_URL` (for example `eu1.make.com`, without the scheme). Never print the token, connection credentials or scenario payloads containing personal data.
 - Confirm the zone and token first: `GET https://$MAKE_ZONE_URL/api/v2/users/me` and `GET https://$MAKE_ZONE_URL/api/v2/organizations`.
 - Least privilege: create a token with only the scopes the task needs (`scenarios:read` for reads, `scenarios:run` only for reviewed runs); prefer read-only for investigation.
 - CLI: no first-party Make CLI; use `curl` or an HTTP client. API: Make API v2 (`https://<zone>.make.com/api/v2/...`).

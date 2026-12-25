@@ -17,7 +17,7 @@ Oracle Fusion Cloud ERP exposes financials, procurement, payables, receivables, 
 
 ## Preconditions
 
-- Credentials come from a Fusion integration user in `FUSION_USERNAME` and `FUSION_PASSWORD` (Basic) or an OAuth 2.0 client in `FUSION_CLIENT_ID` and `FUSION_CLIENT_SECRET`; the instance host is in `FUSION_HOST` (for example `https://<instance>.fa.<datacenter>.oraclecloud.com`). Never print the password, client secret, access token or financial data.
+- Credentials come from a Fusion integration user in `FUSION_USERNAME` and `FUSION_PASSWORD` (Basic) or an OAuth 2.0 client in `FUSION_CLIENT_ID` and `FUSION_CLIENT_SECRET`; the instance host is in `FUSION_HOST` (for example `<instance>.fa.<datacenter>.oraclecloud.com`, without the scheme). Never print the password, client secret, access token or financial data.
 - Confirm the instance and API version first: `GET https://$FUSION_HOST/fscmRestApi/resources/11.13.18.05/invoices?limit=1` or `GET .../erpintegrations?limit=1`.
 - Least privilege: use an integration user with roles scoped to the exact module and operations the task needs; prefer read-only for investigation; never use an administrator role for routine reads.
 - CLI: no first-party Fusion ERP CLI; use `curl` or an HTTP client. API: Oracle Fusion Cloud ERP REST API (`https://<instance>.fa.<datacenter>.oraclecloud.com/fscmRestApi/resources/11.13.18.05/...`).

@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Zapier
 
-Zapier is an automation platform that connects apps through Zaps and exposes public APIs at `https://api.zapier.com` for Zaps and workflows. The `zapier` Platform CLI builds, tests and pushes integrations; the `zapier-sdk` CLI manages SDK credentials.
+Zapier is an automation platform that connects apps through Zaps and exposes public APIs at `https://api.zapier.com` for Zaps and workflows. The `zapier-platform` Platform CLI builds, tests and pushes integrations; the `zapier-sdk` CLI manages SDK credentials.
 
 ## When to use
 
@@ -18,25 +18,25 @@ Zapier is an automation platform that connects apps through Zaps and exposes pub
 
 ## Preconditions
 
-- Credentials come from `zapier login` (Platform CLI) or OAuth 2.0 client credentials (`ZAPIER_CREDENTIALS_CLIENT_ID` and `ZAPIER_CREDENTIALS_CLIENT_SECRET`) exchanged at `POST https://zapier.com/oauth/token` for an access token; never print the client secret, access token or Zap payloads containing personal data.
-- Confirm the account and token first: `zapier whoami` (Platform CLI) or `GET https://api.zapier.com/v2/zaps`.
+- Credentials come from `zapier-platform login` (Platform CLI) or OAuth 2.0 client credentials (`ZAPIER_CREDENTIALS_CLIENT_ID` and `ZAPIER_CREDENTIALS_CLIENT_SECRET`) exchanged at `POST https://zapier.com/oauth/token` for an access token; never print the client secret, access token or Zap payloads containing personal data.
+- Confirm the account and token first: `npx zapier-sdk get-profile` (SDK CLI) or `GET https://api.zapier.com/v2/zaps`.
 - Least privilege: use a dedicated OAuth client per environment and the minimum scopes (`zap:all` for reads, `zap:write` only for reviewed changes); prefer read-only for investigation.
-- CLI: Zapier Platform CLI (`zapier --version`) and Zapier SDK CLI (`npx zapier-sdk --help`). API: Zapier public APIs (`https://api.zapier.com/...`).
+- CLI: Zapier Platform CLI (`zapier-platform --version`) and Zapier SDK CLI (`npx zapier-sdk --help`). API: Zapier public APIs (`https://api.zapier.com/...`).
 
 ## Commands
 
 ### CLI
 
 ```bash
-zapier --version
-zapier login
-zapier whoami
-zapier init <app-dir>
-zapier validate
-zapier test
-zapier push
-zapier logs
+zapier-platform --version
+zapier-platform login
+zapier-platform init <app-dir>
+zapier-platform validate
+zapier-platform test
+zapier-platform push
+zapier-platform logs
 npx zapier-sdk login
+npx zapier-sdk get-profile
 npx zapier-sdk create-client-credentials <name>
 ```
 
