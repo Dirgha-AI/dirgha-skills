@@ -28,7 +28,7 @@ Microsoft Graph exposes Microsoft 365 users, groups, mail, calendars, drives and
 
 ```bash
 mgc --version
-mgc login --scopes User.Read Mail.Read
+mgc login --scopes User.Read --scopes Mail.Read
 mgc users list --select "id,displayName,userPrincipalName" --top 10
 mgc users messages list --user-id <user-id> --top 10 --select "subject,receivedDateTime,from"
 az account show --query '{tenantId:tenantId,user:user.name}' --output json

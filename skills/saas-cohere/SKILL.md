@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Cohere API
 
-Cohere exposes chat, embeddings, rerank and classify over HTTPS at `https://api.cohere.com/v2`. The v2 API requires a `model` on every call; embeddings also require `input_type` and `embedding_types`. The API key is the credential.
+Cohere exposes chat, embeddings, rerank and classify over HTTPS at `https://api.cohere.com/v2`. The v2 API requires a `model` on every call; embeddings also require `input_type` (v3+ models), and `embedding_types` selects the output format. The API key is the credential.
 
 ## When to use
 
