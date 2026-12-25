@@ -54,7 +54,7 @@ curl --unix-socket /var/run/docker.sock http://localhost/containers/<id>/logs?st
 
 - Never print secrets: no `docker inspect` full output (it includes environment variables), no `docker compose config` without `--no-interpolate` when `.env` may hold credentials, no `docker history` of secret-bearing layers, no registry credentials.
 - Least privilege: run as a non-root user, drop Linux capabilities, use a read-only root filesystem where possible, and mount only the needed paths.
-- Read before write: ps/inspect/logs, then `docker compose config`, then build or run. Show the image digest and mounts and get approval before run, push or prune.
+- Read before write: ps/inspect/logs, then `docker compose config --no-interpolate`, then build or run. Show the image digest and mounts and get approval before run, push or prune.
 - Never use `--privileged`, never mount `/var/run/docker.sock` into a container, and never publish a container port to `0.0.0.0` without review.
 - Pin base images by digest; never pull and run an untagged `latest` image in production.
 - Destructive calls (`docker system prune`, `docker volume rm`, `docker compose down -v`) need explicit confirmation and a named target.
