@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="map-title map-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">Dirgha Skills map</title>
-  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, and 1 fundraising skill, all flat folders under skills/.</desc>
-  <rect width="1200" height="650" fill="#f4efe4"/>
-  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">26 skills, four groups</text>
+  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, 1 fundraising skill, 5 Dirgha Train skills and 24 SaaS library skills, all flat folders under skills/.</desc>
+  <rect width="1200" height="920" fill="#f4efe4"/>
+  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">55 skills, six groups</text>
   <text x="64" y="98" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#963d2b">FLAT FOLDER UNDER skills/ · INSTALL ONLY WHAT YOUR JOB NEEDS</text>
 
   <g aria-label="Orchestration group">
@@ -18,7 +18,7 @@
     <rect x="436" y="128" width="356" height="176" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
     <line x1="436" y1="128" x2="792" y2="128" stroke="#c89d54" stroke-width="5"/>
     <text x="460" y="156" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">ENGINEERING · 9</text>
-        <g font-family="Consolas, monospace" font-size="12.5" fill="#191612">
+    <g font-family="Consolas, monospace" font-size="12.5" fill="#191612">
       <text x="460" y="172">deepseek-worker-briefing</text>
       <text x="460" y="186.5">dirgha-integrations</text>
       <text x="460" y="201">strict-diff-reviewer</text>
@@ -60,6 +60,51 @@
       <text x="620" y="508">unicorn-pattern-analysis</text>
       <text x="620" y="535">business-plan-template</text>
       <text x="620" y="562">category-positioning-sop</text>
+    </g>
+  </g>
+
+  <g aria-label="Dirgha Train group">
+    <rect x="64" y="650" width="356" height="220" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="64" y1="650" x2="420" y2="650" stroke="#c89d54" stroke-width="5"/>
+    <text x="88" y="690" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">DIRGHA TRAIN · 5</text>
+    <g font-family="Consolas, monospace" font-size="15" fill="#191612">
+      <text x="88" y="724">finetune-qlora</text>
+      <text x="88" y="751">dataset-review</text>
+      <text x="88" y="778">eval-gate</text>
+      <text x="88" y="805">model-card</text>
+      <text x="88" y="832">distill-teacher</text>
+    </g>
+  </g>
+
+  <g aria-label="SaaS library group">
+    <rect x="436" y="650" width="708" height="220" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="436" y1="650" x2="1144" y2="650" stroke="#963d2b" stroke-width="5"/>
+    <text x="460" y="690" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">SAAS LIBRARY · 24 · WAVE 1</text>
+    <g font-family="Consolas, monospace" font-size="12.5" fill="#191612">
+      <text x="460" y="718">saas-aws</text>
+      <text x="460" y="735">saas-gcp</text>
+      <text x="460" y="752">saas-azure</text>
+      <text x="460" y="769">saas-kubernetes</text>
+      <text x="460" y="786">saas-docker</text>
+      <text x="460" y="803">saas-github-actions</text>
+      <text x="460" y="820">saas-gitlab-ci</text>
+      <text x="460" y="837">saas-terraform</text>
+      <text x="700" y="718">saas-okta</text>
+      <text x="700" y="735">saas-entra-id</text>
+      <text x="700" y="752">saas-hashicorp-vault</text>
+      <text x="700" y="769">saas-datadog</text>
+      <text x="700" y="786">saas-splunk</text>
+      <text x="700" y="803">saas-jira</text>
+      <text x="700" y="820">saas-servicenow</text>
+      <text x="700" y="837">saas-slack</text>
+      <text x="940" y="718">saas-snowflake</text>
+      <text x="940" y="735">saas-postgres</text>
+      <text x="940" y="752">saas-openai</text>
+      <text x="940" y="769">saas-bedrock</text>
+      <text x="940" y="786">saas-vertex-ai</text>
+      <text x="940" y="803">saas-ollama</text>
+      <text x="940" y="820">saas-vllm</text>
+      <text x="940" y="837">saas-mcp</text>
     </g>
   </g>
 </svg>

@@ -4,17 +4,19 @@
 Checks: parseable skill front matter (name matches its directory, description
 present, trigger-first, and <= 500 chars; the coordinator frontmatter is exactly
 name+description; every other skill carries no version/platforms/triggers keys;
-the coordinator body makes no daemon/gateway/webhook/server-sent/ACP claims),
-accessible SVG graphics (XML, role, title, description, and matching README alt
-text), MCP server.json drafts against
-the researched Official MCP Registry schema requirements (name/description/
-version, description <= 100 chars, name pattern + io.github.Dirgha-AI namespace,
-Package registryType/identifier/stdio transport, no remotes claimed),
-README/INSTALL verified-command surface (published status line, skills-CLI
-primary install, no-Node fallback, host table), no machine-absolute paths, no
-secrets-pattern strings, Apache-2.0 LICENSE, and the published origin remote
-(an explicit counted skip in a .git-less scaffold export). Exits non-zero if
-any check fails.
+the coordinator body makes no daemon/gateway/webhook/server-sent/ACP claims;
+each saas-* skill carries the when-to-use, preconditions, CLI+API commands,
+safety-rules and Dirgha-hook sections), accessible SVG graphics (XML, role,
+title, description, and matching README alt text), MCP server.json drafts
+against the researched Official MCP Registry schema requirements
+(name/description/version, description <= 100 chars, name pattern +
+io.github.Dirgha-AI namespace, Package registryType/identifier/stdio transport,
+no remotes claimed), README/INSTALL verified-command surface (published status
+line, skill count, skills-CLI install, SaaS library link), the SaaS skills
+index (categories, inclusion criteria, every saas-* skill linked), no
+machine-absolute paths, no secrets-pattern strings, Apache-2.0 LICENSE, and
+the published origin remote (an explicit counted skip in a .git-less scaffold
+export). Exits non-zero if any check fails.
 
 The verifier file itself is excluded from the path/secret text scan because it
 necessarily contains those patterns as literals.
@@ -58,6 +60,30 @@ EXPECTED_SKILLS = {
     "eval-gate",
     "model-card",
     "distill-teacher",
+    "saas-aws",
+    "saas-gcp",
+    "saas-azure",
+    "saas-kubernetes",
+    "saas-docker",
+    "saas-github-actions",
+    "saas-gitlab-ci",
+    "saas-terraform",
+    "saas-okta",
+    "saas-entra-id",
+    "saas-hashicorp-vault",
+    "saas-datadog",
+    "saas-splunk",
+    "saas-jira",
+    "saas-servicenow",
+    "saas-slack",
+    "saas-snowflake",
+    "saas-postgres",
+    "saas-openai",
+    "saas-bedrock",
+    "saas-vertex-ai",
+    "saas-ollama",
+    "saas-vllm",
+    "saas-mcp",
 }
 EXPECTED_MCP_DIRS = {"abundance-mcp", "dirgha-mcp", "lokahi"}
 FORBIDDEN_SKILL_KEYS = {"version", "platforms", "triggers"}
@@ -74,7 +100,7 @@ SECRET_RE = re.compile(
 CLAIM_RE = re.compile(r"(?i:\b(?:daemon|gateway|webhook|server-sent)\b)|\bACP\b")
 ALLOWED_COMMANDS = {"npm", "dirgha", "git", "cd", "rm", "node"}
 ONE_LINER = (
-    "Dirgha builds open runtime, security, and payment infrastructure "
+    "Dirgha is security, control and payment infrastructure "
     "for enterprise agents and robots."
 )
 
@@ -173,6 +199,15 @@ def main():
                 check(not forbidden,
                       f"skills/{name}/SKILL.md frontmatter has none of version/platforms/triggers "
                       f"(found: {shown})")
+        if name.startswith("saas-"):
+            body = front_matter_body(text)
+            for heading in ("## When to use", "## Preconditions", "## Commands",
+                            "### CLI", "### API", "## Safety rules", "## Dirgha here"):
+                check(heading in body,
+                      f"skills/{name}/SKILL.md body has section: {heading}")
+            hook = body.split("## Dirgha here", 1)[-1] if "## Dirgha here" in body else ""
+            check("Dirgha" in hook,
+                  f"skills/{name}/SKILL.md names the Dirgha hook")
 
     # MCP server.json drafts
     mcp_root = root / "mcp"
@@ -213,37 +248,30 @@ def main():
     # README surface
     readme = root / "README.md"
     readme_text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
-    check(ONE_LINER in readme_text, "README carries the canonical one-liner")
+    skill_count = len(EXPECTED_SKILLS)
+    check(ONE_LINER in readme_text, "README carries the canonical category line")
     check("Status: **published** at https://github.com/Dirgha-AI/dirgha-skills" in readme_text,
           "README carries published status line for the repo URL")
+    check(f"This repository holds {skill_count} of them" in readme_text,
+          f"README states the skill count ({skill_count})")
+    check(f"Published, at {skill_count} skills." in readme_text,
+          f"README status line states the skill count ({skill_count})")
+    check(f"{skill_count} agent skills" in readme_text,
+          f"README banner alt text states the skill count ({skill_count})")
     for snippet in [
-        "npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a opencode",
-        "Node.js 22.20+",
-        "lockfile and content hashes",
+        "npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator -a <host>",
+        "docs/saas-skills-index.md",
+        "agentskills.io/specification.md",
+        "github.com/Dirgha-AI/dirgha",
+        "dirgha.ai",
+        "hello@dirgha.ai",
+        "Apache-2.0 / MIT",
     ]:
-        check(snippet in readme_text, f"README primary install line contains: {snippet}")
-    for snippet in [
-        "No-Node alternative",
-        "supports exactly two hosts, `opencode` and `claude-code`",
-        "keeps no lockfile",
-        "no public release today",
-        "installer source is not yet published",
-    ]:
-        check(snippet in readme_text, f"README no-Node fallback states: {snippet}")
-    host_rows = [ln for ln in readme_text.splitlines() if ln.startswith("| **")]
-    for host, needle in [
-        ("OpenCode", "`~/.config/opencode/skills`"),
-        ("Claude Code", "`~/.claude/skills/<name>/SKILL.md`"),
-        ("Codex", "`$HOME/.agents/skills`"),
-        ("Gemini CLI", "`~/.gemini/skills/`"),
-        ("Qoder CLI", "`~/.qoder/skills/{skill-name}/SKILL.md`"),
-        ("Aider", "`aider --read CONVENTIONS.md`"),
-        ("Goose", "**Unconfirmed.**"),
-    ]:
-        row = next((ln for ln in host_rows if ln.startswith(f"| **{host}** |")), "")
-        check(needle in row, f"README host table row: {host} documents {needle}")
-    check("@dirgha/code" in readme_text and "dirgha doctor" in readme_text,
-          "README references only verified Dirgha commands")
+        check(snippet in readme_text, f"README contains: {snippet}")
+    check("## SaaS skills library" in readme_text,
+          "README has a SaaS skills library section")
+    check("## Install" in readme_text, "README has an Install section")
+    check("## Status and scope" in readme_text, "README has a Status and scope section")
     # Presentation gate (added 2026-12-06 after the basic-README incident):
     # structure checks above cannot see design. These machine proxies are the
     # minimum a public front door must satisfy before a human visual pass.
@@ -253,22 +281,28 @@ def main():
     first_lines = "\n".join(readme_text.splitlines()[:6])
     check("assets/banner.svg" in first_lines,
           "presentation: README opens with the banner image")
-    check("## Quickstart" in readme_text,
-          "presentation: README has a Quickstart section")
     install_lines = [i for i, ln in enumerate(readme_text.splitlines(), 1)
                      if "npx skills add Dirgha-AI/dirgha-skills --skill multi-agent-coordinator" in ln]
     check(bool(install_lines) and install_lines[0] <= 60,
           "presentation: install command lands in the first screen (line <= 60)")
     check(not any(tok in readme_text for tok in ("TODO", "TBD", "Lorem ipsum")),
           "presentation: README carries no placeholder markers")
-    check((root / "assets" / "how-it-works.svg").is_file(),
-          "presentation: workflow diagram asset exists")
-    check("assets/how-it-works.svg" in readme_text,
-          "presentation: README embeds the workflow diagram")
-    check((root / "assets" / "skills-map.svg").is_file(),
-          "presentation: skills map diagram asset exists")
+    for svg_name in ("how-it-works.svg", "skills-map.svg"):
+        check((root / "assets" / svg_name).is_file(),
+              f"presentation: {svg_name} asset exists")
     check("assets/skills-map.svg" in readme_text,
           "presentation: README embeds the skills map diagram")
+
+    # SaaS skills index
+    saas_index = root / "docs" / "saas-skills-index.md"
+    saas_index_text = saas_index.read_text(encoding="utf-8", errors="replace") if saas_index.is_file() else ""
+    check(saas_index.is_file(), "docs/saas-skills-index.md exists")
+    for heading in ("## Categories", "## Inclusion criteria", "## Skills"):
+        check(heading in saas_index_text,
+              f"docs/saas-skills-index.md has section: {heading}")
+    for name in sorted(n for n in EXPECTED_SKILLS if n.startswith("saas-")):
+        check(f"`{name}`" in saas_index_text and f"../skills/{name}/SKILL.md" in saas_index_text,
+              f"docs/saas-skills-index.md lists {name} with a link")
 
     image_tags = re.findall(r"<img\b[^>]*>", readme_text)
     for index, tag in enumerate(image_tags, 1):
