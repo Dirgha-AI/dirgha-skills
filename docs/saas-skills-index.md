@@ -2,7 +2,7 @@
 
 The SaaS skills library covers the software an enterprise agent meets in production. Each skill is one folder under `skills/saas-<tool>/SKILL.md`, follows the same Agent Skills front matter as the rest of the repository, and gives an agent the concrete CLI and API surface, the preconditions, and the safety rules for one tool.
 
-Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging. Wave 5 adds payments and fintech, HR, support, CRM, ERP and finance, agent frameworks and orchestration, and compliance and GRC. Wave 6 adds healthcare, research and science, robotics and OT, endpoint and device management, browser and desktop automation, and data pipelines.
+Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging. Wave 5 adds payments and fintech, HR, support, CRM, ERP and finance, agent frameworks and orchestration, and compliance and GRC. Wave 6 adds healthcare, research and science, robotics and OT, endpoint and device management, browser and desktop automation, and data pipelines. Wave 7 adds model providers and platform SaaS.
 
 ## Categories
 
@@ -18,7 +18,7 @@ Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastruct
 | Ticketing and collaboration | `saas-jira`, `saas-servicenow`, `saas-slack`, `saas-linear`, `saas-confluence`, `saas-notion`, `saas-teams` | Bounded searches, record and issue reads, reviewed comments, pages, transitions and posts |
 | Data | `saas-snowflake`, `saas-postgres`, `saas-databricks`, `saas-bigquery`, `saas-mongodb` | Session and role checks, metadata reads, bounded SQL and queries, transaction and migration safety |
 | Databases and vector stores | `saas-mysql`, `saas-clickhouse`, `saas-duckdb`, `saas-pgvector`, `saas-pinecone` | Session and extension checks, schema and index reads, bounded SQL and similarity queries, reviewed writes |
-| AI providers | `saas-openai`, `saas-bedrock`, `saas-vertex-ai`, `saas-ollama`, `saas-vllm` | Model listing, scoped inference, local serving, prompt and output safety |
+| AI providers | `saas-openai`, `saas-bedrock`, `saas-vertex-ai`, `saas-ollama`, `saas-vllm`, `saas-anthropic`, `saas-google-gemini`, `saas-deepseek`, `saas-mistral`, `saas-cohere`, `saas-xai`, `saas-perplexity`, `saas-moonshot-kimi`, `saas-z-ai-glm`, `saas-groq`, `saas-cerebras`, `saas-together-ai`, `saas-fireworks-ai`, `saas-openrouter`, `saas-deepinfra`, `saas-nvidia-nim`, `saas-llama-cpp`, `saas-vast-ai` | Model listing, scoped inference, local serving, GPU rental, prompt and output safety |
 | Agent protocol | `saas-mcp` | Capability discovery, tool listing, JSON-RPC calls, server and schema review |
 | Payments and fintech | `saas-stripe`, `saas-adyen`, `saas-paypal`, `saas-wise`, `saas-plaid`, `saas-coinbase`, `saas-razorpay`, `saas-mollie` | Account and mode checks, payment, refund and subscription reads, money-moving writes with approval and idempotency |
 | CRM | `saas-salesforce`, `saas-hubspot`, `saas-zoho`, `saas-pipedrive` | Org and portal checks, SOQL and CRM searches, record reads, property and pipeline review, reviewed record writes |
@@ -34,6 +34,7 @@ Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastruct
 | Healthcare | `saas-epic`, `saas-hl7v2`, `saas-oracle-health`, `saas-meditech`, `saas-dicom`, `saas-smart-on-fhir`, `saas-redox` | FHIR, interface and PACS checks, patient, message and image reads, validation, reviewed writes with PHI protection |
 | Messaging | `saas-kafka`, `saas-redis`, `saas-rabbitmq`, `saas-nats` | Cluster and instance checks, topic, queue, stream and consumer reads, bounded consumes and scans, reviewed writes |
 | Data pipelines | `saas-redshift`, `saas-fivetran`, `saas-dbt`, `saas-airflow`, `saas-dagster`, `saas-prefect` | Cluster, account and deployment checks, connection, model, DAG, asset and run reads, bounded queries and runs, reviewed triggers and writes |
+| Platform SaaS | `saas-vercel`, `saas-supabase`, `saas-posthog`, `saas-resend`, `saas-gmail`, `saas-microsoft-graph`, `saas-google-drive`, `saas-sqlite`, `saas-exa`, `saas-renovate`, `saas-dependabot`, `saas-npm` | Account and project checks, bounded reads, reviewed deploys, sends, migrations and publishes |
 
 ## Inclusion criteria
 
@@ -45,7 +46,7 @@ A tool enters the library when all of these hold:
 - It has a clear Dirgha hook: a gate, a receipt or a scan that applies to the action.
 - The skill names no competitor products and carries no secrets, private paths or unverified figures.
 
-Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging. Wave 5 adds payments and fintech, HR, support, CRM, ERP and finance, agent frameworks and orchestration, and compliance and GRC. Wave 6 adds healthcare, research and science, robotics and OT, endpoint and device management, browser and desktop automation, and data pipelines. Later waves add the remaining categories under the same format and the same criteria.
+Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Wave 4 adds cloud, observability, CI/CD, infrastructure as code, containers and service mesh, databases and vector stores, and messaging. Wave 5 adds payments and fintech, HR, support, CRM, ERP and finance, agent frameworks and orchestration, and compliance and GRC. Wave 6 adds healthcare, research and science, robotics and OT, endpoint and device management, browser and desktop automation, and data pipelines. Wave 7 adds model providers and platform SaaS. Later waves add the remaining categories under the same format and the same criteria.
 
 ## Skills
 
@@ -216,6 +217,36 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-airflow`](../skills/saas-airflow/SKILL.md) | Data pipelines | Apache Airflow | Deployment and DAG checks, DAG, run and task reads, reviewed trigger, clear and pause, Airflow CLI and REST API v1 | Gate, receipt, scan |
 | [`saas-dagster`](../skills/saas-dagster/SKILL.md) | Data pipelines | Dagster | Deployment and code-location checks, asset, job and run reads, reviewed materialization and launch, Dagster CLI and GraphQL API | Gate, receipt, scan |
 | [`saas-prefect`](../skills/saas-prefect/SKILL.md) | Data pipelines | Prefect | Profile and workspace checks, deployment, work-pool and flow-run reads, reviewed trigger and cancel, Prefect CLI and REST API | Gate, receipt, scan |
+| [`saas-anthropic`](../skills/saas-anthropic/SKILL.md) | AI providers | Anthropic Claude | Key and model checks, token counting, Messages requests, batches, ant CLI and REST API | Gate, receipt, scan |
+| [`saas-google-gemini`](../skills/saas-google-gemini/SKILL.md) | AI providers | Google Gemini | Key and model checks, generateContent, streaming, token counting, embeddings, REST API | Gate, receipt, scan |
+| [`saas-deepseek`](../skills/saas-deepseek/SKILL.md) | AI providers | DeepSeek | Key and model checks, chat completions, Responses, Anthropic-compatible endpoint, REST API | Gate, receipt, scan |
+| [`saas-mistral`](../skills/saas-mistral/SKILL.md) | AI providers | Mistral AI | Workspace and model checks, chat, embeddings, OCR, mistral CLI and REST API | Gate, receipt, scan |
+| [`saas-cohere`](../skills/saas-cohere/SKILL.md) | AI providers | Cohere | Key and model checks, v2 chat, embeddings, rerank, REST API | Gate, receipt, scan |
+| [`saas-xai`](../skills/saas-xai/SKILL.md) | AI providers | xAI | Key and model checks, chat completions, Responses, API-key inspection, REST API | Gate, receipt, scan |
+| [`saas-perplexity`](../skills/saas-perplexity/SKILL.md) | AI providers | Perplexity | Key checks, Search API, Agent API, Context API, pplx CLI and REST API | Gate, receipt, scan |
+| [`saas-moonshot-kimi`](../skills/saas-moonshot-kimi/SKILL.md) | AI providers | Moonshot AI Kimi | Key and model checks, chat completions, Responses, OpenAI-compatible REST API | Gate, receipt, scan |
+| [`saas-z-ai-glm`](../skills/saas-z-ai-glm/SKILL.md) | AI providers | Z.AI GLM | Key and model checks, chat completions, OpenAI- and Anthropic-compatible endpoints | Gate, receipt, scan |
+| [`saas-groq`](../skills/saas-groq/SKILL.md) | AI providers | Groq | Key and model checks, chat completions, Responses, audio transcription, REST API | Gate, receipt, scan |
+| [`saas-cerebras`](../skills/saas-cerebras/SKILL.md) | AI providers | Cerebras Inference | Key and model checks, chat completions, text completions, REST API | Gate, receipt, scan |
+| [`saas-together-ai`](../skills/saas-together-ai/SKILL.md) | AI providers | Together AI | Key and model checks, chat completions, embeddings, image generation, REST API | Gate, receipt, scan |
+| [`saas-fireworks-ai`](../skills/saas-fireworks-ai/SKILL.md) | AI providers | Fireworks AI | Account and model checks, firectl deployments, chat completions, embeddings, REST API | Gate, receipt, scan |
+| [`saas-openrouter`](../skills/saas-openrouter/SKILL.md) | AI providers | OpenRouter | Key spend and credit checks, model listing, chat completions, Responses, REST API | Gate, receipt, scan |
+| [`saas-deepinfra`](../skills/saas-deepinfra/SKILL.md) | AI providers | DeepInfra | Key and model checks, chat completions, embeddings, image generation, REST API | Gate, receipt, scan |
+| [`saas-nvidia-nim`](../skills/saas-nvidia-nim/SKILL.md) | AI providers | NVIDIA NIM | Hosted model checks, chat completions, self-hosted NIM containers, ngc CLI and REST API | Gate, receipt, scan |
+| [`saas-llama-cpp`](../skills/saas-llama-cpp/SKILL.md) | AI providers | llama.cpp | Build and device checks, llama-cli, llama-server, llama-bench, local OpenAI-compatible API | Gate, receipt, scan |
+| [`saas-vast-ai`](../skills/saas-vast-ai/SKILL.md) | AI providers | Vast.ai | Key and instance checks, GPU offer search, instance create and destroy, vastai CLI and REST API | Gate, receipt, scan |
+| [`saas-vercel`](../skills/saas-vercel/SKILL.md) | Platform SaaS | Vercel | User, team and project checks, deployments, logs, environment variables, vercel CLI and REST API | Gate, receipt, scan |
+| [`saas-supabase`](../skills/saas-supabase/SKILL.md) | Platform SaaS | Supabase | Project and migration checks, db diff and push, functions, types, supabase CLI and Management API | Gate, receipt, scan |
+| [`saas-posthog`](../skills/saas-posthog/SKILL.md) | Platform SaaS | PostHog | Project and host checks, HogQL queries, feature flags, capture, hog CLI and REST API | Gate, receipt, scan |
+| [`saas-resend`](../skills/saas-resend/SKILL.md) | Platform SaaS | Resend | Domain and email checks, reviewed sends with idempotency, resend CLI and REST API | Gate, receipt, scan |
+| [`saas-gmail`](../skills/saas-gmail/SKILL.md) | Platform SaaS | Gmail | Account and scope checks, thread search, message reads, drafts and sends, gwscli and Gmail API | Gate, receipt, scan |
+| [`saas-microsoft-graph`](../skills/saas-microsoft-graph/SKILL.md) | Platform SaaS | Microsoft Graph | Tenant and scope checks, users, groups, mail, drives, mgc, az rest and Graph API | Gate, receipt, scan |
+| [`saas-google-drive`](../skills/saas-google-drive/SKILL.md) | Platform SaaS | Google Drive | Account and scope checks, file search, metadata, permissions, uploads, gwscli and Drive API | Gate, receipt, scan |
+| [`saas-sqlite`](../skills/saas-sqlite/SKILL.md) | Platform SaaS | SQLite | Integrity and schema checks, read-only queries, backups, reviewed transactions, sqlite3 CLI and Python | Gate, receipt, scan |
+| [`saas-exa`](../skills/saas-exa/SKILL.md) | Platform SaaS | Exa | Key checks, semantic search, contents and highlights, cited answers, REST API and MCP server | Gate, receipt, scan |
+| [`saas-renovate`](../skills/saas-renovate/SKILL.md) | Platform SaaS | Renovate | Config validation, dry-run, Renovate pull request reads, renovate CLI and GitHub API | Gate, receipt, scan |
+| [`saas-dependabot`](../skills/saas-dependabot/SKILL.md) | Platform SaaS | Dependabot | Config and alert reads, local update jobs, dependabot CLI and GitHub API | Gate, receipt, scan |
+| [`saas-npm`](../skills/saas-npm/SKILL.md) | Platform SaaS | npm | User and registry checks, metadata and advisories, npm ci, audit, pack and publish, npm CLI and registry API | Gate, receipt, scan |
 
 ## Install one skill
 
