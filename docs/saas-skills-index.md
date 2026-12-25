@@ -2,7 +2,7 @@
 
 The SaaS skills library covers the software an enterprise agent meets in production. Each skill is one folder under `skills/saas-<tool>/SKILL.md`, follows the same Agent Skills front matter as the rest of the repository, and gives an agent the concrete CLI and API surface, the preconditions, and the safety rules for one tool.
 
-Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments.
+Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastructure as code, identity, secrets, observability, ticketing and collaboration, data, AI providers, and the Model Context Protocol. Wave 2 adds identity and access, secrets and keys, CI/CD, observability, ticketing and collaboration, data, and payments. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data.
 
 ## Categories
 
@@ -20,6 +20,16 @@ Wave 1 covers infrastructure and platform: cloud, containers, CI/CD, infrastruct
 | AI providers | `saas-openai`, `saas-bedrock`, `saas-vertex-ai`, `saas-ollama`, `saas-vllm` | Model listing, scoped inference, local serving, prompt and output safety |
 | Agent protocol | `saas-mcp` | Capability discovery, tool listing, JSON-RPC calls, server and schema review |
 | Payments | `saas-stripe`, `saas-adyen` | Account and mode checks, payment, refund and subscription reads, money-moving writes with approval and idempotency |
+| CRM | `saas-salesforce`, `saas-hubspot` | Org and portal checks, SOQL and CRM searches, record reads, property and pipeline review, reviewed record writes |
+| ERP and finance | `saas-netsuite`, `saas-workday`, `saas-quickbooks`, `saas-xero` | Account, tenant and realm checks, bounded SuiteQL and queries, record and report reads, reviewed financial writes |
+| Endpoint and device management | `saas-intune`, `saas-jamf` | Tenant and API role checks, device and policy reads, compliance status, reviewed remote actions |
+| Browser and desktop automation | `saas-playwright`, `saas-selenium` | Browser and driver checks, isolated profiles, test runs, screenshots and traces, reviewed page actions |
+| Agent frameworks and orchestration | `saas-langchain`, `saas-n8n`, `saas-temporal` | Project and namespace checks, graph and workflow reads, trace and history reads, reviewed runs and signals |
+| Robotics and OT | `saas-ros2`, `saas-opcua`, `saas-mqtt` | Domain and endpoint checks, node, topic and broker reads, bounded subscriptions, reviewed writes with an e-stop owner |
+| Compliance and GRC | `saas-vanta`, `saas-drata`, `saas-onetrust` | Tenant and scope checks, control, test, risk and evidence reads, reviewed evidence and owner updates |
+| Research and science | `saas-wandb`, `saas-mlflow`, `saas-jupyter`, `saas-ro-crate` | Entity and server checks, run, experiment and notebook reads, metadata validation, reviewed logging and writes |
+| Healthcare | `saas-epic`, `saas-hl7v2` | FHIR and interface checks, patient and message reads, validation, reviewed writes with PHI protection |
+| Messaging and data | `saas-kafka`, `saas-redis` | Cluster and instance checks, topic, consumer group and key reads, bounded consumes and scans, reviewed writes |
 
 ## Inclusion criteria
 
@@ -31,7 +41,7 @@ A tool enters the library when all of these hold:
 - It has a clear Dirgha hook: a gate, a receipt or a scan that applies to the action.
 - The skill names no competitor products and carries no secrets, private paths or unverified figures.
 
-Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Later waves add the remaining categories under the same format and the same criteria.
+Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD, observability, collaboration, data and payments tools an enterprise agent meets next. Wave 3 adds CRM, ERP and finance, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, and messaging and data. Later waves add the remaining categories under the same format and the same criteria.
 
 ## Skills
 
@@ -86,6 +96,33 @@ Wave 1 is infrastructure and platform. Wave 2 adds the identity, secrets, CI/CD,
 | [`saas-mcp`](../skills/saas-mcp/SKILL.md) | Agent protocol | Model Context Protocol | Capability discovery, tool, resource and prompt listing, JSON-RPC over stdio and Streamable HTTP, Inspector CLI | Gate, receipt, scan |
 | [`saas-stripe`](../skills/saas-stripe/SKILL.md) | Payments | Stripe | Account and mode checks, customers, payment intents, charges, invoices, subscriptions, events, stripe CLI and API | Gate, receipt, scan |
 | [`saas-adyen`](../skills/saas-adyen/SKILL.md) | Payments | Adyen | Merchant and environment checks, webhooks, API credentials, test payments and refunds, Management and Checkout API | Gate, receipt, scan |
+| [`saas-salesforce`](../skills/saas-salesforce/SKILL.md) | CRM | Salesforce | Org and user checks, SOQL queries, records, metadata, Apex, REST and Tooling API | Gate, receipt, scan |
+| [`saas-hubspot`](../skills/saas-hubspot/SKILL.md) | CRM | HubSpot | Portal and scope checks, CRM object search and reads, properties, pipelines, CRM API v3 | Gate, receipt, scan |
+| [`saas-netsuite`](../skills/saas-netsuite/SKILL.md) | ERP and finance | Oracle NetSuite | Account and role checks, SuiteQL queries, records, saved searches, SuiteTalk REST API | Gate, receipt, scan |
+| [`saas-workday`](../skills/saas-workday/SKILL.md) | ERP and finance | Workday | Tenant and environment checks, workers, organizations, reports, REST, SOAP and RaaS | Gate, receipt, scan |
+| [`saas-quickbooks`](../skills/saas-quickbooks/SKILL.md) | ERP and finance | QuickBooks Online | Realm and environment checks, queries, customers, invoices, bills, reports, Accounting API v3 | Gate, receipt, scan |
+| [`saas-xero`](../skills/saas-xero/SKILL.md) | ERP and finance | Xero | Tenant and connection checks, contacts, invoices, accounts, bank transactions, reports, Accounting API | Gate, receipt, scan |
+| [`saas-intune`](../skills/saas-intune/SKILL.md) | Endpoint and device management | Microsoft Intune | Tenant and permission checks, managed devices, compliance and configuration policies, Microsoft Graph | Gate, receipt, scan |
+| [`saas-jamf`](../skills/saas-jamf/SKILL.md) | Endpoint and device management | Jamf Pro | Instance and role checks, computers, mobile devices, policies, Jamf Pro and Classic APIs | Gate, receipt, scan |
+| [`saas-playwright`](../skills/saas-playwright/SKILL.md) | Browser and desktop automation | Playwright | Browser and profile checks, test runs, screenshots, PDFs, traces, Playwright CLI and API | Gate, receipt, scan |
+| [`saas-selenium`](../skills/saas-selenium/SKILL.md) | Browser and desktop automation | Selenium | Browser and driver checks, Grid status, WebDriver sessions, screenshots, W3C WebDriver API | Gate, receipt, scan |
+| [`saas-langchain`](../skills/saas-langchain/SKILL.md) | Agent frameworks and orchestration | LangChain and LangGraph | Project and key checks, app scaffolding, agent runs, traces, LangSmith API | Gate, receipt, scan |
+| [`saas-n8n`](../skills/saas-n8n/SKILL.md) | Agent frameworks and orchestration | n8n | Instance and key checks, workflow and execution reads, export and import, Public REST API v1 | Gate, receipt, scan |
+| [`saas-temporal`](../skills/saas-temporal/SKILL.md) | Agent frameworks and orchestration | Temporal | Namespace and connection checks, workflow list, describe and history, task queues, signal and cancel, CLI and HTTP API | Gate, receipt, scan |
+| [`saas-ros2`](../skills/saas-ros2/SKILL.md) | Robotics and OT | ROS 2 | Domain and namespace checks, nodes, topics, services, actions, parameters, bags, ros2 CLI and rclpy | Gate, receipt, scan |
+| [`saas-opcua`](../skills/saas-opcua/SKILL.md) | Robotics and OT | OPC UA | Endpoint and security checks, address space browse, node reads, subscriptions, asyncua and uaclient | Gate, receipt, scan |
+| [`saas-mqtt`](../skills/saas-mqtt/SKILL.md) | Robotics and OT | MQTT | Broker and TLS checks, bounded subscriptions, retained topics, reviewed publishes, mosquitto clients and paho-mqtt | Gate, receipt, scan |
+| [`saas-vanta`](../skills/saas-vanta/SKILL.md) | Compliance and GRC | Vanta | Tenant and scope checks, frameworks, controls, tests, evidence, people, vendors, Manage Vanta API | Gate, receipt, scan |
+| [`saas-drata`](../skills/saas-drata/SKILL.md) | Compliance and GRC | Drata | Workspace and key checks, controls, personnel, vendors, assets, evidence, Drata Public API | Gate, receipt, scan |
+| [`saas-onetrust`](../skills/saas-onetrust/SKILL.md) | Compliance and GRC | OneTrust | Tenant and OAuth checks, assessments, risks, collection points, data subjects, OneTrust REST APIs | Gate, receipt, scan |
+| [`saas-wandb`](../skills/saas-wandb/SKILL.md) | Research and science | Weights & Biases | Entity and project checks, runs, sweeps, artifacts, logging, wandb CLI and Public API | Gate, receipt, scan |
+| [`saas-mlflow`](../skills/saas-mlflow/SKILL.md) | Research and science | MLflow | Tracking server and experiment checks, runs, metrics, artifacts, model versions, MLflow CLI and REST API | Gate, receipt, scan |
+| [`saas-jupyter`](../skills/saas-jupyter/SKILL.md) | Research and science | Jupyter | Server and token checks, contents, kernels, sessions, notebook execution and conversion, Jupyter Server API | Gate, receipt, scan |
+| [`saas-ro-crate`](../skills/saas-ro-crate/SKILL.md) | Research and science | RO-Crate | Crate root and profile checks, metadata reads, file and entity adds, validation, rocrate CLI and rocrate-validator | Gate, receipt, scan |
+| [`saas-epic`](../skills/saas-epic/SKILL.md) | Healthcare | Epic | FHIR base URL and app checks, patient, observation, condition, medication and encounter reads, Epic on FHIR R4 | Gate, receipt, scan |
+| [`saas-hl7v2`](../skills/saas-hl7v2/SKILL.md) | Healthcare | HL7 v2 | Interface and MLLP checks, message parsing and validation, segment reads, reviewed sends, hl7apy | Gate, receipt, scan |
+| [`saas-kafka`](../skills/saas-kafka/SKILL.md) | Messaging and data | Apache Kafka | Cluster and topic checks, topics, partitions, consumer groups, bounded consumes, Kafka CLI, kcat and REST Proxy | Gate, receipt, scan |
+| [`saas-redis`](../skills/saas-redis/SKILL.md) | Messaging and data | Redis | Instance and ACL checks, server info, bounded scans, key reads, memory and slowlog, redis-cli and Redis Cloud API | Gate, receipt, scan |
 
 ## Install one skill
 
