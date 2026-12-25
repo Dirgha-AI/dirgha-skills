@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="map-title map-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1220" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">Dirgha Skills map</title>
-  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, 1 fundraising skill, 5 Dirgha Train skills and 76 SaaS library skills, all flat folders under skills/.</desc>
-  <rect width="1200" height="1100" fill="#f4efe4"/>
-  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">107 skills, six groups</text>
+  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, 1 fundraising skill, 5 Dirgha Train skills and 105 SaaS library skills, all flat folders under skills/.</desc>
+  <rect width="1200" height="1220" fill="#f4efe4"/>
+  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">136 skills, six groups</text>
   <text x="64" y="98" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#963d2b">FLAT FOLDER UNDER skills/ · INSTALL ONLY WHAT YOUR JOB NEEDS</text>
 
   <g aria-label="Orchestration group">
@@ -77,9 +77,9 @@
   </g>
 
   <g aria-label="SaaS library group">
-    <rect x="436" y="650" width="708" height="410" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <rect x="436" y="650" width="708" height="530" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
     <line x1="436" y1="650" x2="1144" y2="650" stroke="#963d2b" stroke-width="5"/>
-    <text x="460" y="690" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">SAAS LIBRARY · 76 · WAVES 1-3</text>
+    <text x="460" y="690" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">SAAS LIBRARY · 105 · WAVES 1-4</text>
     <g font-family="Consolas, monospace" font-size="11.5" fill="#191612">
       <text x="460" y="716">saas-aws</text>
       <text x="460" y="733">saas-gcp</text>
@@ -100,63 +100,92 @@
       <text x="460" y="988">saas-snowflake</text>
       <text x="460" y="1005">saas-postgres</text>
       <text x="460" y="1022">saas-openai</text>
-      <text x="632" y="716">saas-bedrock</text>
-      <text x="632" y="733">saas-vertex-ai</text>
-      <text x="632" y="750">saas-ollama</text>
-      <text x="632" y="767">saas-vllm</text>
-      <text x="632" y="784">saas-mcp</text>
-      <text x="632" y="801">saas-auth0</text>
-      <text x="632" y="818">saas-keycloak</text>
-      <text x="632" y="835">saas-google-workspace</text>
-      <text x="632" y="852">saas-spire</text>
-      <text x="632" y="869">saas-azure-key-vault</text>
-      <text x="632" y="886">saas-gcp-kms</text>
-      <text x="632" y="903">saas-1password</text>
-      <text x="632" y="920">saas-doppler</text>
-      <text x="632" y="937">saas-jenkins</text>
-      <text x="632" y="954">saas-azure-devops</text>
-      <text x="632" y="971">saas-argocd</text>
-      <text x="632" y="988">saas-prometheus</text>
-      <text x="632" y="1005">saas-grafana</text>
-      <text x="632" y="1022">saas-opentelemetry</text>
-      <text x="804" y="716">saas-sentry</text>
-      <text x="804" y="733">saas-pagerduty</text>
-      <text x="804" y="750">saas-linear</text>
-      <text x="804" y="767">saas-confluence</text>
-      <text x="804" y="784">saas-notion</text>
-      <text x="804" y="801">saas-teams</text>
-      <text x="804" y="818">saas-databricks</text>
-      <text x="804" y="835">saas-bigquery</text>
-      <text x="804" y="852">saas-mongodb</text>
-      <text x="804" y="869">saas-stripe</text>
-      <text x="804" y="886">saas-adyen</text>
-      <text x="804" y="903">saas-salesforce</text>
-      <text x="804" y="920">saas-hubspot</text>
-      <text x="804" y="937">saas-netsuite</text>
-      <text x="804" y="954">saas-workday</text>
-      <text x="804" y="971">saas-quickbooks</text>
-      <text x="804" y="988">saas-xero</text>
-      <text x="804" y="1005">saas-intune</text>
-      <text x="804" y="1022">saas-jamf</text>
-      <text x="976" y="716">saas-playwright</text>
-      <text x="976" y="733">saas-selenium</text>
-      <text x="976" y="750">saas-langchain</text>
-      <text x="976" y="767">saas-n8n</text>
-      <text x="976" y="784">saas-temporal</text>
-      <text x="976" y="801">saas-ros2</text>
-      <text x="976" y="818">saas-opcua</text>
-      <text x="976" y="835">saas-mqtt</text>
-      <text x="976" y="852">saas-vanta</text>
-      <text x="976" y="869">saas-drata</text>
-      <text x="976" y="886">saas-onetrust</text>
-      <text x="976" y="903">saas-wandb</text>
-      <text x="976" y="920">saas-mlflow</text>
-      <text x="976" y="937">saas-jupyter</text>
-      <text x="976" y="954">saas-ro-crate</text>
-      <text x="976" y="971">saas-epic</text>
-      <text x="976" y="988">saas-hl7v2</text>
-      <text x="976" y="1005">saas-kafka</text>
-      <text x="976" y="1022">saas-redis</text>
+      <text x="460" y="1039">saas-bedrock</text>
+      <text x="460" y="1056">saas-vertex-ai</text>
+      <text x="460" y="1073">saas-ollama</text>
+      <text x="460" y="1090">saas-vllm</text>
+      <text x="460" y="1107">saas-mcp</text>
+      <text x="460" y="1124">saas-auth0</text>
+      <text x="460" y="1141">saas-keycloak</text>
+      <text x="460" y="1158">saas-google-workspace</text>
+      <text x="632" y="716">saas-spire</text>
+      <text x="632" y="733">saas-azure-key-vault</text>
+      <text x="632" y="750">saas-gcp-kms</text>
+      <text x="632" y="767">saas-1password</text>
+      <text x="632" y="784">saas-doppler</text>
+      <text x="632" y="801">saas-jenkins</text>
+      <text x="632" y="818">saas-azure-devops</text>
+      <text x="632" y="835">saas-argocd</text>
+      <text x="632" y="852">saas-prometheus</text>
+      <text x="632" y="869">saas-grafana</text>
+      <text x="632" y="886">saas-opentelemetry</text>
+      <text x="632" y="903">saas-sentry</text>
+      <text x="632" y="920">saas-pagerduty</text>
+      <text x="632" y="937">saas-linear</text>
+      <text x="632" y="954">saas-confluence</text>
+      <text x="632" y="971">saas-notion</text>
+      <text x="632" y="988">saas-teams</text>
+      <text x="632" y="1005">saas-databricks</text>
+      <text x="632" y="1022">saas-bigquery</text>
+      <text x="632" y="1039">saas-mongodb</text>
+      <text x="632" y="1056">saas-stripe</text>
+      <text x="632" y="1073">saas-adyen</text>
+      <text x="632" y="1090">saas-salesforce</text>
+      <text x="632" y="1107">saas-hubspot</text>
+      <text x="632" y="1124">saas-netsuite</text>
+      <text x="632" y="1141">saas-workday</text>
+      <text x="632" y="1158">saas-quickbooks</text>
+      <text x="804" y="716">saas-xero</text>
+      <text x="804" y="733">saas-intune</text>
+      <text x="804" y="750">saas-jamf</text>
+      <text x="804" y="767">saas-playwright</text>
+      <text x="804" y="784">saas-selenium</text>
+      <text x="804" y="801">saas-langchain</text>
+      <text x="804" y="818">saas-n8n</text>
+      <text x="804" y="835">saas-temporal</text>
+      <text x="804" y="852">saas-ros2</text>
+      <text x="804" y="869">saas-opcua</text>
+      <text x="804" y="886">saas-mqtt</text>
+      <text x="804" y="903">saas-vanta</text>
+      <text x="804" y="920">saas-drata</text>
+      <text x="804" y="937">saas-onetrust</text>
+      <text x="804" y="954">saas-wandb</text>
+      <text x="804" y="971">saas-mlflow</text>
+      <text x="804" y="988">saas-jupyter</text>
+      <text x="804" y="1005">saas-ro-crate</text>
+      <text x="804" y="1022">saas-epic</text>
+      <text x="804" y="1039">saas-hl7v2</text>
+      <text x="804" y="1056">saas-kafka</text>
+      <text x="804" y="1073">saas-redis</text>
+      <text x="804" y="1090">saas-oracle</text>
+      <text x="804" y="1107">saas-cloudflare</text>
+      <text x="804" y="1124">saas-hetzner</text>
+      <text x="804" y="1141">saas-ovhcloud</text>
+      <text x="804" y="1158">saas-elastic</text>
+      <text x="976" y="716">saas-new-relic</text>
+      <text x="976" y="733">saas-dynatrace</text>
+      <text x="976" y="750">saas-sumo-logic</text>
+      <text x="976" y="767">saas-wazuh</text>
+      <text x="976" y="784">saas-microsoft-sentinel</text>
+      <text x="976" y="801">saas-circleci</text>
+      <text x="976" y="818">saas-buildkite</text>
+      <text x="976" y="835">saas-bitbucket</text>
+      <text x="976" y="852">saas-tekton</text>
+      <text x="976" y="869">saas-pulumi</text>
+      <text x="976" y="886">saas-ansible</text>
+      <text x="976" y="903">saas-cloudformation</text>
+      <text x="976" y="920">saas-crossplane</text>
+      <text x="976" y="937">saas-helm</text>
+      <text x="976" y="954">saas-istio</text>
+      <text x="976" y="971">saas-cilium</text>
+      <text x="976" y="988">saas-rancher</text>
+      <text x="976" y="1005">saas-mysql</text>
+      <text x="976" y="1022">saas-clickhouse</text>
+      <text x="976" y="1039">saas-duckdb</text>
+      <text x="976" y="1056">saas-pgvector</text>
+      <text x="976" y="1073">saas-pinecone</text>
+      <text x="976" y="1090">saas-rabbitmq</text>
+      <text x="976" y="1107">saas-nats</text>
     </g>
   </g>
 </svg>
