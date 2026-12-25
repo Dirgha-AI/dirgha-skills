@@ -34,9 +34,9 @@ ovhcloud cloud instance list --cloud-project <project-id>
 ovhcloud cloud instance list --cloud-project <project-id> --filter 'state=="running"'
 ovhcloud cloud instance get <instance-id> --cloud-project <project-id>
 ovhcloud cloud region list --cloud-project <project-id>
-ovhcloud cloud quota list --cloud-project <project-id>
+ovhcloud cloud quota get --cloud-project <project-id>
 ovhcloud cloud managed-kubernetes list --cloud-project <project-id>
-ovhcloud cloud storage list --cloud-project <project-id>
+ovhcloud cloud storage object bucket list --cloud-project <project-id>
 ovhcloud cloud operation list --cloud-project <project-id>
 # Writes: read the instance first; show the action and get approval.
 ovhcloud cloud instance stop <instance-id> --cloud-project <project-id>
