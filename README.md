@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Dirgha Skills: 226 agent skills in one repository, plain SKILL.md files, no runtime" width="100%">
+  <img src="assets/banner.svg" alt="Dirgha Skills: 239 agent skills in one repository, plain SKILL.md files, no runtime" width="100%">
 </p>
 
 <h1 align="center">Dirgha Skills</h1>
@@ -14,7 +14,7 @@ Status: **published** at https://github.com/Dirgha-AI/dirgha-skills
 
 A skill is a folder with a `SKILL.md` file that follows the Agent Skills specification. The host reads the front matter, decides whether the task matches, and loads the body when it does. Nothing is compiled, and nothing runs on its own.
 
-This repository holds 226 of them, written for the work around building and running Dirgha: coordinating agent workers, writing and reviewing prose, security review, fundraising, applications, and the SaaS tools an enterprise agent meets in production.
+This repository holds 239 of them, written for the work around building and running Dirgha: coordinating agent workers, writing and reviewing prose, security review, fundraising, applications, the SaaS tools an enterprise agent meets in production, and the open-source chip and fab design toolchain.
 
 ## What it does
 
@@ -24,7 +24,7 @@ This repository holds 226 of them, written for the work around building and runn
 - **Prepares funding material.** A deck outline, an application answer set and an objection bank.
 - **Covers the enterprise SaaS stack.** 195 skills across Waves 1 through 7 for cloud, containers and service mesh, CI/CD, infrastructure as code, identity and access, secrets and keys, observability, ticketing and collaboration, data, databases and vector stores, AI providers and model providers, payments and fintech, the Model Context Protocol, CRM, ERP and finance, HR, support, endpoint and device management, browser and desktop automation, agent frameworks and orchestration, robotics and OT, compliance and GRC, research and science, healthcare, data pipelines, platform SaaS, and messaging.
 
-The full list, grouped by job, is under `skills/` in this repository. The SaaS library has its own index at [`docs/saas-skills-index.md`](docs/saas-skills-index.md).
+The full list, grouped by job, is under `skills/` in this repository. The SaaS library has its own index at [`docs/saas-skills-index.md`](docs/saas-skills-index.md), and the chip and fab design category has its own index at [`docs/chip-fab-design.md`](docs/chip-fab-design.md).
 
 ## SaaS skills library
 
@@ -49,7 +49,7 @@ The SaaS skills library gives an agent the concrete CLI and API surface, precond
 | Research, science and healthcare | `saas-wandb`, `saas-mlflow`, `saas-jupyter`, `saas-ro-crate`, `saas-zenodo`, `saas-arxiv`, `saas-orcid`, `saas-datacite`, `saas-osf`, `saas-kaggle`, `saas-huggingface`, `saas-epic`, `saas-hl7v2`, `saas-oracle-health`, `saas-meditech`, `saas-dicom`, `saas-smart-on-fhir`, `saas-redox` |
 
 <p align="center">
-  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 226 skills in six groups - orchestration, engineering, fundraising, startup and strategy, Dirgha Train, and the 195-skill SaaS library" width="100%">
+  <img src="assets/skills-map.svg" alt="Dirgha Skills map: 239 skills in seven groups - orchestration, engineering, fundraising, startup and strategy, Dirgha Train, chip and fab design, and the 195-skill SaaS library" width="100%">
 </p>
 
 Categories, inclusion criteria and the full table are in [`docs/saas-skills-index.md`](docs/saas-skills-index.md).
@@ -83,9 +83,19 @@ task arrives ──▶ host reads skill front matter ──▶ match?
 
 Discovery paths differ by host: a global skills folder under the host's config directory, and a project-level `skills/` folder. The specification is at [agentskills.io](https://agentskills.io/specification.md).
 
+## Chip and fab design
+
+Each chip skill records tool/source/PDK hashes and actual verification evidence. Tape-out, external layout upload, fabrication purchase and spending are hard human-approved actions for the exact candidate hash. GDSII output is not foundry signoff; SKY130 is upstream-labelled experimental and not intended for production. Analog/advanced-node coverage and current shuttle availability must be separately verified.
+
+| Category | Skills |
+|---|---|
+| **Chip and fab design** | `chip-design`, `chip-yosys`, `chip-chisel`, `chip-amaranth`, `chip-verilator`, `chip-icarus-verilog`, `chip-cocotb`, `chip-sky130`, `chip-openroad`, `chip-librelane`, `chip-klayout`, `chip-magic`, `chip-xschem` |
+
+The 13-entry index, commands and tape-out gate are in [`docs/chip-fab-design.md`](docs/chip-fab-design.md).
+
 ## Status and scope
 
-- **Published, at 226 skills.** The count matches the folder listing under `skills/` and the SaaS index.
+- **Published, at 239 skills.** The count matches the folder listing under `skills/`.
 - **Some skills are opinionated about this project.** Where a skill names Dirgha paths or conventions, it is written for this repository and reads as advice elsewhere.
 - **A skill is an instruction, not a boundary.** The host follows it because it was loaded, and a model can drift from an instruction. Enforcement lives in Dirgha Guard.
 - **Verification is a scaffold check.** `python3 scripts/verify-scaffold.py` checks structure and front matter.

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1650" role="img" aria-labelledby="map-title map-desc">
   <title id="map-title">Dirgha Skills map</title>
-  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, 1 fundraising skill, 5 Dirgha Train skills and 195 SaaS library skills, all flat folders under skills/.</desc>
+  <desc id="map-desc">Warm editorial map: 1 orchestration skill, 9 engineering skills, 15 startup and strategy skills, 1 fundraising skill, 5 Dirgha Train skills, 13 chip and fab design skills and 195 SaaS library skills, all flat folders under skills/.</desc>
   <rect width="1200" height="1650" fill="#f4efe4"/>
-  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">226 skills, six groups</text>
+  <text x="64" y="66" font-family="'Literata', Georgia, serif" font-size="36" font-weight="500" letter-spacing="-1" fill="#191612">239 skills, seven groups</text>
   <text x="64" y="98" font-family="'IBM Plex Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#963d2b">FLAT FOLDER UNDER skills/ · INSTALL ONLY WHAT YOUR JOB NEEDS</text>
 
   <g aria-label="Orchestration group">
@@ -73,6 +73,27 @@
       <text x="88" y="778">eval-gate</text>
       <text x="88" y="805">model-card</text>
       <text x="88" y="832">distill-teacher</text>
+    </g>
+  </g>
+
+  <g aria-label="Chip and fab design group">
+    <rect x="64" y="890" width="356" height="390" rx="6" fill="#fffdf8" stroke="#d8cdbc" stroke-width="1.5"/>
+    <line x1="64" y1="890" x2="420" y2="890" stroke="#c89d54" stroke-width="5"/>
+    <text x="88" y="930" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" letter-spacing="2" fill="#963d2b">CHIP AND FAB DESIGN · 13</text>
+    <g font-family="Consolas, monospace" font-size="15" fill="#191612">
+      <text x="88" y="964">chip-design</text>
+      <text x="88" y="988">chip-yosys</text>
+      <text x="88" y="1012">chip-chisel</text>
+      <text x="88" y="1036">chip-amaranth</text>
+      <text x="88" y="1060">chip-verilator</text>
+      <text x="88" y="1084">chip-icarus-verilog</text>
+      <text x="88" y="1108">chip-cocotb</text>
+      <text x="88" y="1132">chip-sky130</text>
+      <text x="88" y="1156">chip-openroad</text>
+      <text x="88" y="1180">chip-librelane</text>
+      <text x="88" y="1204">chip-klayout</text>
+      <text x="88" y="1228">chip-magic</text>
+      <text x="88" y="1252">chip-xschem</text>
     </g>
   </g>
 
