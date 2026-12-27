@@ -1,6 +1,6 @@
 ---
 name: chip-amaranth
-description: Use when Amaranth should describe synthesizable digital hardware in Python, run its simulation/elaboration flow and convert to Verilog for chip-design. About 2.2k GitHub-star mirror checked 26 Dec 2026; upstream now develops on GitLab. Includes generated-RTL verification and tape-out safety.
+description: Use when Amaranth should describe synthesizable digital hardware in Python, run its simulation/elaboration flow and convert to Verilog for chip-design. About 2.2k GitHub stars checked 26 Dec 2026. Includes generated-RTL verification and tape-out safety.
 license: Apache-2.0
 ---
 
@@ -12,7 +12,7 @@ For Python-level construction/elaboration of synchronous digital logic, interfac
 
 ## Preconditions
 
-- Python venv and an exact, locked [Amaranth](https://amaranth-lang.org/docs/amaranth/latest/install.html) release. The GitHub repository is explicitly a permanent mirror; canonical development is on GitLab (see README). Use the correct source location for issue/contribution workflows.
+- Python venv and an exact, locked [Amaranth](https://amaranth-lang.org/docs/amaranth/latest/install.html) release. The GitHub repository is the source location listed in package metadata.
 - Python 3.9+ for source builds observed in current docs; released packages may declare different requirements—inspect package metadata. Yosys/YosysWASM (and required native backend) and a C++ toolchain can be needed for supported conversion/simulation paths; do not confuse language simulation with Yosys mapping.
 - Project modules, top ports/domains, memory/reset behavior and no unsupported non-synthesizable Python runtime logic mistaken for a synthesized block.
 - Platform files and pin/clock constraints: Amaranth platform definitions are not ASIC PDK/IO constraints.
@@ -53,9 +53,9 @@ mkdir -p build
 python project_export.py 2>&1 | tee build/amaranth-export.log
 python -m pytest -q tests 2>&1 | tee build/amaranth-unit.log
 # Or use project's documented amaranth.sim.Simulator/pysim test entrypoint with explicit end time.
-# If the CLI was deliberately configured with design.main and Yosys support:
-python -m amaranth.cli --help
-python -m amaranth.cli generate -t v build/top.v   # only when __main__.main exists
+# amaranth.cli ships no `python -m` entry point; use the Python API above or a project wrapper:
+# cli_entry.py: from amaranth.cli import main; from project import Top; main(Top(), ports=[...])
+python cli_entry.py generate -t v build/top.v
 ```
 
 Next run a supported external simulator/linter on the generated netlist, then synthesis. Preserve the generated top, package locks, generator script and file manifest. `yosys` may be used through `amaranth.back` transformations in specific project pipelines, but its ASIC mapping must still use a supported library set.
@@ -67,7 +67,7 @@ Next run a supported external simulator/linter on the generated netlist, then sy
 - Do not infer correctness because generated Verilog compiles. Check clock/reset behavior, synchronous semantics, inferred memories, bus protocol, widths/signs and external reference behavior.
 - Don't supply proprietary designs to unapproved hosted models/tools. Check project/package/IP licence; Amaranth is BSD-2-Clause, dependencies differ.
 - Simulation using one implementation/pysim or Verilog backend may differ in unsupported constructs. Validate synthesis warning, netlist equivalence and actual target flow.
-- Track mirror/canonical statuses honestly; no claim that the GitHub mirror is archived or abandoned.
+- Record the exact source commit and release provenance; no claim that the GitHub repository is archived or abandoned.
 
 ## Dirgha hook — receipt + hard gate
 

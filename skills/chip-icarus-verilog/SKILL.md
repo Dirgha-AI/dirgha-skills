@@ -44,11 +44,11 @@ iverilog -g2012 -Wall -Iinclude -DDEBUG=1 -s tb_top \
   src/rtl.sv test/tb_top.sv 2>&1 | tee build/icarus/compile.log
 
 # Run with a deterministic self-checking testbench; preserve cycle/test totals in its report.
-timeout 120s vvp build/icarus/tb_top.vvp +ntb_random_seed=42 +waves \
+timeout 120s vvp build/icarus/tb_top.vvp +waves \
   2>&1 | tee build/icarus/run.log
 
 # Optional VVP path for cocotb or custom command protocol:
-vvp -M "$(cocotb-config --lib-dir)" -m "$(cocotb-config --lib-name vpi icarus)" \
+vvp -M "$(cocotb-config --lib-dir)" -m "$(cocotb-config --lib-entry vpi icarus)" \
   build/icarus/tb_top.vvp
 ```
 
@@ -63,7 +63,7 @@ initial begin
 end
 ```
 
-Include this only in simulation sources. `+waves` does nothing unless your tested TB/runtime understands that plusarg; confirm actual `.vcd`/`.fst` generation before citing it. Use `n` stop mode/`vpd` only following the simulator/help documentation for your version.
+Include this only in simulation sources. `vvp` has no built-in seed option; any `+ntb_random_seed` or similar plusarg is testbench-defined and ignored unless the testbench reads it. `+waves` does nothing unless your tested TB/runtime understands that plusarg; confirm actual `.vcd`/`.fst` generation before citing it. Use `n` stop mode/`vpd` only following the simulator/help documentation for your version.
 
 ## Safety rules
 

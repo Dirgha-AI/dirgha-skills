@@ -12,7 +12,7 @@ For a configured digital block/macros on a supported process, using one reproduc
 
 ## Preconditions
 
-- Supported Python, package/container and Ciel/PDK release chosen together. `librelane 3.0.2` (released 4 Dec 2026) was inspected; PyPI, Docker `librelane/librelane`, native dependencies or current Linux/macOS environment must be pinned.
+- Supported Python, package/container and Ciel/PDK release chosen together. `librelane 3.0.2` (released 2 Apr 2026; 3.1.1, released 24 Dec 2026, is the current release) was inspected; PyPI, Docker `librelane/librelane`, native dependencies or current Linux/macOS environment must be pinned.
 - Project YAML (JSON works too) owns `DESIGN_NAME`, `VERILOG_FILES`, clock/top, top timing signoff files, libraries/macros and PDK details. Resolve `dir::` against project rather than working-directory guess.
 - Readable independent RTL verification, SDC and clock/power/IO/reset specs, valid enabled PDK standard-cell library. A successful flow does not independently validate a flawed specification.
 - New isolated output/PDK-root directories and resource budget; PDK downloads can be several GiB. Pin image by tag **and digest** instead of `:latest`.
@@ -26,7 +26,7 @@ librelane --smoke-test 2>&1 | tee build/librelane-smoke.log
 ciel --help
 ```
 
-The [FOSSi release announcement](https://fossi-foundation.org/blog/2025-08-17-librelane) (dated 17 Jul 2025) explains the OpenLane 2 origin, fork, and 2.4.0 release under the LibreLane name. [OpenLane original README](https://github.com/efabless/openlane#-important-notice) recommends LibreLane. `The-OpenROAD-Project/OpenLane` is a separate repository/fork to identify explicitly, not a synonym for the Python package.
+The [FOSSi release announcement](https://fossi-foundation.org/blog/2025-08-17-librelane) (dated 17 Jul 2025) explains the OpenLane 2 origin, fork, and 2.4.0 release under the LibreLane name. The [OpenLane README](https://github.com/The-OpenROAD-Project/OpenLane) says OpenLane is in maintenance mode and points new designs to the LibreLane flow. `The-OpenROAD-Project/OpenLane` is a separate repository from the Python `librelane` package and not a synonym for it.
 
 ## Commands
 

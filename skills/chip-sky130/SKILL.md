@@ -13,9 +13,9 @@ When an open digital/analog design explicitly targets supported SKY130 models, l
 ## Preconditions
 
 - An approved process target, design license/IP review, storage/network budget, isolated install location and pinned compatible PDK/tool/library versions. PDK build can be very large and resource-intensive.
-- Read the [upstream warning](https://github.com/google/skywater-pdk#current-status--creating-a-useable-pdk) on every new lock: **experimental preview; not intended for production; replacement by production-ready PDK may interrupt designs; distributed as-is without support/warranty**.
+- Read the [upstream warning](https://skywater-pdk.readthedocs.io/en/main/status.html) on every new lock: **experimental preview; not intended for production; replacement by production-ready PDK may interrupt designs; distributed as-is without support/warranty**.
 - Choose `sky130A` or `sky130B` deliberately; Ciel `ls-pdks` lists both variants in family `sky130`. Do not claim arbitrary IO, memory or analog primitive support because it appears in docs/model source.
-- Use enabled standard-cell-family `.lib`, `.lef`, `.gds`, `.v`/device models and Magic/KLayout/LVS decks from a compatible published build. Upstream says `sky130_fd_sc_hd.typical.lib` does not exist.
+- Use enabled standard-cell-family `.lib`, `.lef`, `.gds`, `.v`/device models and Magic/KLayout/LVS decks from a compatible published build. Standard-cell timing files are corner-named (for example `sky130_fd_sc_hd__tt_025C_1v80.lib`, `…__ss_…`, `…__ff_…`); there is no `sky130_fd_sc_hd.typical.lib`.
 - Current shuttle/foundry eligibility, tape-out rules and live service availability **individually confirmed by a human**. No current SKY130 shuttle is promised by this skill.
 
 Recommended packaged install inside project/sandbox:

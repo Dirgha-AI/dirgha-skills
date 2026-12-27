@@ -45,7 +45,7 @@ verilator --lint-only -Wall --top-module top -Isrc -DDEBUG=0 \
 verilator --binary --timing -Wall --assert --coverage \
   --top-module tb --Mdir build/verilator/obj_tb \
   src/pkg.sv src/rtl.sv test/tb.sv 2>&1 | tee build/verilator/build.log
-build/verilator/obj_tb/Vtb +ntb_random_seed=42 2>&1 | tee build/verilator/test.log
+build/verilator/obj_tb/Vtb +verilator+seed+42 2>&1 | tee build/verilator/test.log
 
 # A C++ harness uses generated headers/Vtop; --binary supports compatible C++ src as documented.
 verilator -cc --exe --build --timing -Wall -assert --coverage \
@@ -57,7 +57,7 @@ build/verilator/obj_cpp/Vtop
 make -C build/verilator/obj_cpp -f Vtop.mk
 ```
 
-Check log test totals/failure assertions, runtime completion (not timeout), `coverage.dat` and human-reviewed coverage goals using appropriate `verilator_coverage` commands. Do not assume `+ntb_random_seed` every runner honors identically; record actual accepted seed mechanism. `--assert` checks supported assertions, not specification truth. Gate on explicit harness nonzero failure return plus scanned/report totals, rather than mere executable presence.
+Check log test totals/failure assertions, runtime completion (not timeout), `coverage.dat` and human-reviewed coverage goals using appropriate `verilator_coverage` commands. Verilator's runtime seed plusarg is `+verilator+seed+<value>`; other plusargs such as `+ntb_random_seed` are testbench-defined and ignored unless the testbench reads them. Record the actual accepted seed mechanism. `--assert` checks supported assertions, not specification truth. Gate on explicit harness nonzero failure return plus scanned/report totals, rather than mere executable presence.
 
 Lint may produce meaningful fatal warnings with `-Wall`. Quarantine a justified exception in `--Wno-...` only with reason/owner; never globally silence everything for a clean code review.
 

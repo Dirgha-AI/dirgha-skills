@@ -73,7 +73,7 @@ yosys -p "read_verilog -sv src/*.sv; hierarchy -check -top top; \
   write_verilog -noattr build/synth/top.mapped.v" 2>&1 | tee build/logs/yosys.log
 ```
 
-This is a skeleton, not a generic SKY130 recipe. The flow may require memory mapping/bit-splitting, custom timing/corner views, supported cell exclusions, buffering, hierarchy flattening choices, SDC, and special power handling. `dfflibmap`/`abc` alone does not make a valid flow. Do not point to `sky130_fd_sc_hd.typical.lib`: the upstream PDK README says it **does not exist**. Use a released, enabled library's actual `.lib`.
+This is a skeleton, not a generic SKY130 recipe. The flow may require memory mapping/bit-splitting, custom timing/corner views, supported cell exclusions, buffering, hierarchy flattening choices, SDC, and special power handling. `dfflibmap`/`abc` alone does not make a valid flow. Do not point to `sky130_fd_sc_hd.typical.lib`: the released library ships corner-named timing files (for example `sky130_fd_sc_hd__tt_025C_1v80.lib`), not a `typical.lib`. Use a released, enabled library's actual `.lib`.
 
 ### 4. Full flow with a design-owned YAML configuration
 

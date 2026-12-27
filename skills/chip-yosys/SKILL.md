@@ -69,7 +69,7 @@ For an existing reliable reference and after an explicit design/review plan, exp
 - Never ignore latch inference, multiple drivers, width truncation, unsupported memory/blackbox, or unmapped cells through log filtering.
 - Do not optimize only area/frequency while changing observable reset/protocol behavior. New tests need independent review.
 - No hidden PDK/IP or credentials in logs, prompts, external review APIs or output artifacts. Honour license/source notices. `write_verilog` output is not source-IP provenance by itself.
-- The example Liberty path is a placeholder. It must be an installed, enabled cell-library timing view, not `sky130_fd_sc_hd.typical.lib` (upstream says no such file).
+- The example Liberty path is a placeholder. It must be an installed, enabled cell-library timing view, not `sky130_fd_sc_hd.typical.lib` (the released library ships corner-named timing files such as `sky130_fd_sc_hd__tt_025C_1v80.lib`).
 
 ## Dirgha hook — receipt + inherited hard gate
 
